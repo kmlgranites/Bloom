@@ -1541,7 +1541,7 @@
     <div data-screen-label="Variant B setup" style="position:fixed;inset:0;z-index:96;background:rgba(8,20,22,0.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;padding:20px 24px;">
       <sc-if value="{{ vb.isFinding }}" hint-placeholder-val="{{ true }}">
         <div role="status" aria-live="polite" data-screen-label="Finding matches" style="position:absolute;inset:0;background:#F5F6F7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px;text-align:center;">
-          <img src="assets/bloom-preloader.gif" alt="" style="width:132px;height:132px;object-fit:contain;mix-blend-mode:multiply;">
+          <img src="assets/bloom-preloader.gif" alt="" style="width:96px;height:96px;object-fit:contain;mix-blend-mode:multiply;">
           <div style="font-size:30px;font-weight:600;color:#022F36;letter-spacing:-0.01em;line-height:1.3;max-width:520px;min-height:78px;text-wrap:balance;">{{ vb.findText }}</div>
           <div style="width:min(380px,80vw);height:6px;border-radius:9999px;background:#E0E6E9;overflow:hidden;"><div style="{{ vb.findBar }}"></div></div>
           <div style="font-size:14px;color:#4A5464;">This takes a few seconds.</div>
@@ -1576,6 +1576,12 @@
                   <span style="display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;color:#0D0D0F;"><span style="width:9px;height:9px;border-radius:50%;background:#18D1D1;"></span>Your matches</span>
                   <span style="display:inline-flex;align-items:center;gap:6px;background:#E3F7EC;color:#00653C;border-radius:9999px;padding:4px 11px;font-size:12px;font-weight:700;letter-spacing:0.06em;"><span style="width:7px;height:7px;border-radius:50%;background:#00B16B;animation:vbLive 1.4s ease-in-out infinite;"></span>LIVE</span>
                 </div>
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
+                  <span style="font-size:13.5px;color:#4A5464;margin-right:2px;">Based on your preferences</span>
+                  <sc-for list="{{ vb.foundChips }}" as="c" hint-placeholder-count="4">
+                    <span style="display:inline-flex;align-items:center;gap:6px;background:#E0FAFA;color:#022F36;border-radius:9999px;padding:5px 12px;font-size:13.5px;font-weight:600;"><i class="{{ c.icon }}" aria-hidden="true" style="font-size:14px;color:#1D484F;"></i>{{ c.label }}</span>
+                  </sc-for>
+                </div>
                 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:#F0FCFF;border-radius:16px;padding:12px 18px;">
                   <span aria-live="polite" style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:44px;font-weight:800;color:#022F36;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums;">{{ vb.foundCount }}</span>
                   <span style="font-size:17px;color:#23262E;">jobs match your <b style="font-weight:700;">resume and preferences</b></span>
@@ -1593,6 +1599,7 @@
                   </div>
               </div>
             </sc-if>
+            <sc-if value="{{ vb.isV1 }}" hint-placeholder-val="{{ false }}">
             <div style="text-align:center;">
               <div style="font-size:14px;color:#4A5464;margin-bottom:8px;">Based on your preferences</div>
               <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
@@ -1601,6 +1608,7 @@
                 </sc-for>
               </div>
             </div>
+            </sc-if>
             <div style="position:sticky;bottom:0;margin-top:auto;padding:12px 0 18px;background:linear-gradient(180deg,rgba(247,250,251,0) 0%,#F7FAFB 30%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3;">
             <div style="display:flex;align-items:center;gap:7px;font-size:13.5px;color:#4A5464;"><i class="icon icon-bell" style="font-size:15px;color:#1D484F;"></i><span><b style="font-weight:700;color:#23262E;">Updated daily.</b> New matches are added every 24 hours.</span></div>
             <button onClick="{{ vb.onFoundNext }}" style="align-self:center;width:min(360px,100%);height:52px;border-radius:9999px;background:#1D484F;border:none;font-family:inherit;font-size:17px;font-weight:700;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;" style-hover="background:#022F36;">Next<i class="icon icon-arrow-right" style="font-size:18px;"></i></button>
@@ -1612,14 +1620,17 @@
         <div data-screen-label="Matches + plan" style="position:absolute;inset:0;overflow-y:auto;background:linear-gradient(180deg,#EAF8F8 0%,#F7FAFB 380px);">
           <div style="max-width:1240px;margin:0 auto;padding:22px 32px 48px;">
             <div style="{{ vb.planHead }}">
-              <img src="assets/bloom-logo.svg" alt="Bloom" style="height:30px;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <button onClick="{{ vb.onBackFound }}" aria-label="Back to your matches" style="width:44px;height:44px;border-radius:9999px;border:1px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#0D0D0F;box-shadow:0 1px 2px rgba(2,47,54,0.06);flex-shrink:0;" style-hover="background:#F2F5F8;"><i class="icon icon-arrow-left" aria-hidden="true" style="font-size:20px;"></i></button>
+                <img src="assets/bloom-logo.svg" alt="Bloom" style="height:30px;">
+              </div>
+              <span style="display:flex;align-items:center;gap:7px;font-size:14px;color:#4A5464;"><i class="icon icon-lock" aria-hidden="true" style="font-size:15px;"></i>Secure checkout</span>
             </div>
             <div style="{{ vb.planGrid }}">
 
               <div style="{{ vb.planLeft }}">
-                <button onClick="{{ vb.onBackFound }}" style="align-self:flex-start;display:flex;align-items:center;gap:7px;background:none;border:none;padding:0;font-family:inherit;font-size:14px;font-weight:700;color:#1D484F;cursor:pointer;"><i class="icon icon-arrow-left" style="font-size:16px;"></i>Back</button>
-                <h1 style="{{ vb.planH1 }}">Your first 5 applications are on us.</h1>
-                <p style="{{ vb.planSub }}">Bloom applies to these jobs for you. You pay nothing until your 5th application is submitted.</p>
+                <h1 style="{{ vb.planH1 }}">Let Bloom apply.<br>You do the interviews.</h1>
+                <p style="{{ vb.planSub }}">Bloom finds roles that fit you and sends tailored applications every day, while you get on with your week.</p>
                 <sc-if value="{{ vb.planV1 }}" hint-placeholder-val="{{ false }}">
                 <div style="background:#fff;border:1px solid #E5E7EB;border-radius:22px;box-shadow:0 4px 18px rgba(2,47,54,0.06);padding:18px;display:flex;flex-direction:column;gap:10px;">
                   <div aria-label="Matching jobs" style="height:356px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);">
@@ -1637,49 +1648,60 @@
                 </div>
                 </sc-if>
                 <sc-if value="{{ vb.planV2 }}" hint-placeholder-val="{{ false }}">
-                  <div style="display:flex;flex-direction:column;gap:18px;">
-                    <div style="background:#fff;border:1px solid #E5E7EB;border-radius:24px;box-shadow:0 12px 32px rgba(2,47,54,0.08);padding:22px;min-height:372px;display:flex;flex-direction:column;gap:12px;">
-                      <sc-if value="{{ vb.isStep0 }}" hint-placeholder-val="{{ true }}">
-                        <div style="display:flex;flex-direction:column;gap:12px;">
-                          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><span style="display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;color:#0D0D0F;"><span style="width:9px;height:9px;border-radius:50%;background:#18D1D1;"></span>Finding roles for you</span><span style="background:#F2F5F8;color:#4A5464;border-radius:9999px;padding:4px 11px;font-size:12px;font-weight:700;letter-spacing:0.08em;">PREVIEW</span></div>
-                          <div style="display:flex;align-items:baseline;gap:12px;background:#F5F8FA;border-radius:16px;padding:16px 20px;animation:vbRowIn .5s ease both;"><span style="font-size:36px;font-weight:800;color:#022F36;letter-spacing:-0.02em;line-height:1;">2,400</span><span style="font-size:16px;color:#23262E;">new roles scanned today</span></div>
-                          <sc-for list="{{ vb.stepJobs }}" as="j" hint-placeholder-count="3">
-                            <div style="{{ j.rowStyle }}">
-                              <span style="position:relative;width:46px;height:46px;border-radius:12px;background:{{ j.logoBg }};color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;">{{ j.logoChar }}<span role="img" aria-label="{{ j.company }}" style="{{ j.logoStyle }}"></span></span>
-                              <div style="flex:1;min-width:0;"><div style="font-size:16px;font-weight:600;color:#0D0D0F;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ j.title }}</div><div style="font-size:14px;color:#4A5464;margin-top:2px;">{{ j.company }} · {{ j.location }}</div></div>
-                              <span style="flex-shrink:0;background:#E3F7EC;color:#00653C;border-radius:9999px;padding:5px 11px;font-size:13px;font-weight:700;white-space:nowrap;">{{ j.matchText }}</span>
-                            </div>
-                          </sc-for>
+                  <div onMouseEnter="{{ vb.pd.onEnter }}" onMouseLeave="{{ vb.pd.onLeave }}" style="display:flex;flex-direction:column;gap:22px;max-width:560px;">
+                    <div style="background:#fff;border-radius:24px;box-shadow:0 24px 32px rgba(0,0,0,.03),0 6px 13px rgba(0,0,0,.05),0 1px 3px rgba(143,143,143,.2),0 0 0 1px #EAEAEA;padding:22px;min-height:388px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;">
+                        <span aria-live="polite" style="display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#374151;"><span style="width:8px;height:8px;border-radius:50%;background:#0BB3B3;animation:vbLive 1.4s ease-in-out infinite;"></span>{{ vb.pd.title }}</span>
+                        <span style="font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#4B5563;background:#F3F4F6;border-radius:999px;padding:4px 10px;">PREVIEW</span>
+                      </div>
+                      <sc-if value="{{ vb.pd.s0 }}" hint-placeholder-val="{{ true }}">
+                        <div style="display:flex;align-items:baseline;gap:8px;padding:14px 16px;border-radius:14px;background:#F7F8FA;animation:vbRowIn .35s cubic-bezier(.2,.8,.2,1) both;">
+                          <span style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:30px;font-weight:700;line-height:1;color:#022F36;font-variant-numeric:tabular-nums;">{{ vb.pd.scanned }}</span>
+                          <span style="font-size:15px;font-weight:600;color:#4B5563;">new roles scanned today</span>
                         </div>
                       </sc-if>
-                      <sc-if value="{{ vb.isStep1 }}" hint-placeholder-val="{{ false }}">
-                        <div style="display:flex;flex-direction:column;gap:12px;">
-                          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><span style="display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;color:#0D0D0F;"><span style="width:9px;height:9px;border-radius:50%;background:#1B88FE;"></span>Applying for you</span><span style="background:#EFF6FF;color:#1041B7;border-radius:9999px;padding:4px 11px;font-size:12px;font-weight:700;letter-spacing:0.08em;">SUBMITTING</span></div>
-                          <div style="display:flex;align-items:center;gap:14px;background:#F5F8FA;border-radius:16px;padding:14px 18px;animation:vbRowIn .45s ease both;">
-                            <span style="position:relative;width:46px;height:46px;border-radius:12px;background:#635BFF;flex-shrink:0;overflow:hidden;"><span style="position:absolute;inset:0;background:#fff url('https://www.google.com/s2/favicons?domain=stripe.com&amp;sz=128') center/72% no-repeat;"></span></span>
-                            <div><div style="font-size:16px;font-weight:600;color:#0D0D0F;">Backend Engineer</div><div style="font-size:14px;color:#4A5464;margin-top:2px;">Stripe · Remote</div></div>
+                      <sc-if value="{{ vb.pd.s1 }}" hint-placeholder-val="{{ false }}">
+                        <div style="padding:12px 14px;border-radius:14px;background:#F7F8FA;display:flex;flex-direction:column;gap:8px;animation:vbRowIn .35s cubic-bezier(.2,.8,.2,1) both;">
+                          <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:#4B5563;"><span>Stripe application</span><span style="{{ vb.pd.statusStyle }}">{{ vb.pd.statusText }}</span></div>
+                          <div style="height:5px;border-radius:999px;background:#E5E7EB;overflow:hidden;"><div style="{{ vb.pd.barStyle }}"></div></div>
+                          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;">
+                            <div style="background:#fff;border-radius:9px;padding:6px 9px;border:1px solid #ECEDEF;"><div style="font-size:10.5px;font-weight:700;color:#6B7280;letter-spacing:.04em;">NAME</div><div style="{{ vb.pd.nameStyle }}">Vinodh Kumar</div></div>
+                            <div style="background:#fff;border-radius:9px;padding:6px 9px;border:1px solid #ECEDEF;"><div style="font-size:10.5px;font-weight:700;color:#6B7280;letter-spacing:.04em;">WORK AUTHORIZATION</div><div style="{{ vb.pd.authStyle }}">Yes, US</div></div>
                           </div>
-                          <sc-for list="{{ vb.fillSteps }}" as="f" hint-placeholder-count="4">
-                            <div style="{{ f.rowStyle }}"><i class="{{ f.icon }}" style="{{ f.iconStyle }}"></i><span style="flex:1;font-size:15.5px;color:#23262E;">{{ f.label }}</span><span style="font-size:13px;font-weight:600;color:#4A5464;">{{ f.note }}</span></div>
-                          </sc-for>
-                        </div>
-                      </sc-if>
-                      <sc-if value="{{ vb.isStep2 }}" hint-placeholder-val="{{ false }}">
-                        <div style="display:flex;flex-direction:column;gap:12px;">
-                          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><span style="display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;color:#0D0D0F;"><span style="width:9px;height:9px;border-radius:50%;background:#25D366;"></span>Bloom on WhatsApp</span><span style="background:#E3F7EC;color:#00653C;border-radius:9999px;padding:4px 11px;font-size:12px;font-weight:700;letter-spacing:0.08em;">UPDATES</span></div>
-                          <div style="background:#EFEAE2;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;">
-                            <sc-for list="{{ vb.waMsgs }}" as="w" hint-placeholder-count="3">
-                              <div style="{{ w.style }}"><div style="font-size:15px;line-height:1.45;color:#0D0D0F;">{{ w.text }}</div><div style="font-size:11.5px;color:#667781;text-align:right;margin-top:3px;">{{ w.time }}</div></div>
-                            </sc-for>
+                          <div style="background:#fff;border-radius:9px;padding:6px 9px;border:1px solid #ECEDEF;min-height:52px;">
+                            <div style="font-size:10.5px;font-weight:700;color:#6B7280;letter-spacing:.04em;">WHY STRIPE?</div>
+                            <div style="font-size:13px;font-weight:500;color:#111827;line-height:1.4;">{{ vb.pd.typed }}<sc-if value="{{ vb.pd.caret }}" hint-placeholder-val="{{ true }}"><span style="display:inline-block;width:1.5px;height:13px;background:#022F36;margin-left:1px;vertical-align:-2px;animation:vbLive .8s steps(1) infinite;"></span></sc-if></div>
                           </div>
+                          <div style="display:flex;justify-content:flex-end;"><span style="{{ vb.pd.sendStyle }}">{{ vb.pd.sendLabel }}</span></div>
                         </div>
                       </sc-if>
+                      <sc-if value="{{ vb.pd.s2 }}" hint-placeholder-val="{{ false }}">
+                        <div style="padding:12px;border-radius:14px;background:#EFE7DE;display:flex;flex-direction:column;gap:6px;animation:vbRowIn .35s cubic-bezier(.2,.8,.2,1) both;">
+                          <sc-if value="{{ vb.pd.m1 }}" hint-placeholder-val="{{ true }}"><div style="align-self:flex-start;max-width:88%;background:#fff;border-radius:4px 12px 12px 12px;padding:7px 10px;font-size:13.5px;line-height:1.4;color:#111827;box-shadow:0 1px 1px rgba(0,0,0,.06);animation:vbRowIn .35s ease both;">Applied to <b>Backend Engineer</b> at Stripe ✓<span style="display:block;text-align:right;font-size:10px;color:#667781;margin-top:2px;">9:41</span></div></sc-if>
+                          <sc-if value="{{ vb.pd.m2 }}" hint-placeholder-val="{{ true }}"><div style="align-self:flex-start;max-width:88%;background:#fff;border-radius:4px 12px 12px 12px;padding:7px 10px;font-size:13.5px;line-height:1.4;color:#111827;box-shadow:0 1px 1px rgba(0,0,0,.06);animation:vbRowIn .35s ease both;">Notion and Ramp are in too. 3 sent today.<span style="display:block;text-align:right;font-size:10px;color:#667781;margin-top:2px;">9:42</span></div></sc-if>
+                          <sc-if value="{{ vb.pd.m3 }}" hint-placeholder-val="{{ true }}"><div style="align-self:flex-end;background:#D9FDD3;border-radius:12px 4px 12px 12px;padding:7px 10px;font-size:13.5px;color:#111827;animation:vbRowIn .35s ease both;">show me the details<span style="display:block;text-align:right;font-size:10px;color:#3F6B42;margin-top:2px;">9:43 ✓✓</span></div></sc-if>
+                        </div>
+                      </sc-if>
+                      <sc-for list="{{ vb.pd.rows }}" as="r" hint-placeholder-count="3">
+                        <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#FBFBFC;animation:vbRowIn .35s cubic-bezier(.2,.8,.2,1) both;">
+                          <span role="img" aria-label="{{ r.co }}" style="{{ r.logoStyle }}"></span>
+                          <div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:700;color:#111827;">{{ r.role }}</div><div style="font-size:13.5px;font-weight:500;color:#4B5563;">{{ r.where }}</div></div>
+                          <span style="{{ r.pillStyle }}">{{ r.pill }}</span>
+                        </div>
+                      </sc-for>
+                      <sc-for list="{{ vb.pd.skels }}" as="k" hint-placeholder-count="0">
+                        <div aria-hidden="true" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #F1F2F4;animation:vbLive 1.3s ease-in-out infinite;">
+                          <span style="width:38px;height:38px;border-radius:10px;background:#EEF0F3;flex-shrink:0;"></span>
+                          <span style="flex:1;display:flex;flex-direction:column;gap:7px;"><span style="height:11px;width:58%;border-radius:6px;background:#EEF0F3;"></span><span style="height:9px;width:36%;border-radius:6px;background:#F3F4F6;"></span></span>
+                          <span style="width:74px;height:24px;border-radius:999px;background:#F3F4F6;flex-shrink:0;"></span>
+                        </div>
+                      </sc-for>
                     </div>
-                    <div role="tablist" aria-label="How Bloom works" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;">
-                      <sc-for list="{{ vb.stepTabs }}" as="t" hint-placeholder-count="3">
-                        <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.onClick }}" style="display:flex;flex-direction:column;gap:10px;background:none;border:none;padding:0;font-family:inherit;cursor:pointer;text-align:left;min-width:0;">
-                          <span style="display:flex;align-items:center;gap:10px;min-width:0;"><span style="{{ t.numStyle }}">{{ t.n }}</span><span style="{{ t.labelStyle }}">{{ t.label }}</span></span>
-                          <span style="display:block;height:4px;border-radius:9999px;background:#E5E7EB;overflow:hidden;"><span style="{{ t.barStyle }}"></span></span>
+                    <div role="tablist" aria-label="How Bloom works" style="display:flex;gap:18px;flex-wrap:wrap;">
+                      <sc-for list="{{ vb.pd.tabs }}" as="t" hint-placeholder-count="3">
+                        <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.onClick }}" style="display:inline-flex;flex-direction:column;gap:6px;border:none;background:none;padding:0;cursor:pointer;font-family:inherit;text-align:left;">
+                          <span style="{{ t.labelStyle }}"><span style="{{ t.numStyle }}">{{ t.n }}</span>{{ t.label }}</span>
+                          <span aria-hidden="true" style="height:3px;border-radius:999px;background:#E5E7EB;overflow:hidden;"><span style="{{ t.barStyle }}"></span></span>
                         </button>
                       </sc-for>
                     </div>
@@ -1688,34 +1710,32 @@
               </div>
 
               <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
-                <div style="background:#fff;border:1px solid #E5E7EB;border-radius:24px;box-shadow:0 10px 30px rgba(2,47,54,0.08);padding:26px;display:flex;flex-direction:column;gap:16px;">
-                  <sc-if value="{{ vb.showDueBox }}" hint-placeholder-val="{{ false }}">
-                    <div style="display:flex;align-items:center;gap:16px;background:#E3F7EC;border-radius:16px;padding:16px 18px;">
-                      <span style="font-size:44px;font-weight:800;color:#00653C;letter-spacing:-0.03em;line-height:1;">$0</span>
-                      <div><div style="font-size:17px;font-weight:700;color:#0D0D0F;">due today</div><div style="font-size:14.5px;color:#23262E;margin-top:2px;">Your first 5 applications are free.</div></div>
-                    </div>
-                  </sc-if>
-                  <sc-if value="{{ vb.showDueBox }}" hint-placeholder-val="{{ false }}">
-                    <div style="font-size:15px;font-weight:600;color:#4A5464;margin-top:2px;">{{ vb.pickHead }}</div>
-                  </sc-if>
-                  <div role="radiogroup" aria-label="Plan" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="background:#fff;border:1px solid #E5E7EB;border-radius:28px;box-shadow:0 12px 36px rgba(2,47,54,0.08);padding:32px;display:flex;flex-direction:column;gap:18px;">
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:32px;font-weight:700;color:#022F36;letter-spacing:-0.02em;line-height:1.15;">Choose your plan</h2>
+                    <span style="font-size:15px;color:#4A5464;">Both start at $0 today. Your first 5 applications are free.</span>
+                  </div>
+                  <div role="radiogroup" aria-label="Plan" style="display:flex;flex-direction:column;gap:14px;">
                     <sc-for list="{{ vb.pick }}" as="p" hint-placeholder-count="2">
                       <button role="radio" aria-checked="{{ p.on }}" onClick="{{ p.onClick }}" style="{{ p.rowStyle }}">
-                        <span style="{{ p.radio }}"><sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><i class="icon icon-check" style="font-size:14px;color:#fff;"></i></sc-if></span>
-                        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
-                          <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span style="font-size:16px;font-weight:700;letter-spacing:0.04em;color:#0D0D0F;">{{ p.label }}</span><sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background:#022F36;color:#fff;border-radius:9999px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:0.05em;">{{ p.badge }}</span></sc-if></span>
-                          <span style="font-size:14.5px;color:#23262E;">Up to <b style="font-weight:700;">{{ p.upTo }}</b> applications {{ p.unit }}</span>
+                        <span style="{{ p.radio }}"><sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></sc-if></span>
+                        <span style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;">
+                          <span style="font-size:17px;font-weight:700;letter-spacing:0.05em;color:#0D0D0F;">{{ p.label }}</span>
+                          <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background:#022F36;color:#fff;border-radius:9999px;padding:4px 11px;font-size:12px;font-weight:700;letter-spacing:0.05em;">{{ p.badge }}</span></sc-if>
+                          <span style="font-size:15.5px;line-height:1.4;color:#23262E;">Up to {{ p.upTo }} applications {{ p.unit }}</span>
+                          <span style="font-size:13.5px;font-weight:600;color:#00653C;">As low as {{ p.cents }} per application</span>
                         </span>
-                        <span style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px;">
-                          <span style="display:flex;align-items:baseline;gap:4px;"><span style="{{ p.bigStyle }}">{{ p.big }}</span><span style="font-size:14px;color:#4A5464;">{{ p.per }}</span></span>
-                          <span style="font-size:13px;color:#4A5464;white-space:nowrap;">{{ p.billed }}</span>
+                        <span style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right;">
+                          <span style="display:flex;align-items:baseline;gap:4px;"><span style="font-size:38px;font-weight:800;color:#022F36;letter-spacing:-0.03em;line-height:1;">$0</span><span style="font-size:15px;color:#4A5464;">today</span></span>
+                          <span style="font-size:13.5px;line-height:1.35;color:#4A5464;max-width:150px;">{{ p.after }}</span>
                         </span>
                       </button>
                     </sc-for>
                   </div>
-                  <button onClick="{{ vb.onToCard }}" style="width:100%;height:56px;border-radius:9999px;background:#1D484F;border:none;font-family:inherit;font-size:18px;font-weight:700;color:#fff;cursor:pointer;" style-hover="background:#022F36;">Start my 5 free applications</button>
+                  <button onClick="{{ vb.onToCard }}" style="width:100%;height:58px;border-radius:9999px;background:linear-gradient(180deg,#1D484F 0%,#022F36 100%);border:none;font-family:inherit;font-size:19px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(2,47,54,0.18);" style-hover="background:#022F36;">Start free with {{ vb.planCta }}</button>
                   <div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
-                    <span style="font-size:14.5px;line-height:1.5;color:#23262E;text-wrap:pretty;">{{ vb.afterLine }} <b style="font-weight:700;">Cancel anytime.</b></span>
+                    <span style="font-size:15px;line-height:1.5;color:#23262E;">$0 today. We only charge after your 5th application. Cancel anytime.</span>
+                    <span style="display:flex;align-items:center;gap:7px;font-size:14px;color:#4A5464;"><i class="icon icon-lock" aria-hidden="true" style="font-size:15px;"></i>Secure checkout · Powered by Dodo Payments</span>
                   </div>
                 </div>
               </div>
@@ -2373,7 +2393,7 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;matchCap&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;30+&quot;,&quot;100+&quot;,&quot;Exact&quot;],&quot;default&quot;:&quot;30+&quot;,&quot;tsType&quot;:&quot;'30+' | '100+' | 'Exact'&quot;,&quot;section&quot;:&quot;Match count&quot;},&quot;foundVersion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Live matches&quot;,&quot;Number card&quot;],&quot;default&quot;:&quot;Live matches&quot;,&quot;tsType&quot;:&quot;'Live matches' | 'Number card'&quot;,&quot;section&quot;:&quot;We found screen&quot;},&quot;foundCard&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Aurora&quot;,&quot;Cyan&quot;,&quot;Sunset&quot;],&quot;default&quot;:&quot;Aurora&quot;,&quot;tsType&quot;:&quot;'Aurora' | 'Cyan' | 'Sunset'&quot;,&quot;section&quot;:&quot;We found screen&quot;},&quot;planLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Centered&quot;,&quot;Two columns&quot;],&quot;default&quot;:&quot;Centered&quot;,&quot;tsType&quot;:&quot;'Centered' | 'Two columns'&quot;,&quot;section&quot;:&quot;Plan screen&quot;},&quot;planPrice&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;$0 first&quot;,&quot;Real price&quot;],&quot;default&quot;:&quot;$0 first&quot;,&quot;tsType&quot;:&quot;'$0 first' | 'Real price'&quot;,&quot;section&quot;:&quot;Plan screen&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;matchCap&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;30+&quot;,&quot;100+&quot;,&quot;Exact&quot;],&quot;default&quot;:&quot;30+&quot;,&quot;tsType&quot;:&quot;'30+' | '100+' | 'Exact'&quot;,&quot;section&quot;:&quot;Match count&quot;},&quot;foundVersion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Live matches&quot;,&quot;Number card&quot;],&quot;default&quot;:&quot;Live matches&quot;,&quot;tsType&quot;:&quot;'Live matches' | 'Number card'&quot;,&quot;section&quot;:&quot;We found screen&quot;},&quot;foundCard&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Aurora&quot;,&quot;Cyan&quot;,&quot;Sunset&quot;],&quot;default&quot;:&quot;Aurora&quot;,&quot;tsType&quot;:&quot;'Aurora' | 'Cyan' | 'Sunset'&quot;,&quot;section&quot;:&quot;We found screen&quot;},&quot;planLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Centered&quot;,&quot;Two columns&quot;],&quot;default&quot;:&quot;Two columns&quot;,&quot;tsType&quot;:&quot;'Centered' | 'Two columns'&quot;,&quot;section&quot;:&quot;Plan screen&quot;},&quot;planPrice&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;$0 first&quot;,&quot;Real price&quot;],&quot;default&quot;:&quot;$0 first&quot;,&quot;tsType&quot;:&quot;'$0 first' | 'Real price'&quot;,&quot;section&quot;:&quot;Plan screen&quot;}}">
 const US_STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
 const CITIES = {"Alabama":["Birmingham","Huntsville","Montgomery","Mobile"],"Alaska":["Anchorage","Fairbanks","Juneau"],"Arizona":["Phoenix","Tucson","Scottsdale","Tempe","Mesa"],"Arkansas":["Little Rock","Fayetteville","Bentonville"],"California":["San Francisco","Los Angeles","San Jose","San Diego","Palo Alto","Mountain View","Sunnyvale","Oakland","Irvine","Sacramento"],"Colorado":["Denver","Boulder","Colorado Springs","Fort Collins"],"Connecticut":["Hartford","Stamford","New Haven"],"Delaware":["Wilmington","Dover"],"Florida":["Miami","Tampa","Orlando","Jacksonville","Fort Lauderdale"],"Georgia":["Atlanta","Alpharetta","Savannah","Augusta"],"Hawaii":["Honolulu"],"Idaho":["Boise","Idaho Falls"],"Illinois":["Chicago","Naperville","Evanston","Champaign"],"Indiana":["Indianapolis","Fort Wayne","Bloomington"],"Iowa":["Des Moines","Cedar Rapids","Iowa City"],"Kansas":["Wichita","Overland Park","Kansas City"],"Kentucky":["Louisville","Lexington"],"Louisiana":["New Orleans","Baton Rouge"],"Maine":["Portland","Bangor"],"Maryland":["Baltimore","Bethesda","Rockville","Columbia"],"Massachusetts":["Boston","Cambridge","Somerville","Waltham","Worcester"],"Michigan":["Detroit","Ann Arbor","Grand Rapids"],"Minnesota":["Minneapolis","St. Paul","Rochester"],"Mississippi":["Jackson","Gulfport"],"Missouri":["St. Louis","Kansas City","Springfield"],"Montana":["Bozeman","Missoula","Billings"],"Nebraska":["Omaha","Lincoln"],"Nevada":["Las Vegas","Reno","Henderson"],"New Hampshire":["Manchester","Nashua","Portsmouth"],"New Jersey":["Jersey City","Newark","Princeton","Hoboken"],"New Mexico":["Albuquerque","Santa Fe"],"New York":["New York City","Brooklyn","Buffalo","Rochester","Albany"],"North Carolina":["Raleigh","Charlotte","Durham","Chapel Hill"],"North Dakota":["Fargo","Bismarck"],"Ohio":["Columbus","Cleveland","Cincinnati","Dayton"],"Oklahoma":["Oklahoma City","Tulsa"],"Oregon":["Portland","Beaverton","Eugene","Bend"],"Pennsylvania":["Philadelphia","Pittsburgh","Harrisburg"],"Rhode Island":["Providence"],"South Carolina":["Charleston","Greenville","Columbia"],"South Dakota":["Sioux Falls","Rapid City"],"Tennessee":["Nashville","Memphis","Knoxville","Chattanooga"],"Texas":["Austin","Dallas","Houston","San Antonio","Plano","Fort Worth"],"Utah":["Salt Lake City","Lehi","Provo"],"Vermont":["Burlington"],"Virginia":["Arlington","Richmond","Reston","McLean","Virginia Beach"],"Washington":["Seattle","Bellevue","Redmond","Tacoma","Spokane"],"West Virginia":["Charleston","Morgantown"],"Wisconsin":["Milwaukee","Madison","Green Bay"],"Wyoming":["Cheyenne","Jackson"],"Alberta":["Calgary","Edmonton"],"British Columbia":["Vancouver","Victoria","Burnaby","Surrey"],"Manitoba":["Winnipeg"],"New Brunswick":["Moncton","Fredericton","Saint John"],"Newfoundland and Labrador":["St. John's"],"Nova Scotia":["Halifax"],"Ontario":["Toronto","Ottawa","Waterloo","Mississauga","Hamilton","London"],"Prince Edward Island":["Charlottetown"],"Quebec":["Montreal","Quebec City","Laval"],"Saskatchewan":["Saskatoon","Regina"],"Northwest Territories":["Yellowknife"],"Nunavut":["Iqaluit"],"Yukon":["Whitehorse"]};
 const CA_PROVINCES = ["Alberta","British Columbia","Manitoba","New Brunswick","Newfoundland and Labrador","Nova Scotia","Ontario","Prince Edward Island","Quebec","Saskatchewan","Northwest Territories","Nunavut","Yukon"];
@@ -2529,7 +2549,7 @@ class Component extends DCLogic {
       g1: glow('-30%', '-85%', '50%', 'rgba(90,235,235,0.45)'), g2: glow('72%', '50%', '48%', 'rgba(0,177,107,0.45)'),
       num: num + 'color:#fff;text-shadow:0 4px 24px rgba(90,235,235,0.45);', sub: sub + 'color:#E0FAFA;', strong: 'font-weight:700;color:#fff;' };
   }
-  vbStepRestart() { clearInterval(this._vbStep); this._vbStep = setInterval(() => { if (this.state.vbStage === 'plan') this.setState(s => ({ vbStepIdx: ((s.vbStepIdx || 0) + 1) % 3 })); }, 5000); }
+  vbStepRestart() { clearInterval(this._vbStep); this.setState({ vbStepT: 0 }); this._vbStep = setInterval(() => { if (this.state.vbStage !== 'plan' || this._vbPdHover) return; this.setState(s => { const t = (s.vbStepT || 0) + 100; return t >= 5200 ? { vbStepT: 0, vbStepIdx: ((s.vbStepIdx || 0) + 1) % 3 } : { vbStepT: t }; }); }, 100); }
   vbCountUp() { const t0 = Date.now(), dur = 1300; clearInterval(this._vbC);
     this._vbC = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / dur), e = 1 - Math.pow(1 - p, 3);
       this.setState({ vbFoundN: Math.round(FOUND_TOTAL * e) }); if (p >= 1) clearInterval(this._vbC); }, 40); }
@@ -4266,8 +4286,8 @@ v: (() => {
             const jobs = [['Backend Engineer','Stripe','Remote','#635BFF','S',94],['Software Engineer, Search','Notion','Remote','#0D0D0F','N',91],['Full-Stack Engineer','Ramp','New York','#D4F24A','R',88]];
             const done = (i) => i < 3;
             return { isV2: v2, isV1: !v2, isStep0: step === 0, isStep1: step === 1, isStep2: step === 2,
-              stepJobs: jobs.map(([title, company, location, logoBg, logoChar, m], i) => ({ title, company, location, logoBg, logoChar, matchText: m + '% match',
-                logoStyle: 'position:absolute;inset:0;background:#fff url("https://www.google.com/s2/favicons?domain=' + D[company] + '&sz=128") center/72% no-repeat;',
+              stepJobs: jobs.map(([title, company, location, logoBg, logoChar, m], i) => ({ title, company, location, logoBg, logoChar, matchText: m + '% match', notLast: i < 2,
+                logoStyle: 'position:absolute;inset:0;background:url("assets/logos/' + company.toLowerCase() + '.svg") center/cover no-repeat;',
                 rowStyle: `display:flex;align-items:center;gap:14px;background:#FAFBFC;border:1px solid #EEF0F2;border-radius:16px;padding:12px 16px;animation:vbRowIn .45s ease ${0.25 + i * 0.35}s both;` })),
               fillSteps: [['Résumé tailored to the role','Done'],['Personal info filled','Done'],['Screening questions answered','Done'],['Submitting application','In progress']].map(([label, note], i) => {
                 const last = i === 3; return { label, note,
@@ -4281,34 +4301,60 @@ v: (() => {
                 numStyle: `width:30px;height:30px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;${on ? 'background:#022F36;color:#fff;' : 'background:#ECEEF1;color:#4A5464;'}`,
                 labelStyle: `font-size:15.5px;font-weight:600;color:${on ? '#0D0D0F' : '#4A5464'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;`,
                 barStyle: on ? 'display:block;height:100%;background:#022F36;border-radius:9999px;animation:vbStepBar 5s linear both;' : 'display:block;height:100%;width:0;' }; }) }; })(),
-          ...(() => { const c = (this.props.planLayout ?? 'Centered') === 'Centered', v2 = (this.props.foundVersion ?? 'Live matches') !== 'Number card';
+          pd: (() => { const step = st.vbStepIdx || 0, p = Math.min(1, (st.vbStepT || 0) / 5200), ink = '#022F36';
+            const WHY = "I've spent 6 years building payment systems, and Stripe's infra work is exactly what I want to do next.";
+            const shown = step === 0 ? Math.min(3, Math.floor(Math.max(0, p - 0.04) / 0.12) + 1) : 3;
+            const sending = p > 0.62 && p <= 0.74, done = p > 0.74, pct = done ? 100 : Math.min(96, Math.round(p / 0.62 * 96));
+            const J = [['Stripe','Backend Engineer','Stripe · Remote',94,'stripe.svg'],['Notion','Software Engineer, Search','Notion · Remote',91,'notion.svg'],['Ramp','Full-Stack Engineer','Ramp · New York',88,'ramp.png']];
+            const stat = (i) => step === 0 ? 'match' : step === 1 ? (i === 0 ? (done ? 'Applied' : 'Applying') : 'Applied') : 'Applied';
+            return { s0: step === 0, s1: step === 1, s2: step === 2,
+              title: step === 0 ? 'Finding roles for you' : step === 1 ? 'Applying for you' : 'Keeping you posted',
+              onEnter: () => { this._vbPdHover = true; }, onLeave: () => { this._vbPdHover = false; },
+              scanned: Math.round(2400 * Math.min(1, p * 3)).toLocaleString('en-US'),
+              statusText: done ? 'Submitted ✓' : sending ? 'Sending…' : pct + '%', statusStyle: `color:${done ? '#1F7A4D' : '#4B5563'};`,
+              barStyle: `height:100%;width:${pct}%;background:${done ? '#1F8A5B' : ink};border-radius:999px;transition:width .2s linear,background .3s;`,
+              nameStyle: `font-size:13px;font-weight:600;color:#111827;opacity:${p > 0.02 ? 1 : 0};transition:opacity .25s;`,
+              authStyle: `font-size:13px;font-weight:600;color:#111827;opacity:${p > 0.07 ? 1 : 0};transition:opacity .25s;`,
+              typed: WHY.slice(0, Math.round(WHY.length * Math.min(1, Math.max(0, (p - 0.12) / 0.48)))), caret: p <= 0.62,
+              sendLabel: done ? 'Sent ✓' : sending ? 'Sending…' : 'Send application',
+              sendStyle: `display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:${done ? '#1F7A4D' : ink};opacity:${p > 0.5 ? 1 : .35};transform:${sending ? 'scale(.94)' : 'none'};transition:transform .15s,background .3s,opacity .3s;`,
+              m1: p >= 0.05, m2: p >= 0.35, m3: p >= 0.62,
+              rows: J.slice(0, step === 2 ? 1 : shown).map(([co, role, where, m, f], i) => { const s = stat(i);
+                return { co, role, where, pill: s === 'Applied' ? '✓ Applied' : s === 'Applying' ? 'Applying…' : m + '% match',
+                  logoStyle: `width:38px;height:38px;border-radius:10px;flex-shrink:0;background:#fff url('assets/logos/${f}') center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.06);`,
+                  pillStyle: `display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap;color:${s === 'Applied' ? '#1F7A4D' : s === 'Applying' ? '#0A6E6E' : '#374151'};background:${s === 'Applied' ? '#E7F6EE' : s === 'Applying' ? '#E0F5F5' : '#F3F4F6'};` }; }),
+              skels: step === 0 ? J.slice(shown).map(([co]) => ({ co })) : [],
+              tabs: ['Finds the roles','Fills and sends','Updates you on WhatsApp'].map((label, i) => { const on = i === step; return { n: i + 1, label, on,
+                onClick: () => { this.setState({ vbStepIdx: i }); this.vbStepRestart(); },
+                labelStyle: `display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:${on ? '#111827' : '#4B5563'};`,
+                numStyle: `width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;background:${on ? ink : '#E5E7EB'};color:${on ? '#fff' : '#4B5563'};`,
+                barStyle: `display:block;height:100%;background:${ink};border-radius:999px;width:${on ? p * 100 : i < step ? 100 : 0}%;` }; }) }; })(),
+          ...(() => { const c = (this.props.planLayout ?? 'Two columns') === 'Centered', v2 = (this.props.foundVersion ?? 'Live matches') !== 'Number card';
             return { planV1: !c && !v2, planV2: !c && v2,
-              planHead: `display:flex;align-items:center;justify-content:${c ? 'center' : 'space-between'};gap:16px;margin-bottom:${c ? '28px' : '34px'};`,
-              planGrid: c ? 'display:flex;flex-direction:column;align-items:center;gap:24px;max-width:600px;margin:0 auto;' : 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:40px;align-items:start;',
-              planLeft: c ? 'display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;width:100%;' : 'display:flex;flex-direction:column;gap:18px;min-width:0;',
-              planH1: `font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:${c ? 'clamp(28px,3.4vw,36px)' : '46px'};font-weight:700;color:#022F36;letter-spacing:-0.02em;line-height:1.12;text-wrap:balance;`,
+              planHead: `display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:${c ? '28px' : '34px'};`,
+              planGrid: c ? 'display:flex;flex-direction:column;align-items:center;gap:24px;max-width:600px;margin:0 auto;' : 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:48px;align-items:start;',
+              planLeft: c ? 'display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;width:100%;' : 'display:flex;flex-direction:column;gap:20px;min-width:0;',
+              planH1: `font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:${c ? 'clamp(28px,3.4vw,36px)' : 'clamp(34px,3.6vw,52px)'};font-weight:700;color:#022F36;letter-spacing:-0.035em;line-height:1.05;text-wrap:balance;`,
               planSub: `font-size:${c ? '17px' : '18px'};line-height:1.5;color:#23262E;max-width:520px;text-wrap:pretty;` }; })(),
           foundCount: (st.vbFoundN || 0).toLocaleString('en-US'), moreCountText: Math.max(FOUND_TOTAL - 8, 0).toLocaleString('en-US'),
           foundChips: [['icon icon-map-pin','Austin, TX + 2'],['icon icon-globe','Remote'],['icon icon-briefcase','Backend Engineer'],['icon icon-trending-up','Mid level']].map(([icon, label]) => ({ icon, label })),
           onFoundNext: () => { this.setState({ vbStage: 'plan', vbStepIdx: 0 }); this.vbStepRestart(); }, onBackFound: () => this.setState({ vbStage: 'found', vbFoundN: FOUND_TOTAL }), newToday: 12, moreCount: 26, searchLine: 'Backend Engineer, Full Stack Engineer · Austin, TX · Remote',
-          matchList: (() => { const D = { Miro:'miro.com', Linear:'linear.app', Notion:'notion.so', Vercel:'vercel.com', Datadog:'datadoghq.com', Ramp:'ramp.com', Discord:'discord.com', Coinbase:'coinbase.com', Airbnb:'airbnb.com', Spotify:'spotify.com', Stripe:'stripe.com', Figma:'figma.com' };
+          matchList: (() => { const D = { Miro:'miro.com', Linear:'linear.app', Notion:'notion.so', Vercel:'vercel.com', Datadog:'datadoghq.com', Ramp:'ramp.com', Discord:'discord.com', Coinbase:'coinbase.com', Airbnb:'airbnb.com', Spotify:'spotify.com', Stripe:'stripe.com', Figma:'figma.com' }, L = { Miro:'miro', Linear:'linear', Notion:'notion', Vercel:'vercel', Datadog:'datadog', Discord:'discord', Coinbase:'coinbase', Airbnb:'airbnb', Spotify:'spotify', Stripe:'stripe', Figma:'figma', Ramp:'ramp' };
             const l = (this.JOBS || []).slice(0, 8).map(j => ({ title: j.title, company: j.company, location: j.location, match: j.match, matchText: j.match + '% match', logoChar: j.logoChar, logoBg: j.logoBg,
-              logoStyle: D[j.company] ? 'position:absolute;inset:0;background:#fff url("https://www.google.com/s2/favicons?domain=' + D[j.company] + '&sz=128") center/72% no-repeat;' : 'display:none;' }));
+              logoStyle: L[j.company] ? 'position:absolute;inset:0;background:#fff url("assets/logos/' + L[j.company] + (j.company === 'Ramp' ? '.png' : '.svg') + '") center/cover no-repeat;' : 'display:none;' }));
             return [...l.map(x => ({ ...x, dup: false })), ...l.map(x => ({ ...x, dup: true }))]; })(),
           ...(() => { const zero = (this.props.planPrice ?? '$0 first') === '$0 first', q = st.vbPlan === 'quarterly';
             return { showDueBox: !zero,
               pickHead: zero ? 'Pick your plan. Both start free.' : 'Pick a plan for after your 5 free applications',
               afterLine: zero ? (q ? 'You won’t be charged today. After your 5th free application, we charge $49 every 3 months ($16.33/month).' : 'You won’t be charged today. After your 5th free application, we charge $19/month.')
                 : (q ? 'Then $49 every 3 months, after your 5th free application.' : 'Then $19/month, after your 5th free application.') }; })(),
-          pick: [['quarterly','ACCELERATOR','BEST VALUE · SAVE 14%','900','every 3 months','$16.33','$49 billed every 3 months'],['monthly','STARTER','','300','a month','$19','Billed monthly']]
-            .map(([k, label, badge, upTo, unit, big, billed]) => { const on = st.vbPlan === k, zero = (this.props.planPrice ?? '$0 first') === '$0 first';
-              const after = k === 'quarterly' ? 'then $16.33/mo, billed $49 every 3 months' : 'then $19/month';
-              return { label, badge, hasBadge: !!badge, upTo, unit, on,
-              big: zero ? '$0' : big, per: zero ? 'today' : '/month', billed: zero ? after : billed,
-              bigStyle: `font-size:26px;font-weight:800;letter-spacing:-0.02em;line-height:1;color:${zero ? '#00653C' : '#022F36'};`,
+          planCta: st.vbPlan === 'quarterly' ? 'Accelerator' : 'Starter',
+          pick: [['quarterly','ACCELERATOR','BEST VALUE · SAVE 14%','900','every 3 months','5¢','Then $16.33/mo, billed $49 every 3 months'],['monthly','STARTER','','300','a month','6¢','Then $19/mo, billed monthly']]
+            .map(([k, label, badge, upTo, unit, cents, after]) => { const on = st.vbPlan === k;
+              return { label, badge, hasBadge: !!badge, upTo, unit, cents, after, on,
               onClick: () => this.setState({ vbPlan: k }),
-              rowStyle: `display:flex;align-items:center;gap:14px;width:100%;text-align:left;font-family:inherit;cursor:pointer;border-radius:16px;padding:16px 18px;background:${on ? '#F0FCFF' : '#fff'};border:${on ? '2px solid #1D484F' : '1px solid #E5E7EB'};`,
-              radio: `width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;${on ? 'background:#1D484F;border:2px solid #1D484F;' : 'background:#fff;border:2px solid #A9B3B9;'}` }; }),
+              rowStyle: `display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font-family:inherit;cursor:pointer;border-radius:20px;padding:22px 22px;transition:background .15s,border-color .15s;background:${on ? '#EEF8F4' : '#fff'};border:${on ? '2px solid #1D3A40' : '1.5px solid #E1E5E8'};box-shadow:${on ? '0 6px 18px rgba(2,47,54,.08)' : 'none'};`,
+              radio: `width:26px;height:26px;margin-top:-1px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;${on ? 'background:#1D3A40;border:2px solid #1D3A40;' : 'background:#fff;border:2px solid #A9B3B9;'}` }; }),
           planPer: P.per === 'quarter' ? '3 months' : 'month',
           ...(() => { const ap = st.vbPay === 'apple';
             const tab = (on) => `display:flex;align-items:center;gap:10px;justify-content:flex-start;height:58px;padding:0 18px;border-radius:12px;font-family:inherit;font-size:16px;font-weight:600;color:#0D0D0F;cursor:pointer;${on ? 'border:1.5px solid #1D484F;background:#F0FCFF;' : 'border:1px solid #D5DBDF;background:#fff;'}`;
