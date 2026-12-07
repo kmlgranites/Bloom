@@ -97,6 +97,63 @@
     .saved-actions button{flex:1;justify-content:center;}
     .info-strip{align-items:flex-start !important;}
   }
+  /* Plan step on phones: only the plan card */
+  @media (max-width:760px){
+    .pl-wrap{padding:12px 16px 28px !important;}
+    .pl-head{margin-bottom:14px !important;}
+    .pl-head img{height:24px !important;}
+    .pl-back{width:40px !important;height:40px !important;}
+    .pl-grid{display:block !important;}
+    .pl-left{display:none !important;}
+    .pl-screen{background:#FFFFFF !important;}
+    .pl-card{padding:8px 0 0 !important;border:none !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;gap:16px !important;}
+    .pl-card h2{font-size:26px !important;}
+    .pl-sub{font-size:14px !important;}
+    .pl-rows{gap:10px !important;}
+    .pl-row{padding:16px 14px !important;gap:12px !important;border-radius:16px !important;align-items:flex-start !important;}
+    .pl-row > span:first-child{margin-top:2px;}
+    .pl-name{font-size:15px !important;}
+    .pl-line{font-size:13.5px !important;white-space:normal !important;}
+    .pl-bill{font-size:12.5px !important;white-space:normal !important;}
+    .pl-price{font-size:28px !important;}
+    .pl-today{font-size:13px !important;}
+    .pl-cta{position:sticky;bottom:12px;z-index:2;height:54px !important;font-size:17px !important;}
+    .pl-foot{font-size:13.5px !important;}
+  }
+  .pl-m .pl-wrap{padding:12px 16px 28px !important;}
+  .pl-m .pl-head{margin-bottom:14px !important;}
+  .pl-m .pl-head img{height:24px !important;}
+  .pl-m .pl-back{width:40px !important;height:40px !important;}
+  .pl-m .pl-grid{display:block !important;}
+  .pl-m .pl-left{display:none !important;}
+  .pl-screen:has(.pl-m){background:#FFFFFF !important;}
+  .pl-m .pl-card{padding:8px 0 0 !important;border:none !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;gap:16px !important;}
+  .pl-m .pl-card h2{font-size:26px !important;}
+  .pl-m .pl-sub{font-size:14px !important;}
+  .pl-m .pl-rows{gap:10px !important;}
+  .pl-m .pl-row{padding:16px 14px !important;gap:12px !important;border-radius:16px !important;align-items:flex-start !important;}
+  .pl-m .pl-row > span:first-child{margin-top:2px;}
+  .pl-m .pl-name{font-size:15px !important;}
+  .pl-m .pl-line{font-size:13.5px !important;white-space:normal !important;}
+  .pl-m .pl-bill{font-size:12.5px !important;white-space:normal !important;}
+  .pl-m .pl-price{font-size:28px !important;}
+  .pl-m .pl-today{font-size:13px !important;}
+  .pl-m .pl-cta{position:sticky;bottom:12px;z-index:2;height:54px !important;font-size:17px !important;}
+  .pl-m .pl-foot{font-size:13.5px !important;}
+  /* Checkout: when the two columns stack, line them up on one axis */
+  @media (max-width:960px){
+    .ck-left,.ck-right{flex-basis:100% !important;justify-content:center !important;padding:24px 16px !important;}
+    .ck-left{border-right:none !important;border-bottom:1px solid #EEF0F2;padding-bottom:16px !important;}
+    .ck-right{padding-top:24px !important;padding-bottom:40px !important;}
+  }
+  .ck-m .ck-left,.ck-m .ck-right{flex-basis:100% !important;justify-content:center !important;padding:24px 16px !important;}
+  .ck-m .ck-left{border-right:none !important;border-bottom:1px solid #EEF0F2;padding-top:12px !important;padding-bottom:16px !important;}
+  .ck-m .ck-right{padding-top:24px !important;padding-bottom:40px !important;}
+  /* Same side edges on every paid-flow screen on phones */
+  @media (max-width:760px){
+    .fd-wrap{padding:20px 16px 0 !important;}
+    .pl-wrap{padding-left:16px !important;padding-right:16px !important;}
+  }
 </style>
 <script src="./image-slot.js"></script>
 </helmet>
@@ -1554,7 +1611,7 @@
               <span style="{{ p.style }}"></span>
             </sc-for>
           </div>
-          <div style="position:relative;max-width:720px;min-height:100%;margin:0 auto;padding:24px 24px 0;display:flex;flex-direction:column;align-items:stretch;gap:16px;box-sizing:border-box;">
+          <div class="fd-wrap" style="{{ vb.foundInnerStyle }}">
             <img src="assets/bloom-logo.svg" alt="Bloom" style="height:26px;align-self:center;margin-bottom:12px;">
             <div style="display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,28px);">
               <img src="assets/laurel-left.svg" alt="" style="width:clamp(34px,5vw,52px);height:auto;flex-shrink:0;">
@@ -1617,18 +1674,18 @@
         </div>
       </sc-if>
       <sc-if value="{{ vb.isPlanStep }}" hint-placeholder-val="{{ false }}">
-        <div data-screen-label="Matches + plan" style="position:absolute;inset:0;overflow-y:auto;background:linear-gradient(180deg,#EAF8F8 0%,#F7FAFB 380px);">
-          <div style="max-width:1240px;margin:0 auto;padding:22px 32px 48px;">
-            <div style="{{ vb.planHead }}">
+        <div class="pl-screen" data-screen-label="Matches + plan" style="position:absolute;inset:0;overflow-y:auto;background:linear-gradient(180deg,#EAF8F8 0%,#F7FAFB 380px);">
+          <div class="pl-wrap {{ vb.plMobileClass }}" style="{{ vb.plWrapStyle }}">
+            <div class="pl-head" style="{{ vb.planHead }}">
               <div style="display:flex;align-items:center;gap:14px;">
-                <button onClick="{{ vb.onBackFound }}" aria-label="Back to your matches" style="width:44px;height:44px;border-radius:9999px;border:1px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#0D0D0F;box-shadow:0 1px 2px rgba(2,47,54,0.06);flex-shrink:0;" style-hover="background:#F2F5F8;"><i class="icon icon-arrow-left" aria-hidden="true" style="font-size:20px;"></i></button>
+                <button class="pl-back" onClick="{{ vb.onBackFound }}" aria-label="Back to your matches" style="width:44px;height:44px;border-radius:9999px;border:1px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#0D0D0F;box-shadow:0 1px 2px rgba(2,47,54,0.06);flex-shrink:0;" style-hover="background:#F2F5F8;"><i class="icon icon-arrow-left" aria-hidden="true" style="font-size:20px;"></i></button>
                 <img src="assets/bloom-logo.svg" alt="Bloom" style="height:30px;">
               </div>
               <span style="display:flex;align-items:center;gap:7px;font-size:14px;color:#4A5464;"><i class="icon icon-lock" aria-hidden="true" style="font-size:15px;"></i>Secure checkout</span>
             </div>
-            <div style="{{ vb.planGrid }}">
+            <div class="pl-grid" style="{{ vb.planGrid }}">
 
-              <div style="{{ vb.planLeft }}">
+              <div class="pl-left" style="{{ vb.planLeft }}">
                 <h1 style="{{ vb.planH1 }}">Let Bloom apply.<br>You do the interviews.</h1>
                 <p style="{{ vb.planSub }}">Bloom finds roles that fit you and sends tailored applications every day, while you get on with your week.</p>
                 <sc-if value="{{ vb.planV1 }}" hint-placeholder-val="{{ false }}">
@@ -1710,30 +1767,30 @@
               </div>
 
               <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
-                <div style="background:#fff;border:1px solid #E5E7EB;border-radius:28px;box-shadow:0 12px 36px rgba(2,47,54,0.08);padding:32px;display:flex;flex-direction:column;gap:18px;">
+                <div class="pl-card" style="background:#fff;border:1px solid #E5E7EB;border-radius:28px;box-shadow:0 12px 36px rgba(2,47,54,0.08);padding:32px;display:flex;flex-direction:column;gap:18px;">
                   <div style="display:flex;flex-direction:column;gap:6px;">
                     <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:32px;font-weight:700;color:#022F36;letter-spacing:-0.02em;line-height:1.15;">Choose your plan</h2>
-                    <span style="font-size:15px;color:#4A5464;">Both start at $0 today. Your first 5 applications are free.</span>
+                    <span class="pl-sub" style="font-size:15px;color:#4A5464;">Both start at $0 today. Your first 5 applications are free.</span>
                   </div>
-                  <div role="radiogroup" aria-label="Plan" style="display:flex;flex-direction:column;gap:14px;">
+                  <div class="pl-rows" role="radiogroup" aria-label="Plan" style="display:flex;flex-direction:column;gap:14px;">
                     <sc-for list="{{ vb.pick }}" as="p" hint-placeholder-count="2">
-                      <button role="radio" aria-checked="{{ p.on }}" onClick="{{ p.onClick }}" style="{{ p.rowStyle }}">
+                      <button class="pl-row" role="radio" aria-checked="{{ p.on }}" onClick="{{ p.onClick }}" style="{{ p.rowStyle }}">
                         <span style="{{ p.radio }}"><sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
                         <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
-                          <span style="display:flex;align-items:center;gap:10px;white-space:nowrap;"><span style="font-size:17px;font-weight:700;letter-spacing:0.04em;color:#0D0D0F;">{{ p.label }}</span><sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background:#022F36;color:#fff;border-radius:9999px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:0.05em;">{{ p.badge }}</span></sc-if></span>
-                          <span style="font-size:14.5px;color:#23262E;white-space:nowrap;">Up to <b style="font-weight:700;">{{ p.upTo }}</b> tailored applications</span>
-                          <span style="font-size:13.5px;color:#23262E;white-space:nowrap;"><sc-if value="{{ p.hasStrike }}" hint-placeholder-val="{{ false }}"><s style="color:#5C6773;margin-right:5px;">{{ p.strike }}</s></sc-if><b style="font-weight:700;">{{ p.bill }}</b></span>
+                          <span style="display:flex;align-items:center;gap:10px;white-space:nowrap;"><span class="pl-name" style="font-size:17px;font-weight:700;letter-spacing:0.04em;color:#0D0D0F;">{{ p.label }}</span><sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background:#022F36;color:#fff;border-radius:9999px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:0.05em;">{{ p.badge }}</span></sc-if></span>
+                          <span class="pl-line" style="font-size:14.5px;color:#23262E;white-space:nowrap;">Up to <b style="font-weight:700;">{{ p.upTo }}</b> tailored applications</span>
+                          <span class="pl-bill" style="font-size:13.5px;color:#23262E;white-space:nowrap;"><sc-if value="{{ p.hasStrike }}" hint-placeholder-val="{{ false }}"><s style="color:#5C6773;margin-right:5px;">{{ p.strike }}</s></sc-if><b style="font-weight:700;">{{ p.bill }}</b></span>
                         </span>
                         <span style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:7px;">
-                          <span style="display:flex;align-items:baseline;gap:5px;white-space:nowrap;"><span style="font-size:34px;font-weight:800;color:#022F36;letter-spacing:-0.03em;line-height:1;">$0</span><span style="font-size:14.5px;color:#4A5464;">today</span></span>
+                          <span style="display:flex;align-items:baseline;gap:5px;white-space:nowrap;"><span class="pl-price" style="font-size:34px;font-weight:800;color:#022F36;letter-spacing:-0.03em;line-height:1;">$0</span><span class="pl-today" style="font-size:14.5px;color:#4A5464;">today</span></span>
                           <sc-if value="{{ p.hasSave }}" hint-placeholder-val="{{ false }}"><span style="background:#E3F7EC;color:#00653C;border-radius:9999px;padding:4px 11px;font-size:12.5px;font-weight:700;letter-spacing:0.04em;white-space:nowrap;">{{ p.save }}</span></sc-if>
                         </span>
                       </button>
                     </sc-for>
                   </div>
-                  <button onClick="{{ vb.onToCard }}" style="width:100%;height:58px;border-radius:9999px;background:linear-gradient(180deg,#1D484F 0%,#022F36 100%);border:none;font-family:inherit;font-size:19px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(2,47,54,0.18);" style-hover="background:#022F36;">Start free with {{ vb.planCta }}</button>
+                  <button class="pl-cta" onClick="{{ vb.onToCard }}" style="width:100%;height:58px;border-radius:9999px;background:linear-gradient(180deg,#1D484F 0%,#022F36 100%);border:none;font-family:inherit;font-size:19px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(2,47,54,0.18);" style-hover="background:#022F36;">Start free with {{ vb.planCta }}</button>
                   <div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
-                    <span style="font-size:15px;line-height:1.5;color:#23262E;">$0 today. We only charge after your 5th application. Cancel anytime.</span>
+                    <span class="pl-foot" style="font-size:15px;line-height:1.5;color:#23262E;">$0 today. We only charge after your 5th application. Cancel anytime.</span>
                     <span style="display:flex;align-items:center;gap:7px;font-size:14px;color:#4A5464;"><i class="icon icon-lock" aria-hidden="true" style="font-size:15px;"></i>Secure checkout · Powered by Dodo Payments</span>
                   </div>
                 </div>
@@ -1744,8 +1801,8 @@
       </sc-if>
 
       <sc-if value="{{ vb.isCardStep }}" hint-placeholder-val="{{ false }}">
-        <div data-screen-label="Checkout" style="position:absolute;inset:0;overflow-y:auto;background:#fff;display:flex;flex-wrap:wrap;">
-          <div style="flex:1 1 420px;background:#fff;border-right:1px solid #EEF0F2;padding:44px clamp(24px,5vw,72px);display:flex;justify-content:flex-end;">
+        <div class="{{ vb.ckClass }}" data-screen-label="Checkout" style="{{ vb.ckStyle }}">
+          <div class="ck-left" style="flex:1 1 420px;background:#fff;border-right:1px solid #EEF0F2;padding:44px clamp(24px,5vw,72px);display:flex;justify-content:flex-end;">
             <div style="width:100%;max-width:520px;display:flex;flex-direction:column;">
               <div style="display:flex;align-items:center;gap:14px;margin-bottom:44px;">
                 <button onClick="{{ vb.onBackPlan }}" aria-label="Back to plans" style="width:36px;height:36px;border-radius:8px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#0D0D0F;" style-hover="background:#F2F5F8;"><i class="icon icon-arrow-left" style="font-size:20px;"></i></button>
@@ -1765,7 +1822,7 @@
             </div>
           </div>
 
-          <div style="flex:1 1 460px;padding:44px clamp(24px,5vw,72px);">
+          <div class="ck-right" style="flex:1 1 460px;padding:44px clamp(24px,5vw,72px);display:flex;justify-content:flex-start;">
             <div style="width:100%;max-width:520px;display:flex;flex-direction:column;gap:20px;">
               <div role="radiogroup" aria-label="Payment method" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;">
                 <button role="radio" aria-checked="{{ vb.payCard }}" onClick="{{ vb.onPayCard }}" style="{{ vb.payCardStyle }}"><i class="icon icon-credit-card" style="font-size:20px;color:#1D484F;"></i><span>Card</span></button>
@@ -4347,6 +4404,11 @@ v: (() => {
               pickHead: zero ? 'Pick your plan. Both start free.' : 'Pick a plan for after your 5 free applications',
               afterLine: zero ? (q ? 'You won’t be charged today. After your 5th free application, we charge $49 every 3 months ($16.33/month).' : 'You won’t be charged today. After your 5th free application, we charge $19/month.')
                 : (q ? 'Then $49 every 3 months, after your 5th free application.' : 'Then $19/month, after your 5th free application.') }; })(),
+          ...(() => { const ph = false;
+            return { plMobileClass: ph ? 'pl-m' : '', ckClass: ph ? 'ck-m' : '',
+              foundInnerStyle: `position:relative;max-width:${ph ? '390px' : '720px'};min-height:100%;margin:0 auto;padding:${ph ? '20px 16px 0' : '24px 24px 0'};display:flex;flex-direction:column;align-items:stretch;gap:16px;box-sizing:border-box;${ph ? 'background:#fff;' : ''}`,
+              ckStyle: ph ? 'position:absolute;top:0;bottom:0;left:50%;width:390px;margin-left:-195px;overflow-y:auto;background:#fff;display:flex;flex-wrap:wrap;align-content:flex-start;' : 'position:absolute;inset:0;overflow-y:auto;background:#fff;display:flex;flex-wrap:wrap;', ...(ph ? { planGrid: 'display:block;', planLeft: 'display:none;' } : {}),
+              plWrapStyle: ph ? 'max-width:390px;min-height:100%;margin:0 auto;box-sizing:border-box;background:#FFFFFF;' : 'max-width:1240px;margin:0 auto;padding:22px 32px 48px;' }; })(),
           planCta: st.vbPlan === 'quarterly' ? 'Accelerator' : 'Starter',
           pick: [['quarterly','ACCELERATOR','','900','$57','$49 billed every 3 months','SAVE $8'],['monthly','STARTER','','300','','$19 billed monthly','']]
             .map(([k, label, badge, upTo, strike, bill, save]) => { const on = st.vbPlan === k;
