@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="731df05e-8e4e-46c4-ad5b-c2b30c5f1ecd"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/bloom-design-system-019dd285-6635-7cde-a3a1-528e983a1810/colors_and_type.css">
+<script src="_ds/bloom-design-system-019dd285-6635-7cde-a3a1-528e983a1810/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/lucide-static@0.525.0/font/lucide.css">
+<style>
+  @font-face { font-family:"Proxima Soft"; src:url("fonts/proxima-nova-soft-regular.ttf"); font-weight:400; }
+  @font-face { font-family:"Proxima Soft"; src:url("fonts/proxima-nova-soft-medium.ttf"); font-weight:500; }
+  @font-face { font-family:"Proxima Soft"; src:url("fonts/proxima-nova-soft-semibold.ttf"); font-weight:600; }
+  @font-face { font-family:"Proxima Soft"; src:url("fonts/proxima-nova-soft-bold.ttf"); font-weight:700; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#FAFAFA;font-family:"Proxima Soft",system-ui,sans-serif;color:#23262E;line-height:1.4;}
+  h1,h2,h3{line-height:1.25;}
+  a{color:#1D484F;font-weight:600;} a:hover{color:#022F36;}
+  .icon{font-family:lucide;font-style:normal;}
+  @keyframes toastIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</helmet>
+
+<div style="max-width:1120px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:44px;">
+
+  <!-- ===== HEADER ===== -->
+  <header style="display:flex;flex-direction:column;gap:10px;">
+    <div style="display:flex;align-items:center;gap:10px;"><img src="assets/bloom-logo.svg" alt="Bloom" style="height:26px;"><span style="font-size:13px;font-weight:700;letter-spacing:0.06em;color:#4A5464;text-transform:uppercase;">Conversion exploration · Variant B</span></div>
+    <h1 style="font-size:38px;font-weight:700;color:#022F36;letter-spacing:-0.02em;line-height:1.15;text-wrap:pretty;">Card upfront, then 5 free applications</h1>
+    <p style="font-size:17px;line-height:1.55;color:#4A5464;max-width:760px;text-wrap:pretty;">Signup, onboarding, pick a plan and add a card. The first 5 auto-applications are free. When the 5th is submitted, the plan starts. This page covers the funnel problem, the flow, a test plan and what dev needs to confirm.</p>
+  </header>
+
+  <!-- ===== 1. FUNNEL ===== -->
+  <section data-screen-label="01 Funnel" style="display:flex;flex-direction:column;gap:18px;">
+    <h2 style="font-size:24px;font-weight:700;color:#022F36;">1. Where the funnel breaks</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+      <sc-for list="{{ funnel }}" as="f" hint-placeholder-count="4">
+        <div style="background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;">
+          <span style="font-size:13px;font-weight:600;color:#4A5464;">{{ f.label }}</span>
+          <span style="font-size:32px;font-weight:700;color:#022F36;letter-spacing:-0.02em;">{{ f.n }}</span>
+          <span style="{{ f.stepStyle }}">{{ f.step }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background:#FFF4EF;border:1px solid #F9D9CB;border-radius:14px;padding:18px 22px;display:flex;gap:14px;align-items:flex-start;">
+      <i class="icon icon-triangle-alert" style="font-size:20px;color:#F76638;margin-top:2px;"></i>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:15.5px;line-height:1.55;">
+        <b style="color:#0D0D0F;">The leak is after the free swipes, not before.</b>
+        <span>234 people used all 5 free swipes, so they got value. Only 3 paid (1.3%). Asking for a card at the moment free credits run out is too late: the user has already decided Bloom is free.</span>
+        <span>Variant B moves the payment decision to the start, while intent is highest, and makes paying the default when credits run out.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. FLOW PROTOTYPE ===== -->
+  <section data-screen-label="02 Variant B flow" style="display:flex;flex-direction:column;gap:18px;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <h2 style="font-size:24px;font-weight:700;color:#022F36;line-height:1.3;">2. Variant B flow (clickable)</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button onClick="{{ onReset }}" style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #E5E7EB;border-radius:9999px;padding:8px 16px;font-family:inherit;font-size:14px;font-weight:600;color:#1D484F;cursor:pointer;white-space:nowrap;"><i class="icon icon-rotate-ccw" style="font-size:15px;"></i>Restart</button>
+        <button onClick="{{ onToggleFail }}" style="{{ failBtnStyle }}"><i class="icon icon-credit-card" style="font-size:15px;"></i>{{ failBtnLabel }}</button>
+      </div>
+    </div>
+
+    <!-- stepper -->
+    <div role="tablist" style="display:flex;gap:6px;flex-wrap:wrap;">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+        <button role="tab" aria-selected="{{ s.on }}" onClick="{{ s.onClick }}" style="{{ s.style }}"><span style="{{ s.numStyle }}">{{ s.n }}</span>{{ s.label }}</button>
+      </sc-for>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start;">
+      <!-- screen -->
+      <div style="background:#fff;border:1px solid #E5E7EB;border-radius:20px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.08);overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #EDEEF0;">
+          <img src="assets/bloom-logo.svg" alt="Bloom" style="height:22px;">
+          <span style="{{ pillStyle }}"><i class="icon icon-zap" style="font-size:13px;"></i>{{ pillText }}</span>
+        </div>
+        <div style="padding:28px 28px 30px;min-height:470px;display:flex;flex-direction:column;gap:18px;position:relative;">
+
+          <!-- step 1 -->
+          <sc-if value="{{ isS0 }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;">
+              <span style="width:56px;height:56px;border-radius:50%;background:#E3F7EC;display:flex;align-items:center;justify-content:center;"><i class="icon icon-circle-check" style="font-size:30px;color:#00B16B;"></i></span>
+              <h3 style="font-size:26px;font-weight:700;color:#0D0D0F;">You’re all set, Dillan</h3>
+              <p style="font-size:16px;line-height:1.55;color:#4A5464;max-width:440px;">We found 30+ Software Engineering roles in Texas that match your resume. Pick a plan to start applying. Your first 5 applications are free.</p>
+              <button onClick="{{ onNext }}" style="background:#1D484F;border:none;border-radius:9999px;height:50px;padding:0 30px;font-family:inherit;font-size:16px;font-weight:700;color:#fff;cursor:pointer;" style-hover="background:#022F36;">Choose a plan</button>
+              <span style="font-size:13px;color:#4A5464;">Onboarding stays the same as today. Only this last screen is new.</span>
+            </div>
+          </sc-if>
+
+          <!-- step 2 plans -->
+          <sc-if value="{{ isS1 }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div>
+                <h3 style="font-size:24px;font-weight:700;color:#0D0D0F;margin-bottom:6px;">Pick your plan</h3>
+                <p style="font-size:15px;color:#4A5464;">Your first 5 applications are free. You won’t be charged today.</p>
+              </div>
+              <div role="radiogroup" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+                <sc-for list="{{ plans }}" as="p" hint-placeholder-count="2">
+                  <button role="radio" aria-checked="{{ p.on }}" onClick="{{ p.onClick }}" style="{{ p.style }}">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                      <span style="font-size:17px;font-weight:700;color:#0D0D0F;">{{ p.name }}</span>
+                      <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background:#FFF4EF;color:#C2410C;border-radius:9999px;padding:3px 10px;font-size:12px;font-weight:700;">{{ p.badge }}</span></sc-if>
+                    </div>
+                    <div style="display:flex;align-items:baseline;gap:5px;margin-top:6px;"><span style="font-size:30px;font-weight:800;color:#022F36;">{{ p.price }}</span><span style="font-size:14px;color:#4A5464;">{{ p.per }}</span></div>
+                    <span style="font-size:14px;color:#23262E;margin-top:6px;">{{ p.credits }}</span>
+                    <span style="font-size:13px;color:#4A5464;margin-top:2px;">{{ p.sub }}</span>
+                  </button>
+                </sc-for>
+              </div>
+              <button onClick="{{ onNext }}" style="align-self:flex-start;background:#1D484F;border:none;border-radius:9999px;height:50px;padding:0 30px;font-family:inherit;font-size:16px;font-weight:700;color:#fff;cursor:pointer;" style-hover="background:#022F36;">Continue with {{ planName }}</button>
+            </div>
+          </sc-if>
+
+          <!-- step 3 payment -->
+          <sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <h3 style="font-size:24px;font-weight:700;color:#0D0D0F;">Add your card</h3>
+              <div style="background:#F5F8FA;border:1px solid #EDEEF0;border-radius:14px;padding:4px 16px;">
+                <sc-for list="{{ summary }}" as="r" hint-placeholder-count="4">
+                  <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:{{ r.border }};font-size:15px;"><span style="color:#4A5464;">{{ r.k }}</span><span style="{{ r.vStyle }}">{{ r.v }}</span></div>
+                </sc-for>
+              </div>
+              <div style="border:1.5px dashed #A9B3B9;border-radius:12px;padding:20px;display:flex;align-items:center;gap:12px;color:#4A5464;font-size:14.5px;">
+                <i class="icon icon-lock" style="font-size:20px;color:#1D484F;"></i>
+                <span>Dodo Payments secure card form goes here. Card is saved for later, not charged.</span>
+              </div>
+              <button onClick="{{ onConsent }}" role="checkbox" aria-checked="{{ consent }}" style="display:flex;align-items:flex-start;gap:12px;text-align:left;background:none;border:none;padding:0;font-family:inherit;font-size:14px;line-height:1.5;color:#23262E;cursor:pointer;">
+                <span style="{{ consentBox }}"><sc-if value="{{ consent }}" hint-placeholder-val="{{ false }}"><i class="icon icon-check" style="font-size:14px;color:#fff;"></i></sc-if></span>
+                <span>{{ consentText }}</span>
+              </button>
+              <button onClick="{{ onStartFree }}" disabled="{{ notConsent }}" style="{{ startStyle }}">Start my 5 free applications</button>
+              <span style="display:flex;align-items:center;gap:7px;font-size:13px;color:#4A5464;"><i class="icon icon-shield-check" style="font-size:15px;color:#00B16B;"></i>$0 today. We’ll email you before your first charge.</span>
+            </div>
+          </sc-if>
+
+          <!-- step 4 free applications -->
+          <sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div style="background:#F0FCFF;border:1px solid #B8EAF5;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <span style="font-size:18px;font-weight:700;color:#022F36;line-height:1.3;">{{ freeTitle }}</span>
+                  <span style="font-size:14px;font-weight:600;color:#1D484F;">{{ freeSub }}</span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;" aria-hidden="true">
+                  <sc-for list="{{ segs }}" as="g" hint-placeholder-count="5"><span style="{{ g.style }}"></span></sc-for>
+                </div>
+                <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#4A5464;">
+                  <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:3px;background:#1D484F;"></span>Submitted</span>
+                  <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:3px;background:repeating-linear-gradient(45deg,#8FB8BF 0 3px,#D9E4E8 3px 6px);"></span>On hold (submitting)</span>
+                  <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:3px;background:#D9E4E8;"></span>Free</span>
+                </div>
+                <span style="font-size:13.5px;line-height:1.45;color:#4A5464;">{{ freeNote }}</span>
+              </div>
+              <div style="border:1px solid #E5E7EB;border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:14px;">
+                <span style="width:44px;height:44px;border-radius:10px;background:{{ job.bg }};color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">{{ job.c }}</span>
+                <div style="flex:1;min-width:0;"><div style="font-size:16px;font-weight:700;color:#0D0D0F;">{{ job.t }}</div><div style="font-size:14px;color:#4A5464;margin-top:2px;">{{ job.co }} · Austin, TX</div></div>
+                <button onClick="{{ onApply }}" disabled="{{ cantApply }}" style="{{ applyStyle }}">Apply</button>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:13px;color:#4A5464;">Apply holds a credit. It’s only used when the application is submitted.</span>
+                <button onClick="{{ onToggleNextFail }}" style="{{ nextFailStyle }}"><i class="icon icon-circle-x" style="font-size:14px;"></i>{{ nextFailLabel }}</button>
+              </div>
+              <sc-if value="{{ hasApps }}" hint-placeholder-val="{{ false }}">
+                <div style="border:1px solid #EDEEF0;border-radius:14px;padding:2px 14px;">
+                  <sc-for list="{{ apps }}" as="a" hint-placeholder-count="2">
+                    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:{{ a.border }};">
+                      <span style="width:30px;height:30px;border-radius:8px;background:{{ a.bg }};color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">{{ a.c }}</span>
+                      <span style="flex:1;min-width:0;font-size:14px;font-weight:600;color:#0D0D0F;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ a.co }}</span>
+                      <span style="{{ a.pill }}"><span style="{{ a.dot }}"></span>{{ a.label }}</span>
+                      <span style="font-size:12.5px;color:#4A5464;white-space:nowrap;min-width:92px;text-align:right;">{{ a.credit }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+                <div role="status" style="display:flex;align-items:flex-start;gap:12px;background:#0C2A2C;color:#fff;border-radius:14px;padding:14px 16px;animation:toastIn .25s ease;">
+                  <i class="{{ toastIcon }}" style="font-size:19px;color:#5AEBEB;margin-top:1px;"></i>
+                  <span style="font-size:14.5px;line-height:1.5;">{{ toastText }}</span>
+                </div>
+              </sc-if>
+              <sc-if value="{{ freeDone }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ onNext }}" style="align-self:flex-start;background:#1D484F;border:none;border-radius:9999px;height:48px;padding:0 26px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;">See what happens next</button>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <!-- step 5 activation -->
+          <sc-if value="{{ isS4 }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;">
+              <sc-if value="{{ payOk }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;">
+                  <span style="width:56px;height:56px;border-radius:50%;background:#E3F7EC;display:flex;align-items:center;justify-content:center;"><i class="icon icon-party-popper" style="font-size:28px;color:#00B16B;"></i></span>
+                  <h3 style="font-size:24px;font-weight:700;color:#0D0D0F;">You’re on {{ planName }}</h3>
+                  <p style="font-size:15.5px;line-height:1.55;color:#4A5464;max-width:440px;">{{ okBody }}</p>
+                  <div style="background:#F5F8FA;border:1px solid #EDEEF0;border-radius:14px;padding:4px 16px;align-self:stretch;">
+                    <sc-for list="{{ receipt }}" as="r" hint-placeholder-count="3">
+                      <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:{{ r.border }};font-size:14.5px;"><span style="color:#4A5464;">{{ r.k }}</span><span style="font-weight:600;color:#0D0D0F;">{{ r.v }}</span></div>
+                    </sc-for>
+                  </div>
+                  <button onClick="{{ onNext }}" style="background:#1D484F;border:none;border-radius:9999px;height:48px;padding:0 26px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;">Keep applying</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ payFail }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;">
+                  <span style="width:56px;height:56px;border-radius:50%;background:#FFF4EF;display:flex;align-items:center;justify-content:center;"><i class="icon icon-credit-card" style="font-size:26px;color:#F76638;"></i></span>
+                  <h3 style="font-size:24px;font-weight:700;color:#0D0D0F;">We couldn’t charge your card</h3>
+                  <p style="font-size:15.5px;line-height:1.55;color:#4A5464;max-width:440px;">Your bank declined the {{ planPrice }} payment for {{ planName }}. Your account and all 5 applications are safe. Auto-apply is paused until the payment goes through.</p>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button onClick="{{ onRetry }}" style="background:#1D484F;border:none;border-radius:9999px;height:48px;padding:0 24px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;">Try again</button>
+                    <button onClick="{{ onRetry }}" style="background:#fff;border:1px solid rgba(0,0,0,0.25);border-radius:9999px;height:48px;padding:0 24px;font-family:inherit;font-size:15px;font-weight:600;color:#0D0D0F;cursor:pointer;">Use a different card</button>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <!-- step 6 paid dashboard -->
+          <sc-if value="{{ isS5 }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <h3 style="font-size:22px;font-weight:700;color:#0D0D0F;">Plan &amp; credits</h3>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">
+                <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+                  <div style="background:#F5F8FA;border:1px solid #EDEEF0;border-radius:12px;padding:14px;"><div style="font-size:13px;color:#4A5464;">{{ s.k }}</div><div style="font-size:24px;font-weight:700;color:#022F36;margin-top:4px;">{{ s.v }}</div></div>
+                </sc-for>
+              </div>
+              <div style="border:1px solid #E5E7EB;border-radius:14px;padding:4px 16px;">
+                <sc-for list="{{ billing }}" as="r" hint-placeholder-count="4">
+                  <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:{{ r.border }};font-size:14.5px;"><span style="color:#4A5464;">{{ r.k }}</span><span style="font-weight:600;color:#0D0D0F;">{{ r.v }}</span></div>
+                </sc-for>
+              </div>
+              <button style="align-self:flex-start;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(0,0,0,0.25);border-radius:9999px;height:44px;padding:0 20px;font-family:inherit;font-size:15px;font-weight:600;color:#0D0D0F;cursor:pointer;">Manage subscription<i class="icon icon-external-link" style="font-size:15px;"></i></button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <!-- step notes -->
+      <aside style="display:flex;flex-direction:column;gap:12px;">
+        <div style="background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;">
+          <span style="font-size:12.5px;font-weight:700;letter-spacing:0.05em;color:#4A5464;text-transform:uppercase;">Step {{ stepNum }} · Why</span>
+          <span style="font-size:17px;font-weight:700;color:#0D0D0F;">{{ note.title }}</span>
+          <sc-for list="{{ note.points }}" as="pt" hint-placeholder-count="3">
+            <div style="display:flex;gap:9px;font-size:14.5px;line-height:1.5;color:#23262E;"><i class="icon icon-dot" style="font-size:18px;color:#1D484F;flex-shrink:0;"></i><span>{{ pt }}</span></div>
+          </sc-for>
+        </div>
+        <div style="background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px 22px;display:flex;flex-direction:column;gap:6px;">
+          <span style="font-size:12.5px;font-weight:700;letter-spacing:0.05em;color:#4A5464;text-transform:uppercase;">Events fired</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <sc-for list="{{ note.events }}" as="ev" hint-placeholder-count="2"><code style="background:#F5F6F7;border:1px solid #E5E7EB;border-radius:6px;padding:3px 8px;font-size:12.5px;color:#23262E;">{{ ev }}</code></sc-for>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== 3. WHAT IT WOULD TAKE ===== -->
+  <section data-screen-label="03 Break-even" style="display:flex;flex-direction:column;gap:18px;">
+    <h2 style="font-size:24px;font-weight:700;color:#022F36;">3. What Variant B needs to win</h2>
+    <p style="font-size:15.5px;line-height:1.55;color:#4A5464;max-width:760px;">Asking for a card will lose people at signup. Variant B only wins if the users who do add a card convert well enough to make up for it. Move the sliders to try assumptions. These are inputs, not predictions.</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:stretch;">
+      <div style="background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:20px;">
+        <sc-for list="{{ sliders }}" as="sl" hint-placeholder-count="3">
+          <label style="display:flex;flex-direction:column;gap:8px;">
+            <span style="display:flex;justify-content:space-between;gap:10px;font-size:15px;"><span style="font-weight:600;color:#0D0D0F;">{{ sl.label }}</span><b style="color:#1D484F;">{{ sl.val }}%</b></span>
+            <input type="range" min="{{ sl.min }}" max="{{ sl.max }}" step="1" value="{{ sl.val }}" onChange="{{ sl.onChange }}" aria-label="{{ sl.label }}" style="width:100%;accent-color:#1D484F;">
+            <span style="font-size:13px;color:#4A5464;">{{ sl.hint }}</span>
+          </label>
+        </sc-for>
+      </div>
+      <div style="background:#022F36;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;color:#fff;">
+        <span style="font-size:13px;font-weight:700;letter-spacing:0.05em;color:#5AEBEB;text-transform:uppercase;">Per 1,138 signups</span>
+        <div style="display:flex;align-items:baseline;gap:10px;"><span style="font-size:52px;font-weight:800;letter-spacing:-0.02em;">{{ calc.paid }}</span><span style="font-size:16px;opacity:.85;">paying users</span></div>
+        <span style="{{ calc.vsStyle }}">{{ calc.vs }}</span>
+        <div style="height:1px;background:rgba(255,255,255,0.15);"></div>
+        <sc-for list="{{ calc.rows }}" as="r" hint-placeholder-count="3">
+          <div style="display:flex;justify-content:space-between;gap:12px;font-size:14.5px;line-height:1.3;"><span style="opacity:.8;flex:1;min-width:0;">{{ r.k }}</span><b style="white-space:nowrap;">{{ r.v }}</b></div>
+        </sc-for>
+        <span style="font-size:13px;line-height:1.5;opacity:.75;margin-top:auto;">Today: 3 paying users (0.26% of signups). The break-even card-add rate for your other two inputs is {{ calc.breakEven }}.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. COMPETITORS ===== -->
+  <section data-screen-label="04 Competitors" style="display:flex;flex-direction:column;gap:18px;">
+    <h2 style="font-size:24px;font-weight:700;color:#022F36;">4. How competitors ask for money</h2>
+    <p style="font-size:15.5px;line-height:1.55;color:#4A5464;max-width:760px;">Most auto-apply tools use one of three models. Check each competitor’s signup and pricing page before the meeting and note which model it uses and what triggers the paywall.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
+      <sc-for list="{{ models }}" as="m" hint-placeholder-count="3">
+        <div style="{{ m.style }}">
+          <span style="font-size:13px;font-weight:700;color:#1D484F;">{{ m.tag }}</span>
+          <span style="font-size:18px;font-weight:700;color:#0D0D0F;">{{ m.name }}</span>
+          <span style="font-size:14.5px;line-height:1.5;color:#23262E;">{{ m.how }}</span>
+          <div style="display:flex;flex-direction:column;gap:5px;margin-top:4px;font-size:14px;line-height:1.45;">
+            <span><b style="color:#00824D;">+</b> {{ m.pro }}</span>
+            <span><b style="color:#C2410C;">−</b> {{ m.con }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background:#fff;border:1px solid #E5E7EB;border-radius:16px;overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;min-width:720px;font-size:14.5px;">
+        <thead><tr style="background:#F5F8FA;text-align:left;">
+          <th style="padding:12px 16px;font-weight:700;color:#0D0D0F;">Competitor</th>
+          <th style="padding:12px 16px;font-weight:700;color:#0D0D0F;">Card at signup?</th>
+          <th style="padding:12px 16px;font-weight:700;color:#0D0D0F;">Free allowance</th>
+          <th style="padding:12px 16px;font-weight:700;color:#0D0D0F;">Paywall trigger</th>
+          <th style="padding:12px 16px;font-weight:700;color:#0D0D0F;">Model</th>
+        </tr></thead>
+        <tbody>
+          <sc-for list="{{ comps }}" as="c" hint-placeholder-count="8">
+            <tr style="border-top:1px solid #F0F1F3;">
+              <td style="padding:12px 16px;"><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.name }}</a></td>
+              <td style="padding:12px 16px;color:#4A5464;">To check</td>
+              <td style="padding:12px 16px;color:#4A5464;">To check</td>
+              <td style="padding:12px 16px;color:#4A5464;">To check</td>
+              <td style="padding:12px 16px;color:#4A5464;">To check</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 5. TEST PLAN + DEV ===== -->
+  <section data-screen-label="05 Test plan" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;">
+    <div style="background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;">
+      <h2 style="font-size:20px;font-weight:700;color:#022F36;">5. A/B test plan</h2>
+      <sc-for list="{{ testPlan }}" as="t" hint-placeholder-count="5">
+        <div style="display:flex;flex-direction:column;gap:2px;font-size:14.5px;line-height:1.5;"><b style="color:#0D0D0F;">{{ t.k }}</b><span style="color:#23262E;">{{ t.v }}</span></div>
+      </sc-for>
+    </div>
+    <div style="background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;">
+      <h2 style="font-size:20px;font-weight:700;color:#022F36;">6. Decisions and dev checks</h2>
+      <sc-for list="{{ devChecks }}" as="d" hint-placeholder-count="6">
+        <div style="display:flex;gap:10px;font-size:14.5px;line-height:1.5;"><i class="{{ d.icon }}" style="{{ d.iconStyle }}"></i><span><b style="color:#0D0D0F;">{{ d.k }}</b> {{ d.v }}</span></div>
+      </sc-for>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultPlan&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;monthly&quot;,&quot;quarterly&quot;],&quot;default&quot;:&quot;monthly&quot;,&quot;tsType&quot;:&quot;'monthly' | 'quarterly'&quot;},&quot;paymentOutcome&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;success&quot;,&quot;failed&quot;],&quot;default&quot;:&quot;success&quot;,&quot;tsType&quot;:&quot;'success' | 'failed'&quot;}}">
+class Component extends DCLogic {
+  state = { step: 0, plan: null, consent: false, apps: [], nextFail: false, lastEvt: null, failNext: null, payState: null, cardRate: 8, reachRate: 32, keepRate: 70 };
+
+  renderVals() {
+    const st = this.state, p = this.props;
+    const plan = st.plan || p.defaultPlan || 'monthly';
+    const fail = st.failNext ?? (p.paymentOutcome === 'failed');
+    const P = plan === 'quarterly'
+      ? { name: 'Accelerator', price: '$49', per: 'quarter', credits: 900, renew: 'Feb 23, 2027', cycle: 'quarter' }
+      : { name: 'Starter', price: '$19', per: 'month', credits: 300, renew: 'Dec 23, 2026', cycle: 'month' };
+    const go = (n) => this.setState({ step: n });
+    const apps = st.apps || [];
+    const used = apps.filter(a => a.s === 'sub').length, held = apps.filter(a => a.s === 'pend').length;
+    const left = 5 - used - held, done = used >= 5, cantApply = done || left <= 0;
+    const btn = (on, dis) => `background:${dis ? '#C9D0D4' : '#1D484F'};border:none;border-radius:9999px;height:${on}px;padding:0 26px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;cursor:${dis ? 'not-allowed' : 'pointer'};`;
+    const labels = ['Onboarding done', 'Choose plan', 'Card & consent', 'Free applications', 'Plan starts', 'Paid dashboard'];
+    const rows = (a, strongLast) => a.map(([k, v], i) => ({ k, v, border: i ? '1px solid #E5E7EB' : 'none', vStyle: `font-weight:${strongLast && i === a.length - 1 ? 700 : 600};color:#0D0D0F;` }));
+
+    const toastMap = {
+      1: ['icon icon-send', '1 of 5 free applications used. 4 left.'],
+      3: ['icon icon-sparkles', `2 free applications left. After that, ${P.name} gives you ${P.credits} applications a ${P.cycle}.`],
+      4: ['icon icon-bell', `1 free application left. ${P.name} starts after your next one, at ${P.price}/${P.per}.`],
+      5: ['icon icon-circle-check', `Your 5 free applications are done. Starting ${P.name} now.`],
+    };
+    const tm = st.lastEvt === 'fail' ? ['icon icon-rotate-ccw', 'That application couldn’t be submitted, so your free credit is back.'] : st.lastEvt === 'sub' ? toastMap[used] : null;
+
+    const notes = [
+      { title: 'Keep onboarding as it is', points: ['No new steps before value. The user sees their match count first, which raises intent before the plan screen.', 'Variant A users go straight to the deck from here, as today.'], events: ['signup_completed', 'onboarding_completed'] },
+      { title: 'Plan choice before the card', points: ['Two plans only. Quarterly is pre-marked as the better deal (save 14%).', '"You won’t be charged today" sits right under the title, because fear of an instant charge is the main reason people drop here.'], events: ['pricing_viewed', 'subscription_plan_selected'] },
+      { title: 'Be specific about the first charge', points: ['Show $0 today, the exact amount and the trigger. Vague terms cause chargebacks.', 'Explicit consent checkbox for the recurring charge. Button stays disabled until it’s ticked.', 'Promise a reminder email before the first charge, and send it.'], events: ['payment_details_started', 'payment_details_completed', 'free_allowance_activated'] },
+      { title: 'Count only successful applications', points: ['Apply puts a credit on hold. It’s only used when the employer’s form is actually submitted. A failed application returns it.', 'The plan starts on the 5th submitted application, not the 5th Apply click. While some are still submitting, nothing is charged.', 'Held + submitted can’t exceed 5, so users can’t queue a 6th free one. Messages fire on submissions 1, 3, 4 and 5.'], events: ['auto_apply_started', 'auto_apply_completed', 'free_credit_usage_updated', 'free_allowance_exhausted'] },
+      { title: 'Charge, or recover gracefully', points: ['Success names the plan, the amount and the next charge date.', 'Failure keeps the account and history, pauses auto-apply and offers Try again or a different card. Never a dead end.', 'Use the "Simulate failed payment" button above to see this path.'], events: ['subscription_activation_started', 'subscription_activated', 'payment_failed'] },
+      { title: 'Paid dashboard', points: ['Free applications don’t count against the paid allowance: the user starts the plan with the full 300 or 900.', 'Renewal date and card are always visible. Manage subscription opens the billing portal.'], events: ['subscription_cancelled (if they cancel)'] },
+    ];
+
+    const slider = (key, label, min, max, hint) => ({ label, min, max, hint, val: st[key], onChange: (e) => this.setState({ [key]: Number(e.target.value) }) });
+    const paid = Math.round(1138 * st.cardRate / 100 * st.reachRate / 100 * st.keepRate / 100 * 10) / 10;
+    const be = (3 / (1138 * st.reachRate / 100 * st.keepRate / 100) * 100);
+
+    return {
+      funnel: [
+        { label: 'Signups', n: '1,138', step: 'Starting point', stepStyle: 'font-size:13.5px;font-weight:600;color:#4A5464;' },
+        { label: 'Made at least 1 swipe', n: '721', step: '63% of signups', stepStyle: 'font-size:13.5px;font-weight:700;color:#00824D;' },
+        { label: 'Used all 5 swipes', n: '234', step: '32% of swipers', stepStyle: 'font-size:13.5px;font-weight:700;color:#92400E;' },
+        { label: 'Paid', n: '3', step: '1.3% of those who used all 5', stepStyle: 'font-size:13.5px;font-weight:700;color:#C2410C;' },
+      ],
+      steps: labels.map((label, i) => ({ label, n: i + 1, on: st.step === i, onClick: () => go(i),
+        style: `white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:8px;border-radius:9999px;padding:6px 14px 6px 6px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;${st.step === i ? 'background:#022F36;color:#fff;border:1px solid #022F36;' : 'background:#fff;color:#23262E;border:1px solid #E5E7EB;'}`,
+        numStyle: `flex-shrink:0;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;${st.step === i ? 'background:#5AEBEB;color:#022F36;' : 'background:#F2F5F8;color:#4A5464;'}` })),
+      stepNum: st.step + 1,
+      isS0: st.step === 0, isS1: st.step === 1, isS2: st.step === 2, isS3: st.step === 3, isS4: st.step === 4, isS5: st.step === 5,
+      onNext: () => go(Math.min(st.step + 1, 5)),
+      onReset: () => { (this._tm || []).forEach(clearTimeout); this._tm = []; this.setState({ step: 0, apps: [], consent: false, payState: null, lastEvt: null }); },
+      failBtnLabel: fail ? 'Failed payment: on' : 'Simulate failed payment',
+      onToggleFail: () => this.setState({ failNext: !fail, payState: null }),
+      failBtnStyle: `white-space:nowrap;display:flex;align-items:center;gap:7px;border-radius:9999px;padding:8px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;${fail ? 'background:#FFF4EF;border:1px solid #F9D9CB;color:#C2410C;' : 'background:#fff;border:1px solid #E5E7EB;color:#1D484F;'}`,
+      pillText: st.step >= 5 || (st.step === 4 && st.payState !== 'fail' && !fail) ? `${P.credits} left · ${P.name}` : st.step >= 3 ? `${5 - used} free left${held ? ' · ' + held + ' on hold' : ''}` : 'Setup',
+      pillStyle: 'white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:#F0FCFF;border:1px solid #B8EAF5;color:#022F36;border-radius:9999px;padding:5px 12px;font-size:13px;font-weight:700;',
+      planName: P.name, planPrice: P.price,
+      plans: [['monthly', 'Starter', '$19', '/month', '300 auto-applications a month', 'Billed monthly. Cancel anytime.', ''], ['quarterly', 'Accelerator', '$49', '/quarter', '900 auto-applications a quarter', '$16.33/month · save $8 vs monthly', 'Save 14%']]
+        .map(([k, name, price, per, credits, sub, badge]) => ({ name, price, per, credits, sub, badge, hasBadge: !!badge, on: plan === k,
+          onClick: () => this.setState({ plan: k }),
+          style: `display:flex;flex-direction:column;text-align:left;background:${plan === k ? '#F0FCFF' : '#fff'};border:${plan === k ? '2px solid #1D484F' : '1px solid #E5E7EB'};border-radius:16px;padding:${plan === k ? '17px' : '18px'};font-family:inherit;cursor:pointer;` })),
+      summary: rows([['Plan', `${P.name} · ${P.price}/${P.per}`], ['First 5 applications', 'Free'], ['Due today', '$0.00'], ['First charge', `${P.price} when your 5th free application is submitted`]], true),
+      consent: st.consent, notConsent: !st.consent,
+      onConsent: () => this.setState({ consent: !st.consent }),
+      consentBox: `width:22px;height:22px;border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:${st.consent ? '#1D484F' : '#fff'};border:1.5px solid ${st.consent ? '#1D484F' : '#A9B3B9'};`,
+      consentText: `I agree that Bloom will charge ${P.price} when my 5 free applications are used, then every ${P.cycle} until I cancel. I can cancel anytime in Plan & Billing.`,
+      startStyle: btn(50, !st.consent),
+      onStartFree: () => { if (st.consent) go(3); },
+      freeTitle: done ? 'Free applications complete' : `${5 - used} of 5 free left`,
+      freeSub: `${used} submitted${held ? ' · ' + held + ' on hold' : ''}`,
+      freeNote: done ? `All 5 free applications were submitted. ${P.name} starts now: ${P.credits} applications this ${P.cycle}.`
+        : held && left === 0 ? `All 5 free credits are in use. ${P.name} starts only when the 5th one is submitted. If one fails, its credit comes back.`
+        : `${P.name} (${P.price}/${P.per}) starts when your 5th free application is submitted. Applications still submitting don’t count.`,
+      segs: [0, 1, 2, 3, 4].map(i => ({ style: `height:10px;border-radius:9999px;background:${i < used ? '#1D484F' : i < used + held ? 'repeating-linear-gradient(45deg,#8FB8BF 0 4px,#D9E4E8 4px 8px)' : '#D9E4E8'};` })),
+      job: (() => { const J = [{ c: 'L', bg: '#5E6AD2', t: 'Frontend Engineer', co: 'Linear' }, { c: 'N', bg: '#0D0D0F', t: 'Full Stack Engineer', co: 'Notion' }, { c: 'R', bg: '#8AA51E', t: 'Backend Engineer', co: 'Ramp' }, { c: 'V', bg: '#0D0D0F', t: 'Software Engineer II', co: 'Vercel' }, { c: 'D', bg: '#5865F2', t: 'Mobile Engineer', co: 'Discord' }, { c: 'M', bg: '#C79A00', t: 'Software Engineer', co: 'Miro' }, { c: 'S', bg: '#635BFF', t: 'Platform Engineer', co: 'Stripe' }, { c: 'F', bg: '#A259FF', t: 'Design Engineer', co: 'Figma' }, { c: 'A', bg: '#FF5A5F', t: 'Backend Engineer', co: 'Airbnb' }]; this._J = J; return J[Math.min(apps.length, J.length - 1)]; })(),
+      freeDone: done, cantApply,
+      onApply: () => { if (cantApply) return; const J = this._J, j = J[Math.min(apps.length, J.length - 1)], id = Date.now() + Math.random(), willFail = st.nextFail;
+        this.setState(s => ({ apps: [...s.apps, { id, ...j, s: 'pend' }], lastEvt: null, nextFail: false }));
+        this._tm = this._tm || [];
+        this._tm.push(setTimeout(() => this.setState(s => ({ apps: s.apps.map(a => a.id === id ? { ...a, s: willFail ? 'fail' : 'sub' } : a), lastEvt: willFail ? 'fail' : 'sub' })), 1800)); },
+      applyStyle: btn(42, cantApply),
+      nextFailLabel: st.nextFail ? 'Next one will fail' : 'Make next one fail',
+      onToggleNextFail: () => this.setState({ nextFail: !st.nextFail }),
+      nextFailStyle: `white-space:nowrap;display:flex;align-items:center;gap:6px;border-radius:9999px;padding:6px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;${st.nextFail ? 'background:#FFF4EF;border:1px solid #F9D9CB;color:#C2410C;' : 'background:#fff;border:1px solid #E5E7EB;color:#4A5464;'}`,
+      hasApps: apps.length > 0,
+      apps: apps.slice().reverse().map((a, i) => { const S = { pend: ['Submitting', '#EFF6FF', '#1041B7', '#1B88FE', 'Credit on hold'], sub: ['Submitted', '#E3F7EC', '#00824D', '#00B16B', '1 credit used'], fail: ['Couldn’t apply', '#F5F6F7', '#4A5464', '#8A98A5', 'Credit returned'] }[a.s];
+        return { c: a.c, bg: a.bg, co: a.co + ' · ' + a.t, label: S[0], credit: S[4], border: i ? '1px solid #F0F1F3' : 'none',
+          pill: `display:inline-flex;align-items:center;gap:6px;background:${S[1]};color:${S[2]};border-radius:9999px;padding:4px 10px;font-size:12.5px;font-weight:600;white-space:nowrap;`,
+          dot: `width:7px;height:7px;border-radius:50%;background:${S[3]};` }; }),
+      hasToast: !!tm, toastIcon: tm ? tm[0] : '', toastText: tm ? tm[1] : '',
+      payOk: !(fail && st.payState !== 'retried'), payFail: fail && st.payState !== 'retried',
+      onRetry: () => this.setState({ payState: 'retried' }),
+      okBody: `Your card was charged ${P.price}. You have ${P.credits} applications for this ${P.cycle}, on top of the 5 free ones you used.`,
+      receipt: rows([['Charged', P.price], ['Credits', `${P.credits} this ${P.cycle}`], ['Next charge', P.renew]]),
+      stats: [{ k: 'Left', v: P.credits - 2 }, { k: 'Used', v: 2 }, { k: 'Free used', v: '5/5' }],
+      billing: rows([['Plan', `${P.name} · active`], ['Renews', `${P.renew} · ${P.price}`], ['Card', 'Visa •••• 4242'], ['Free applications', 'Used, not counted in your plan']]),
+      note: notes[st.step],
+      sliders: [
+        slider('cardRate', 'Signups who add a card', 1, 40, 'The biggest unknown. Card-upfront asks lose many people here.'),
+        slider('reachRate', 'Card holders who use all 5 free applications', 5, 90, 'Today 32% of swipers use all 5. Card holders are more committed, so this may rise.'),
+        slider('keepRate', 'Who don’t cancel before the charge', 30, 100, 'Some will cancel after the reminder email.'),
+      ],
+      calc: {
+        paid: paid % 1 ? paid.toFixed(1) : String(paid),
+        vs: paid >= 3 ? `${(paid / 3).toFixed(1)}× today’s 3 paying users` : 'Fewer than today’s 3 paying users',
+        vsStyle: `font-size:15px;font-weight:700;color:${paid >= 3 ? '#5AEBEB' : '#F9B79D'};`,
+        rows: [['Add a card', Math.round(1138 * st.cardRate / 100)], ['Use all 5', Math.round(1138 * st.cardRate / 100 * st.reachRate / 100)], ['Pay', paid % 1 ? paid.toFixed(1) : paid]].map(([k, v]) => ({ k, v })),
+        breakEven: be > 100 ? 'above 100%' : be.toFixed(1) + '%',
+      },
+      models: [
+        { tag: 'Model 1 · Bloom today', name: 'Freemium, no card', how: 'Free credits with no card. The paywall appears when credits run out.', pro: 'Most signups and activation.', con: 'Paying is an extra decision at the end. Today 1.3% make it.', style: 'background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;' },
+        { tag: 'Model 2 · Variant B', name: 'Card upfront, free usage', how: 'Card and consent at signup, free credits first, the plan starts when they’re used.', pro: 'Paying is the default. Users who start are serious.', con: 'Fewer signups add a card, so fewer users get to try the product.', style: 'background:#F0FCFF;border:2px solid #1D484F;border-radius:16px;padding:17px 19px;display:flex;flex-direction:column;gap:6px;' },
+        { tag: 'Model 3', name: 'Time-based trial', how: 'Card at signup, full access for a set number of days, then the plan starts.', pro: 'Simple and common, and most payment providers support it out of the box.', con: 'Inactive users get charged, which drives refunds and chargebacks.', style: 'background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;' },
+      ],
+      comps: [['Massive', 'https://usemassive.com'], ['Jobright', 'https://jobright.ai/'], ['ApplyBlast', 'https://applyblast.com/'], ['Backdoor AI', 'https://backdoorai.app'], ['AIApply', 'https://aiapply.co/'], ['Tsenta', 'https://tsenta.com/'], ['NextRaise', 'https://nextraise.ai/'], ['LoopCV', 'https://www.loopcv.pro/']].map(([name, url]) => ({ name, url })),
+      testPlan: [
+        { k: 'Split', v: 'New signups only, 50/50 behind a feature flag. Variant A is today’s freemium flow. Existing users are unaffected.' },
+        { k: 'Primary metric', v: 'Paying users per signup, measured 14 days after signup.' },
+        { k: 'Guardrails', v: 'Onboarding completion, signup → first application, refund and chargeback rate, support tickets about charges.' },
+        { k: 'Sample size', v: 'At today’s volume (about 1,100 signups a period), run until each variant has at least 500 signups before deciding.' },
+        { k: 'Stop rule', v: 'Pause Variant B early if chargebacks or charge complaints spike.' },
+      ],
+      devChecks: [
+        { k: 'Dodo Payments:', v: 'can we save a card without charging, then charge later from our server? If not, use a subscription with a trial that we end early when the 5th application is submitted.' },
+        { k: 'Time cap:', v: 'if a user never uses all 5, they’re never charged. Decide whether the plan also starts after a set number of days, and say so in the consent text.' },
+        { k: 'Server-side credits:', v: 'deduct on confirmed submission only, idempotent per application, so failed applies, refreshes and multiple devices can’t over- or under-count.' },
+        { k: 'Once per user:', v: 'the 5 free applications are granted once per account and per card, so new accounts can’t repeat the trial.' },
+        { k: 'Reminder email:', v: 'sent when 1 free application is left, with the amount and date of the charge.' },
+        { k: 'Existing subscribers:', v: 'skip the plan and card steps entirely.' },
+      ].map(d => ({ ...d, icon: 'icon icon-circle-check', iconStyle: 'font-size:17px;color:#1D484F;flex-shrink:0;margin-top:2px;' })),
+    };
+  }
+}
+</script>
+</body>
+</html>
