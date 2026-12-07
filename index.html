@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><script src="./_runtime/open-from-disk.js" data-key="731df05e-8e4e-46c4-ad5b-c2b30c5f1ecd"></script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -1697,11 +1697,11 @@
                         </div>
                       </sc-for>
                     </div>
-                    <div role="tablist" aria-label="How Bloom works" style="display:flex;gap:18px;flex-wrap:wrap;">
+                    <div role="tablist" aria-label="How Bloom works" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;">
                       <sc-for list="{{ vb.pd.tabs }}" as="t" hint-placeholder-count="3">
-                        <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.onClick }}" style="display:inline-flex;flex-direction:column;gap:6px;border:none;background:none;padding:0;cursor:pointer;font-family:inherit;text-align:left;">
-                          <span style="{{ t.labelStyle }}"><span style="{{ t.numStyle }}">{{ t.n }}</span>{{ t.label }}</span>
-                          <span aria-hidden="true" style="height:3px;border-radius:999px;background:#E5E7EB;overflow:hidden;"><span style="{{ t.barStyle }}"></span></span>
+                        <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.onClick }}" style="display:inline-flex;align-items:center;gap:9px;border:none;background:none;padding:0;cursor:pointer;font-family:inherit;text-align:left;min-width:0;">
+                          <span aria-hidden="true" style="{{ t.tileStyle }}"><i class="{{ t.icon }}" style="{{ t.iconStyle }}"></i></span>
+                          <span style="{{ t.labelStyle }}">{{ t.label }}</span>
                         </button>
                       </sc-for>
                     </div>
@@ -1719,15 +1719,14 @@
                     <sc-for list="{{ vb.pick }}" as="p" hint-placeholder-count="2">
                       <button role="radio" aria-checked="{{ p.on }}" onClick="{{ p.onClick }}" style="{{ p.rowStyle }}">
                         <span style="{{ p.radio }}"><sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
-                        <span style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;">
-                          <span style="font-size:17px;font-weight:700;letter-spacing:0.05em;color:#0D0D0F;">{{ p.label }}</span>
-                          <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background:#022F36;color:#fff;border-radius:9999px;padding:4px 11px;font-size:12px;font-weight:700;letter-spacing:0.05em;">{{ p.badge }}</span></sc-if>
-                          <span style="font-size:15.5px;line-height:1.4;color:#23262E;">Up to {{ p.upTo }} applications {{ p.unit }}</span>
-                          <span style="font-size:13.5px;font-weight:600;color:#00653C;">As low as {{ p.cents }} per application</span>
+                        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
+                          <span style="display:flex;align-items:center;gap:10px;white-space:nowrap;"><span style="font-size:17px;font-weight:700;letter-spacing:0.04em;color:#0D0D0F;">{{ p.label }}</span><sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background:#022F36;color:#fff;border-radius:9999px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:0.05em;">{{ p.badge }}</span></sc-if></span>
+                          <span style="font-size:14.5px;color:#23262E;white-space:nowrap;">Up to <b style="font-weight:700;">{{ p.upTo }}</b> tailored applications</span>
+                          <span style="font-size:13.5px;color:#23262E;white-space:nowrap;"><sc-if value="{{ p.hasStrike }}" hint-placeholder-val="{{ false }}"><s style="color:#5C6773;margin-right:5px;">{{ p.strike }}</s></sc-if><b style="font-weight:700;">{{ p.bill }}</b></span>
                         </span>
-                        <span style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right;">
-                          <span style="display:flex;align-items:baseline;gap:4px;"><span style="font-size:38px;font-weight:800;color:#022F36;letter-spacing:-0.03em;line-height:1;">$0</span><span style="font-size:15px;color:#4A5464;">today</span></span>
-                          <span style="font-size:13.5px;line-height:1.35;color:#4A5464;max-width:150px;">{{ p.after }}</span>
+                        <span style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:7px;">
+                          <span style="display:flex;align-items:baseline;gap:5px;white-space:nowrap;"><span style="font-size:34px;font-weight:800;color:#022F36;letter-spacing:-0.03em;line-height:1;">$0</span><span style="font-size:14.5px;color:#4A5464;">today</span></span>
+                          <sc-if value="{{ p.hasSave }}" hint-placeholder-val="{{ false }}"><span style="background:#E3F7EC;color:#00653C;border-radius:9999px;padding:4px 11px;font-size:12.5px;font-weight:700;letter-spacing:0.04em;white-space:nowrap;">{{ p.save }}</span></sc-if>
                         </span>
                       </button>
                     </sc-for>
@@ -4324,11 +4323,11 @@ v: (() => {
                   logoStyle: `width:38px;height:38px;border-radius:10px;flex-shrink:0;background:#fff url('assets/logos/${f}') center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.06);`,
                   pillStyle: `display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap;color:${s === 'Applied' ? '#1F7A4D' : s === 'Applying' ? '#0A6E6E' : '#374151'};background:${s === 'Applied' ? '#E7F6EE' : s === 'Applying' ? '#E0F5F5' : '#F3F4F6'};` }; }),
               skels: step === 0 ? J.slice(shown).map(([co]) => ({ co })) : [],
-              tabs: ['Finds the roles','Fills and sends','Updates you on WhatsApp'].map((label, i) => { const on = i === step; return { n: i + 1, label, on,
+              tabs: [['It finds the roles','icon icon-search'],['It applies for you','icon icon-send'],['It keeps you posted','icon icon-message-circle']].map(([label, icon], i) => { const on = i === step; return { label, icon, on,
                 onClick: () => { this.setState({ vbStepIdx: i }); this.vbStepRestart(); },
-                labelStyle: `display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:${on ? '#111827' : '#4B5563'};`,
-                numStyle: `width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;background:${on ? ink : '#E5E7EB'};color:${on ? '#fff' : '#4B5563'};`,
-                barStyle: `display:block;height:100%;background:${ink};border-radius:999px;width:${on ? p * 100 : i < step ? 100 : 0}%;` }; }) }; })(),
+                tileStyle: `width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .25s;background:${on ? '#1D484F' : '#E6F1F2'};`,
+                iconStyle: `font-size:17px;color:${on ? '#fff' : '#6F9CA1'};transition:color .25s;`,
+                labelStyle: `font-size:14.5px;font-weight:600;white-space:nowrap;transition:color .25s;color:${on ? '#23262E' : '#6B7280'};` }; }) }; })(),
           ...(() => { const c = (this.props.planLayout ?? 'Two columns') === 'Centered', v2 = (this.props.foundVersion ?? 'Live matches') !== 'Number card';
             return { planV1: !c && !v2, planV2: !c && v2,
               planHead: `display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:${c ? '28px' : '34px'};`,
@@ -4349,12 +4348,12 @@ v: (() => {
               afterLine: zero ? (q ? 'You won’t be charged today. After your 5th free application, we charge $49 every 3 months ($16.33/month).' : 'You won’t be charged today. After your 5th free application, we charge $19/month.')
                 : (q ? 'Then $49 every 3 months, after your 5th free application.' : 'Then $19/month, after your 5th free application.') }; })(),
           planCta: st.vbPlan === 'quarterly' ? 'Accelerator' : 'Starter',
-          pick: [['quarterly','ACCELERATOR','BEST VALUE · SAVE 14%','900','every 3 months','5¢','Then $16.33/mo, billed $49 every 3 months'],['monthly','STARTER','','300','a month','6¢','Then $19/mo, billed monthly']]
-            .map(([k, label, badge, upTo, unit, cents, after]) => { const on = st.vbPlan === k;
-              return { label, badge, hasBadge: !!badge, upTo, unit, cents, after, on,
+          pick: [['quarterly','ACCELERATOR','','900','$57','$49 billed every 3 months','SAVE $8'],['monthly','STARTER','','300','','$19 billed monthly','']]
+            .map(([k, label, badge, upTo, strike, bill, save]) => { const on = st.vbPlan === k;
+              return { label, badge, hasBadge: !!badge, upTo, strike, hasStrike: !!strike, bill, save, hasSave: !!save, on,
               onClick: () => this.setState({ vbPlan: k }),
-              rowStyle: `display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;font-family:inherit;cursor:pointer;border-radius:20px;padding:22px 22px;transition:background .15s,border-color .15s;background:${on ? '#EEF8F4' : '#fff'};border:${on ? '2px solid #1D3A40' : '1.5px solid #E1E5E8'};box-shadow:${on ? '0 6px 18px rgba(2,47,54,.08)' : 'none'};`,
-              radio: `width:26px;height:26px;margin-top:-1px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;${on ? 'background:#1D3A40;border:2px solid #1D3A40;' : 'background:#fff;border:2px solid #A9B3B9;'}` }; }),
+              rowStyle: `display:flex;align-items:center;gap:16px;width:100%;text-align:left;font-family:inherit;cursor:pointer;border-radius:20px;padding:20px 22px;transition:background .15s,border-color .15s;background:${on ? '#EEF8F4' : '#fff'};border:${on ? '2px solid #1D3A40' : '1.5px solid #E1E5E8'};box-shadow:${on ? '0 6px 18px rgba(2,47,54,.08)' : 'none'};`,
+              radio: `width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;${on ? 'background:#1D3A40;border:2px solid #1D3A40;' : 'background:#fff;border:2px solid #A9B3B9;'}` }; }),
           planPer: P.per === 'quarter' ? '3 months' : 'month',
           ...(() => { const ap = st.vbPay === 'apple';
             const tab = (on) => `display:flex;align-items:center;gap:10px;justify-content:flex-start;height:58px;padding:0 18px;border-radius:12px;font-family:inherit;font-size:16px;font-weight:600;color:#0D0D0F;cursor:pointer;${on ? 'border:1.5px solid #1D484F;background:#F0FCFF;' : 'border:1px solid #D5DBDF;background:#fff;'}`;
