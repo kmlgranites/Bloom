@@ -2,22 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bloom daily digest email</title>
-<script src="./_runtime/react.js"></script>
-<script src="./_runtime/react-dom.js"></script>
-<script src="./_runtime/support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
 <style>
-@font-face{font-family:'Bloom Sans';src:url('./assets/a75f22c5659f646dd81c9efa68e8e3bb.ttf') format('truetype');font-weight:400;font-style:normal}
-@font-face{font-family:'Bloom Sans';src:url('./assets/1c991246ef2a4e33ba884f225f00ea1e.ttf') format('truetype');font-weight:600;font-style:normal}
-@font-face{font-family:'Bloom Sans';src:url('./assets/1fd88027209f2ebd9273a464ebf1f11f.ttf') format('truetype');font-weight:700;font-style:normal}
+@font-face{font-family:'Bloom Sans';src:url('fonts/proxima-nova-soft-regular.ttf') format('truetype');font-weight:400;font-style:normal}
+@font-face{font-family:'Bloom Sans';src:url('fonts/proxima-nova-soft-semibold.ttf') format('truetype');font-weight:600;font-style:normal}
+@font-face{font-family:'Bloom Sans';src:url('fonts/proxima-nova-soft-bold.ttf') format('truetype');font-weight:700;font-style:normal}
 body{margin:0}
 a{color:#1D484F}a:hover{color:#022F36}
+
+body{background:#EEF5F6}
 </style>
-</helmet>
+</head>
+<body>
+<div style="display:flex;justify-content:center">
 <div style="width: 720px; min-height: 2140px; box-sizing: border-box; background: #EEF5F6; padding: 32px 40px 40px; display: flex; flex-direction: column; gap: 20px; font-family: 'Bloom Sans', 'Helvetica Neue', Arial, sans-serif; color: #0D0D0F">
   <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 4px">
     <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #5A6470">SUBJECT</span>
@@ -26,17 +24,23 @@ a{color:#1D484F}a:hover{color:#022F36}
   </div>
   <div style="background: #FFFFFF; border: 6px solid #A8EDEB; border-radius: 28px; padding: 32px 36px; display: flex; flex-direction: column; gap: 24px">
     <div style="display: flex; align-items: center; justify-content: space-between">
-      <img src="./assets/4e27cc73fdd81f9c02d8bc18405fcd60.svg" alt="Bloom" style="height: 28px">
+      <img src="images/bloom-logo.png" alt="Bloom" style="height: 28px">
       <span style="font-size: 13px; color: #5A6470">Tuesday, Dec 8</span>
     </div>
     <div style="display: flex; flex-direction: column; gap: 8px">
-      <h1 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 24px; color: #0D0D0F">Here are today's top 6 matches, picked to fit your resume, preferences and skills. Apply early, while hiring teams are still reviewing.</h1>
-      
+      <h1 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 24px; color: #0D0D0F">Here are today&#39;s top 6 matches, picked to fit your resume, preferences and skills. Apply early, while hiring teams are still reviewing.</h1>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px">
+        <span style="font-size: 13px; color: #5A6470; margin-right: 2px">Your alert:</span>
+        <span style="background: #E0FAFA; color: #022F36; border-radius: 9999px; padding: 4px 10px; font-size: 12.5px; font-weight: 600">Backend Engineer</span>
+        <span style="background: #E0FAFA; color: #022F36; border-radius: 9999px; padding: 4px 10px; font-size: 12.5px; font-weight: 600">Remote · Austin, TX</span>
+        <span style="background: #E0FAFA; color: #022F36; border-radius: 9999px; padding: 4px 10px; font-size: 12.5px; font-weight: 600">Mid level</span>
+        <a href="#" style="font-size: 13px; font-weight: 600; margin-left: 2px">Edit</a>
+      </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 12px">
         <div style="border: 1px solid #E6EAED; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
           <div style="display: flex; align-items: center; gap: 12px">
-            <img src="./assets/5330071a7b1a3b0a885f862038b9cc4a.svg" alt="Stripe" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+            <img src="images/stripe.png" alt="Stripe" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
             <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
               <span style="font-size: 14px; font-weight: 600; color: #0D0D0F; line-height: 18px">Stripe</span>
               <span style="font-size: 12.5px; color: #5A6470; line-height: 16px">Payments · Late Stage</span>
@@ -52,7 +56,7 @@ a{color:#1D484F}a:hover{color:#022F36}
         </div>
         <div style="border: 1px solid #E6EAED; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
           <div style="display: flex; align-items: center; gap: 12px">
-            <img src="./assets/c8df0e15572b397e8a95330257a20973.svg" alt="Notion" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+            <img src="images/notion.png" alt="Notion" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
             <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
               <span style="font-size: 14px; font-weight: 600; color: #0D0D0F; line-height: 18px">Notion</span>
               <span style="font-size: 12.5px; color: #5A6470; line-height: 16px">Productivity Software · Late Stage</span>
@@ -68,7 +72,7 @@ a{color:#1D484F}a:hover{color:#022F36}
         </div>
         <div style="border: 1px solid #E6EAED; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
           <div style="display: flex; align-items: center; gap: 12px">
-            <img src="./assets/3152033906d3a7b0ee112c6377b2392a.png" alt="Ramp" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+            <img src="images/ramp.png" alt="Ramp" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
             <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
               <span style="font-size: 14px; font-weight: 600; color: #0D0D0F; line-height: 18px">Ramp</span>
               <span style="font-size: 12.5px; color: #5A6470; line-height: 16px">Fintech · Growth Stage</span>
@@ -84,7 +88,7 @@ a{color:#1D484F}a:hover{color:#022F36}
         </div>
         <div style="border: 1px solid #E6EAED; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
           <div style="display: flex; align-items: center; gap: 12px">
-            <img src="./assets/39098c5194610ff49c46f8f71ebe4fad.svg" alt="Linear" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+            <img src="images/linear.png" alt="Linear" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
             <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
               <span style="font-size: 14px; font-weight: 600; color: #0D0D0F; line-height: 18px">Linear</span>
               <span style="font-size: 12.5px; color: #5A6470; line-height: 16px">Developer Tools · Growth Stage</span>
@@ -100,7 +104,7 @@ a{color:#1D484F}a:hover{color:#022F36}
         </div>
         <div style="border: 1px solid #E6EAED; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
           <div style="display: flex; align-items: center; gap: 12px">
-            <img src="./assets/24c33a052045974dba3b4d0d7ae031d0.svg" alt="Datadog" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+            <img src="images/datadog.png" alt="Datadog" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
             <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
               <span style="font-size: 14px; font-weight: 600; color: #0D0D0F; line-height: 18px">Datadog</span>
               <span style="font-size: 12.5px; color: #5A6470; line-height: 16px">Cloud Monitoring · Public Company</span>
@@ -116,7 +120,7 @@ a{color:#1D484F}a:hover{color:#022F36}
         </div>
         <div style="border: 1px solid #E6EAED; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
           <div style="display: flex; align-items: center; gap: 12px">
-            <img src="./assets/83923e4668a70b37f8c9f77d82145471.svg" alt="Vercel" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
+            <img src="images/vercel.png" alt="Vercel" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.06)">
             <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
               <span style="font-size: 14px; font-weight: 600; color: #0D0D0F; line-height: 18px">Vercel</span>
               <span style="font-size: 12.5px; color: #5A6470; line-height: 16px">Developer Tools · Late Stage</span>
@@ -133,7 +137,7 @@ a{color:#1D484F}a:hover{color:#022F36}
     </div>
     <a href="#" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 9999px; background: #022F36; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 700">See more matches</a>
     <div style="display: flex; align-items: center; gap: 16px; background: #F3F8F9; border-radius: 16px; padding: 16px 18px">
-      <img src="./assets/d417313155651bd086101cd4f312fd16.png" alt="" style="width: 56px; height: 56px; border-radius: 14px; background: #E0FAFA; padding: 8px; box-sizing: border-box; object-fit: contain; flex-shrink: 0">
+      <img src="images/bloom-mark.png" alt="" style="width: 56px; height: 56px; border-radius: 14px; background: #E0FAFA; padding: 8px; box-sizing: border-box; object-fit: contain; flex-shrink: 0">
       <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start">
         <span style="font-size: 15px; font-weight: 700; line-height: 20px; color: #0D0D0F">Let Bloom apply for you</span>
         <span style="font-size: 13.5px; line-height: 19px; color: #4A5464">Turn on auto-apply and Bloom sends a tailored application to every strong match, every day.</span>
@@ -145,7 +149,7 @@ a{color:#1D484F}a:hover{color:#022F36}
         <span>Happy job hunting,</span>
         <span style="font-weight: 700; color: #0D0D0F">The Bloom team</span>
       </div>
-      <img src="./assets/4e27cc73fdd81f9c02d8bc18405fcd60.svg" alt="Bloom" style="height: 24px">
+      <img src="images/bloom-logo.png" alt="Bloom" style="height: 24px">
     </div>
     <div style="height: 1px; background: #E6EAED"></div>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 12.5px; color: #5A6470">
@@ -154,13 +158,6 @@ a{color:#1D484F}a:hover{color:#022F36}
   </div>
   <span style="text-align: center; font-size: 12px; line-height: 18px; color: #5A6470">You get this email because daily job alerts are on in your Bloom account.</span>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":720,"height":2140}}'>
-class Component extends DCLogic {
-renderVals() {
-return {};
-}
-}
-</script>
+</div>
 </body>
 </html>
