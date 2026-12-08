@@ -159,7 +159,7 @@
 </helmet>
 <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
   <div data-screen-label="Login" style="position:fixed;inset:0;z-index:500;overflow:auto;background:#FFFFFF;">
-    <dc-import name="Bloom Login" on-sign-in="{{ onSignIn }}" hint-size="100%,100vh"></dc-import>
+    <dc-import name="Bloom Login" start-stage="signin" on-sign-in="{{ onSignIn }}" hint-size="100%,100vh"></dc-import>
   </div>
 </sc-if>
 
@@ -3463,7 +3463,7 @@ v: (() => {
       if (/^#onboarding/.test(h)) { window.location.replace('Bloom Login.dc.html'); return; }
       if (!/[?&]variant=a\b/i.test(q) && !/^#profile/.test(h)) {
         if (fromOnb) { this.setState({ vbStage: 'finding', vbDemo: 'start', scenario: 'vb_trial' }); this.vbFind(); }
-        else { this.setState({ vbStage: 'found', vbFoundN: 0, vbDemo: 'start', scenario: 'vb_trial' }); this.vbCountUp(); } } } catch (e) {}
+        else { this.setState({ screen: 'login', vbStage: null }); } } } catch (e) {}
   }
   componentWillUnmount() { clearInterval(this._tickT); clearInterval(this._ts); clearTimeout(this._pendT); (this._vbT || []).forEach(clearTimeout); }
 
@@ -4060,7 +4060,7 @@ v: (() => {
       // screens
       isJobs: st.screen==='jobs',
       isLogin: st.screen==='login',
-      onSignIn: () => this.setState({ screen:'jobs', avatarMenu:false }),
+      onSignIn: () => { this.setState({ screen: 'jobs', avatarMenu: false, vbStage: 'finding', vbDemo: 'start', scenario: 'vb_trial' }); this.vbFind(); },
       onSignOut: () => this.setState({ screen:'login', avatarMenu:false }),
       isProfile: st.screen==='profile',
       profTabs: [['personal','Personal'],['education','Education'],['work','Work Experience'],['skills','Skills'],['employment','Employment']].map(([k,label]) => ({
