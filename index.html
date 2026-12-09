@@ -2626,6 +2626,13 @@ class Component extends DCLogic {
       },
     };
   }
+  vbDevState(k) {
+    const J = this.JOBS, v = {}, ap = [];
+    const trial = (subs, pend, extra) => { J.slice(0, subs).forEach(j => { v[j.id] = 'sub'; ap.push(j.id); }); J.slice(subs, subs + pend).forEach(j => { v[j.id] = 'pend'; ap.push(j.id); });
+      return { vbStage: 'trial', scenario: 'vb_trial', screen: 'jobs', vbSub: v, applied: ap, passed: [], mPos: 0, vbModal: null, pending: null, avatarMenu: false, prefsOpen: false, vbPayFail: false, ...extra }; };
+    return { 'banner-4': trial(4, 0, { vbDemo: 'd4', vbFreeze: true }), 'banner-hold': trial(4, 1, { vbDemo: 'dh', vbFreeze: true }),
+      'banner-failed': trial(5, 0, { vbStage: 'failed', vbDemo: 'df', vbFreeze: true }) }[k] || null;
+  }
   vbOn(st) { st = st || this.state; return st.vbStage === 'trial' || st.vbStage === 'failed'; }
   vbCounts(st) {
     st = st || this.state; const v = st.vbSub || {};
@@ -2642,6 +2649,7 @@ class Component extends DCLogic {
     this.setState(s => ({ vbSub: { ...s.vbSub, [id]: 'pend' }, vbFailNext: false }));
     this._vbT = this._vbT || [];
     this._vbT.push(setTimeout(() => {
+      if (this.state.vbFreeze && !fail && this.vbCounts().sub >= 4) return;
       this.setState(s => ({ vbSub: { ...s.vbSub, [id]: fail ? 'fail' : 'sub' } }), () => {
         const P = this.vbPlanInfo(), n = this.vbCounts().sub;
         if (fail) return this.vbToast('That application couldn’t be submitted, so your free credit is back.');
@@ -3461,6 +3469,7 @@ v: (() => {
     try { const q = window.location.search || '', h = window.location.hash || '';
       const fromOnb = /[?&]variant=b\b/i.test(q);
       if (/^#onboarding/.test(h)) { window.location.replace('Bloom Login.dc.html'); return; }
+      const dev = this.vbDevState(h.replace(/^#/, '')); if (dev) { this.setState(dev); return; }
       if (!/[?&]variant=a\b/i.test(q) && !/^#profile/.test(h)) {
         if (fromOnb) { this.setState({ vbStage: 'finding', vbDemo: 'start', scenario: 'vb_trial' }); this.vbFind(); }
         else { this.setState({ screen: 'login', vbStage: null }); } } } catch (e) {}
@@ -4453,7 +4462,7 @@ v: (() => {
       })(),
       vbDemos: (() => {
         const J = this.JOBS;
-        const set = (k, patch) => () => { (this._vbT || []).forEach(clearTimeout); this._vbT = []; this.setState({ vbDemo: k, avatarMenu: false, prefsOpen: false, vbModal: null, pending: null, ...patch }); if (patch.vbStage === 'finding') this.vbFind(); };
+        const set = (k, patch) => () => { (this._vbT || []).forEach(clearTimeout); this._vbT = []; this.setState({ vbDemo: k, avatarMenu: false, prefsOpen: false, vbModal: null, pending: null, vbFreeze: false, ...patch }); if (patch.vbStage === 'finding') this.vbFind(); };
         const trial = (subs, pend, extra) => { const v = {}, ap = [];
           J.slice(0, subs).forEach(j => { v[j.id] = 'sub'; ap.push(j.id); });
           J.slice(subs, subs + pend).forEach(j => { v[j.id] = 'pend'; ap.push(j.id); });
@@ -4466,8 +4475,14 @@ v: (() => {
           ['tf', 'Trial · 4 submitted, payment will fail', '#F76638', trial(4, 0, { vbPayFail: true })],
           ['a', 'Back to Variant A (freemium)', '#9AA7B2', { vbStage: null, vbSub: {}, applied: [], scenario: 'free' }],
         ];
+        const devRows = [['d4', 'Dev · Banner: 4 submitted (stays open)', '#5AEBEB', 'banner-4'], ['dh', 'Dev · Banner: 4 submitted, 1 on hold (stays open)', '#5AEBEB', 'banner-hold'], ['df', 'Dev · Banner: payment failed', '#5AEBEB', 'banner-failed']];
         const rows = items.map(([k, label, dot, patch]) => ({ label, dot, onClick: set(k, patch),
           style: `display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:${st.vbDemo === k ? 'rgba(90,235,235,0.16)' : 'transparent'};border:none;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:600;color:#fff;cursor:pointer;` }));
+        devRows.forEach(([k, label, dot, key]) => rows.push({ label, dot, onClick: () => { (this._vbT || []).forEach(clearTimeout); this._vbT = []; this.setState(this.vbDevState(key)); },
+          style: `display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:${st.vbDemo === k ? 'rgba(90,235,235,0.16)' : 'transparent'};border:none;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:600;color:#fff;cursor:pointer;` }));
+        if (this.vbOn(st)) rows.push({ label: st.vbFreeze ? 'Banner pinned open ✓ (click to release)' : 'Pin banner open', dot: '#F0B429',
+          onClick: () => this.setState({ vbFreeze: !st.vbFreeze }),
+          style: `display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:${st.vbFreeze ? 'rgba(240,180,41,0.18)' : 'transparent'};border:none;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:600;color:#fff;cursor:pointer;` });
         if (this.vbOn(st)) rows.push({ label: st.vbFailNext ? 'Next application will fail ✓' : 'Make next application fail', dot: '#E5484D',
           onClick: () => this.setState({ vbFailNext: !st.vbFailNext }),
           style: `display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:${st.vbFailNext ? 'rgba(229,72,77,0.18)' : 'transparent'};border:none;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:600;color:#fff;cursor:pointer;` });
