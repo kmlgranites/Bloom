@@ -183,7 +183,7 @@
     <div class="hdr-right" style="flex:1;min-width:0;display:flex;justify-content:flex-end;align-items:center;gap:12px;">
       <sc-if value="{{ promoShow }}" hint-placeholder-val="{{ true }}">
         <div class="promo-pill" style="display:flex;align-items:center;gap:11px;border:1px solid #ECECEC;border-radius:9999px;padding:6px 7px 6px 16px;">
-          <span style="font-size:14px;color:#23262E;white-space:nowrap;"><i class="icon icon-sparkles" style="font-size:12px;color:#F76638;margin-right:5px;"></i>Get <b>100+</b> Job Auto Applies at <b>Just $19</b></span>
+          <span style="font-size:14px;color:#23262E;white-space:nowrap;"><i class="icon icon-sparkles" style="font-size:12px;color:#F76638;margin-right:5px;"></i>Get <b>100+</b> Job Auto Applies at <b>Just $9</b></span>
           <button onClick="{{ onUpgrade }}" style="border:double 2px transparent;border-radius:9999px;background-image:linear-gradient(#fff,#fff),linear-gradient(95deg,#5AEBEB,#7C8BFF,#F76638);background-origin:border-box;background-clip:padding-box,border-box;padding:6px 15px;font-family:inherit;font-size:14px;font-weight:700;color:#022F36;cursor:pointer;white-space:nowrap;">Upgrade Now</button>
         </div>
       </sc-if>
@@ -238,6 +238,7 @@
                 <div style="font-size:14px;font-weight:700;color:#022F36;">{{ ddTrialTitle }}</div>
                 <div style="font-size:13px;line-height:1.45;color:#4A5464;">{{ ddTrialSub }}</div>
                 <button onClick="{{ goBilling }}" style="align-self:flex-start;display:flex;align-items:center;gap:5px;margin-top:4px;background:none;border:none;padding:0;font-family:inherit;font-size:13.5px;font-weight:700;color:#1D484F;cursor:pointer;">Manage plan<i class="icon icon-arrow-right" style="font-size:14px;"></i></button>
+                <sc-if value="{{ ddCanStartNow }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onStartNow }}" style="align-self:flex-start;margin-top:6px;background:#1D484F;border:none;border-radius:9999px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:700;color:#fff;cursor:pointer;">Start {{ ddPlanName }} now</button></sc-if>
               </div>
             </sc-if>
             <sc-if value="{{ ddFreeUp }}" hint-placeholder-val="{{ false }}">
@@ -317,7 +318,7 @@
               <span style="font-size:13.5px;line-height:1.45;color:#4A5464;">{{ vb.note }}</span>
             </div>
             <sc-if value="{{ vb.isFailed }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ vb.onOpenFail }}" style="background:#022F36;border:none;border-radius:9999px;height:42px;padding:0 20px;font-family:inherit;font-size:14px;font-weight:700;color:#fff;cursor:pointer;white-space:nowrap;">Fix payment</button>
+              <button onClick="{{ vb.onOpenFail }}" style="background:#022F36;border:none;border-radius:9999px;height:42px;padding:0 20px;font-family:inherit;font-size:14px;font-weight:700;color:#fff;cursor:pointer;white-space:nowrap;">{{ vb.fixLabel }}</button>
             </sc-if>
           </div>
         </sc-if>
@@ -1216,7 +1217,7 @@
             </sc-if>
           </div>
           <sc-if value="{{ pl.showSwitchUp }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ onOpenUpgrade }}" style="display:flex;align-items:center;gap:8px;background:#022F36;border:none;border-radius:9999px;height:48px;padding:0 24px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;white-space:nowrap;" style-hover="background:#1D484F;"><i class="icon icon-arrow-up-right" style="font-size:17px;"></i>Switch to Quarterly, save $8</button>
+            <button onClick="{{ onOpenUpgrade }}" style="display:flex;align-items:center;gap:8px;background:#022F36;border:none;border-radius:9999px;height:48px;padding:0 24px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;white-space:nowrap;" style-hover="background:#1D484F;"><i class="icon icon-arrow-up-right" style="font-size:17px;"></i>Switch to Quarterly, save $6</button>
           </sc-if>
         </div>
 
@@ -1381,7 +1382,7 @@
         <div style="margin-top:auto;padding:14px 12px 20px;border-top:1px solid #ECECEC;display:flex;flex-direction:column;gap:10px;">
           <button onClick="{{ onDrawerPlan }}" style="display:flex;align-items:center;gap:14px;width:100%;height:52px;padding:0 16px;border:none;border-radius:10px;font-family:inherit;font-size:16px;font-weight:500;color:#23262E;background:transparent;cursor:pointer;text-align:left;" style-hover="background:#F0FCFF;"><i class="icon icon-credit-card" style="font-size:20px;color:#4A5464;"></i>Plan &amp; Billing<span style="{{ headerBadgeStyle }}margin-left:auto;padding:4px 10px;font-size:12.5px;cursor:pointer;">{{ sc.headerBadge.label }}</span></button>
           <sc-if value="{{ promoShow }}" hint-placeholder-val="{{ true }}">
-            <button onClick="{{ onDrawerUpgrade }}" style="width:100%;height:48px;border:none;border-radius:9999px;background:#1D484F;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;" style-hover="background:#022F36;">Upgrade Now · $19/mo</button>
+            <button onClick="{{ onDrawerUpgrade }}" style="width:100%;height:48px;border:none;border-radius:9999px;background:#1D484F;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;" style-hover="background:#022F36;">Upgrade Now · $9/mo</button>
           </sc-if>
         </div>
       </div>
@@ -1479,7 +1480,7 @@
             <h2 style="font-size:30px;font-weight:700;color:#23262E;letter-spacing:-0.01em;">Job Starter</h2>
             <div style="font-size:15px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A5464;margin-top:8px;">Steady pace, cancel anytime</div>
             <div style="height:22px;margin-top:22px;"></div>
-            <div style="font-size:60px;font-weight:800;color:#1D484F;line-height:1;letter-spacing:-0.02em;margin-top:6px;">$19</div>
+            <div style="font-size:60px;font-weight:800;color:#1D484F;line-height:1;letter-spacing:-0.02em;margin-top:6px;">$9</div>
             <div style="font-size:18px;font-weight:600;color:#1D484F;margin-top:10px;">per month</div>
             <div style="font-size:16px;color:#4A5464;margin-top:14px;">Billed monthly · about $0.63/day</div>
             <button onClick="{{ onPrStarter }}" disabled="{{ prStarterCurrent }}" style="{{ prStarterBtn }}margin:24px 0 22px;">{{ prStarterLabel }}</button>
@@ -1491,18 +1492,18 @@
               </div>
           </div>
 
-          <!-- Accelerator -->
+          <!-- Starter Quarterly -->
           <div style="position:relative;background:#FEFEFE;border:2px solid #1D484F;border-radius:24px;padding:36px 28px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0px 2px 4px -2px rgba(0,0,0,0.10),0px 4px 6px -1px rgba(0,0,0,0.10);">
-            <span style="position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:#F76638;color:#fff;box-shadow:0 4px 12px rgba(247,102,56,0.3);border-radius:9999px;padding:7px 18px;font-size:15px;font-weight:700;white-space:nowrap;">Most popular · Save 14%</span>
-            <h2 style="font-size:30px;font-weight:700;color:#23262E;letter-spacing:-0.01em;">Job Accelerator</h2>
+            <span style="position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:#F76638;color:#fff;box-shadow:0 4px 12px rgba(247,102,56,0.3);border-radius:9999px;padding:7px 18px;font-size:15px;font-weight:700;white-space:nowrap;">Most popular · Save 22%</span>
+            <h2 style="font-size:30px;font-weight:700;color:#23262E;letter-spacing:-0.01em;">Starter Quarterly</h2>
             <div style="font-size:15px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A5464;margin-top:8px;">Best value for an active search</div>
-            <div style="font-size:18px;font-weight:600;color:#A5A5A5;text-decoration:line-through;text-decoration-color:#F76638;text-decoration-thickness:2px;margin-top:22px;height:22px;">$57</div>
+            <div style="font-size:18px;font-weight:600;color:#A5A5A5;text-decoration:line-through;text-decoration-color:#F76638;text-decoration-thickness:2px;margin-top:22px;height:22px;">$27</div>
             <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;flex-wrap:wrap;">
-              <div style="font-size:60px;font-weight:800;color:#1D484F;line-height:1;letter-spacing:-0.02em;">$49</div>
-              <span style="background:#DCF5E8;color:#00824D;border-radius:9999px;padding:6px 14px;font-size:15px;font-weight:800;letter-spacing:0.04em;white-space:nowrap;">SAVE $8</span>
+              <div style="font-size:60px;font-weight:800;color:#1D484F;line-height:1;letter-spacing:-0.02em;">$21</div>
+              <span style="background:#DCF5E8;color:#00824D;border-radius:9999px;padding:6px 14px;font-size:15px;font-weight:800;letter-spacing:0.04em;white-space:nowrap;">SAVE $6</span>
             </div>
             <div style="font-size:18px;font-weight:600;color:#1D484F;margin-top:10px;">per quarter</div>
-            <div style="font-size:16px;color:#4A5464;margin-top:14px;">$16.33/month · about $0.54/day</div>
+            <div style="font-size:16px;color:#4A5464;margin-top:14px;">$7/month · about $0.23/day</div>
             <button onClick="{{ onPrAccel }}" disabled="{{ prAccelCurrent }}" style="{{ prAccelBtn }}">{{ prAccelLabel }}</button>
               <div style="width:100%;box-sizing:border-box;background:#F0FCFF;border-radius:18px;padding:20px 22px;text-align:left;display:flex;flex-direction:column;gap:12px;">
                 <div style="display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:1.45;color:#23262E;"><span style="width:6px;height:6px;border-radius:50%;background:#1D484F;flex-shrink:0;margin-top:9px;"></span><span>Apply to <b style="font-weight:700;">900 jobs a quarter</b> with apply credits</span></div>
@@ -1678,7 +1679,7 @@
           <div class="pl-wrap {{ vb.plMobileClass }}" style="{{ vb.plWrapStyle }}">
             <div class="pl-head" style="{{ vb.planHead }}">
               <div style="display:flex;align-items:center;gap:14px;">
-                <button class="pl-back" onClick="{{ vb.onBackFound }}" aria-label="Back to your matches" style="width:44px;height:44px;border-radius:9999px;border:1px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#0D0D0F;box-shadow:0 1px 2px rgba(2,47,54,0.06);flex-shrink:0;" style-hover="background:#F2F5F8;"><i class="icon icon-arrow-left" aria-hidden="true" style="font-size:20px;"></i></button>
+                <sc-if value="{{ vb.showPlanBack }}" hint-placeholder-val="{{ true }}"><button class="pl-back" onClick="{{ vb.onBackFound }}" aria-label="Back to your matches" style="width:44px;height:44px;border-radius:9999px;border:1px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#0D0D0F;box-shadow:0 1px 2px rgba(2,47,54,0.06);flex-shrink:0;" style-hover="background:#F2F5F8;"><i class="icon icon-arrow-left" aria-hidden="true" style="font-size:20px;"></i></button></sc-if>
                 <img src="assets/bloom-logo.svg" alt="Bloom" style="height:30px;">
               </div>
               <span style="display:flex;align-items:center;gap:7px;font-size:14px;color:#4A5464;"><i class="icon icon-lock" aria-hidden="true" style="font-size:15px;"></i>Secure checkout</span>
@@ -1769,8 +1770,8 @@
               <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
                 <div class="pl-card" style="background:#fff;border:1px solid #E5E7EB;border-radius:28px;box-shadow:0 12px 36px rgba(2,47,54,0.08);padding:32px;display:flex;flex-direction:column;gap:18px;">
                   <div style="display:flex;flex-direction:column;gap:6px;">
-                    <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:32px;font-weight:700;color:#022F36;letter-spacing:-0.02em;line-height:1.15;">Choose your plan</h2>
-                    <span class="pl-sub" style="font-size:15px;color:#4A5464;">Both start at $0 today. Your first 5 applications are free.</span>
+                    <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:32px;font-weight:700;color:#022F36;letter-spacing:-0.02em;line-height:1.15;">{{ vb.plHead }}</h2>
+                    <span class="pl-sub" style="font-size:15px;color:#4A5464;">{{ vb.plSub }}</span>
                   </div>
                   <div class="pl-rows" role="radiogroup" aria-label="Plan" style="display:flex;flex-direction:column;gap:14px;">
                     <sc-for list="{{ vb.pick }}" as="p" hint-placeholder-count="2">
@@ -1782,15 +1783,15 @@
                           <span class="pl-bill" style="font-size:13.5px;color:#23262E;white-space:nowrap;"><sc-if value="{{ p.hasStrike }}" hint-placeholder-val="{{ false }}"><s style="color:#5C6773;margin-right:5px;">{{ p.strike }}</s></sc-if><b style="font-weight:700;">{{ p.bill }}</b></span>
                         </span>
                         <span style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:7px;">
-                          <span style="display:flex;align-items:baseline;gap:5px;white-space:nowrap;"><span class="pl-price" style="font-size:34px;font-weight:800;color:#022F36;letter-spacing:-0.03em;line-height:1;">$0</span><span class="pl-today" style="font-size:14.5px;color:#4A5464;">today</span></span>
+                          <span style="display:flex;align-items:baseline;gap:5px;white-space:nowrap;"><span class="pl-price" style="font-size:34px;font-weight:800;color:#022F36;letter-spacing:-0.03em;line-height:1;">{{ p.priceNow }}</span><span class="pl-today" style="font-size:14.5px;color:#4A5464;">{{ p.nowLabel }}</span></span>
                           <sc-if value="{{ p.hasSave }}" hint-placeholder-val="{{ false }}"><span style="background:#E3F7EC;color:#00653C;border-radius:9999px;padding:4px 11px;font-size:12.5px;font-weight:700;letter-spacing:0.04em;white-space:nowrap;">{{ p.save }}</span></sc-if>
                         </span>
                       </button>
                     </sc-for>
                   </div>
-                  <button class="pl-cta" onClick="{{ vb.onToCard }}" style="width:100%;height:58px;border-radius:9999px;background:linear-gradient(180deg,#1D484F 0%,#022F36 100%);border:none;font-family:inherit;font-size:19px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(2,47,54,0.18);" style-hover="background:#022F36;">Start free with {{ vb.planCta }}</button>
+                  <button class="pl-cta" onClick="{{ vb.onToCard }}" style="width:100%;height:58px;border-radius:9999px;background:linear-gradient(180deg,#1D484F 0%,#022F36 100%);border:none;font-family:inherit;font-size:19px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(2,47,54,0.18);" style-hover="background:#022F36;">{{ vb.plCtaLabel }}</button>
                   <div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
-                    <span class="pl-foot" style="font-size:15px;line-height:1.5;color:#23262E;">$0 today. We only charge after your 5th application. Cancel anytime.</span>
+                    <span class="pl-foot" style="font-size:15px;line-height:1.5;color:#23262E;">{{ vb.plFoot }}</span>
                     <span style="display:flex;align-items:center;gap:7px;font-size:14px;color:#4A5464;"><i class="icon icon-lock" aria-hidden="true" style="font-size:15px;"></i>Secure checkout · Powered by Dodo Payments</span>
                   </div>
                 </div>
@@ -1818,7 +1819,7 @@
               <sc-for list="{{ vb.sumRows }}" as="r" hint-placeholder-count="2">
                 <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-size:16px;color:#23262E;"><span>{{ r.k }}</span><span style="white-space:nowrap;">{{ r.v }}</span></div>
               </sc-for>
-              <div style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;align-items:baseline;"><span style="font-size:17px;color:#0D0D0F;">Due today</span><span style="font-size:24px;font-weight:700;color:#00653C;">$0.00</span></div>
+              <div style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;align-items:baseline;"><span style="font-size:17px;color:#0D0D0F;">Due today</span><span style="font-size:24px;font-weight:700;color:#00653C;">{{ vb.dueToday }}</span></div>
             </div>
           </div>
 
@@ -1829,7 +1830,7 @@
                 <button role="radio" aria-checked="{{ vb.payApple }}" onClick="{{ vb.onPayApple }}" style="{{ vb.payAppleStyle }}"><span style="background:#000;color:#fff;border-radius:5px;padding:2px 7px;font-size:13px;font-weight:700;letter-spacing:-0.01em;">Pay</span><span>Apple Pay</span></button>
               </div>
               <sc-if value="{{ vb.payApple }}" hint-placeholder-val="{{ false }}">
-                <div style="background:#F5F8FA;border:1px solid #EDEEF0;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.55;color:#23262E;">You’ll confirm with Face ID or Touch ID. Apple Pay shows <b style="font-weight:700;">$0.00 today</b> and saves your card for the charge after your 5th free application.</div>
+                <div style="background:#F5F8FA;border:1px solid #EDEEF0;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.55;color:#23262E;">You’ll confirm with Face ID or Touch ID. {{ vb.appleNote }}</div>
               </sc-if>
               <sc-if value="{{ vb.payCard }}" hint-placeholder-val="{{ true }}">
               <div style="display:flex;flex-direction:column;gap:20px;">
@@ -1857,7 +1858,7 @@
               <sc-if value="{{ vb.showConsentErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size:13px;color:#B42318;margin-top:-10px;">Tick the box to agree to the charge after your free applications.</div></sc-if>
               <div style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:14.5px;font-weight:600;color:#00824D;"><i class="icon icon-shield-check" style="font-size:16px;"></i>Secure · PCI DSS Compliant</div>
               <sc-if value="{{ vb.payCard }}" hint-placeholder-val="{{ true }}">
-                <button onClick="{{ vb.onStart }}" style="{{ vb.startStyle }}"><span>Start free · $0 today</span></button>
+                <button onClick="{{ vb.onStart }}" style="{{ vb.startStyle }}"><span>{{ vb.startLabel }}</span></button>
               </sc-if>
               <sc-if value="{{ vb.payApple }}" hint-placeholder-val="{{ false }}">
                 <button onClick="{{ vb.onStart }}" aria-label="Start free with Apple Pay" style="{{ vb.appleBtnStyle }}"><span>Start free with</span><span style="font-weight:700;letter-spacing:-0.01em;">Apple Pay</span></button>
@@ -1885,10 +1886,14 @@
           </div>
         </sc-if>
         <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:4px;">
+          <sc-if value="{{ vb.mIsEarly }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ vb.onDismiss }}" style="white-space:nowrap;background:#fff;border:1px solid rgba(0,0,0,0.25);border-radius:9999px;height:46px;padding:0 20px;font-family:inherit;font-size:15px;font-weight:600;color:#0D0D0F;cursor:pointer;">Keep using free</button>
+          </sc-if>
           <sc-if value="{{ vb.mIsFail }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ vb.onDismiss }}" style="white-space:nowrap;background:none;border:none;height:46px;padding:0 10px;margin-right:auto;font-family:inherit;font-size:15px;font-weight:600;color:#4A5464;cursor:pointer;">Not now</button>
             <button onClick="{{ vb.onRetry }}" style="white-space:nowrap;background:#fff;border:1px solid rgba(0,0,0,0.25);border-radius:9999px;height:46px;padding:0 20px;font-family:inherit;font-size:15px;font-weight:600;color:#0D0D0F;cursor:pointer;">Use a different card</button>
           </sc-if>
-          <button onClick="{{ vb.onPrimary }}" style="white-space:nowrap;background:#1D484F;border:none;border-radius:9999px;height:46px;padding:0 24px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;">{{ vb.mPrimary }}</button>
+          <button onClick="{{ vb.onPrimary }}" disabled="{{ vb.primaryBusy }}" aria-busy="{{ vb.primaryBusy }}" style="white-space:nowrap;background:#1D484F;border:none;border-radius:9999px;height:46px;padding:0 24px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;">{{ vb.mPrimary }}</button>
         </div>
       </div>
     </div>
@@ -2435,7 +2440,7 @@
       </div>
       <div style="height:1px;background:rgba(255,255,255,0.12);margin:12px 0 10px;"></div>
       <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:0.04em;color:#5AEBEB;margin-bottom:4px;"><i class="icon icon-credit-card" style="font-size:15px;"></i>VARIANT B · CARD UPFRONT</div>
-      <div style="font-size:12.5px;line-height:1.45;color:rgba(255,255,255,0.78);margin-bottom:8px;">Only submitted applications count. The plan starts when the 5th free one is submitted.</div>
+      <div style="font-size:12.5px;line-height:1.45;color:rgba(255,255,255,0.78);margin-bottom:8px;">The plan starts once the 5 free applications are used. If an application fails, its credit comes back.</div>
       <div style="display:flex;flex-direction:column;gap:4px;">
         <sc-for list="{{ vbDemos }}" as="vd" hint-placeholder-count="6">
           <button onClick="{{ vd.onClick }}" style="{{ vd.style }}"><span style="width:8px;height:8px;border-radius:50%;background:{{ vd.dot }};flex-shrink:0;"></span>{{ vd.label }}</button>
@@ -2570,7 +2575,7 @@ class Component extends DCLogic {
     const P = this.vbPlanInfo(st), failed = st.vbStage === 'failed';
     return { ...v, cr: { ...v.cr,
       usedLine: this.vbCounts(st).sub + ' of 5 free applications used', planName: failed ? 'Payment needed' : 'Free trial',
-      resetLine: failed ? `We couldn’t charge ${P.price} for ${P.name}. Update your card to keep applying.` : `${P.name} (${P.price}/${P.per}) starts after your 5th free application is submitted`,
+      resetLine: failed ? `We couldn’t charge ${P.price} for ${P.name}. Update your card to keep applying.` : `${P.name} (${P.price}/${P.per}) starts once your 5 free applications are used`,
       cycleHead: 'Your 5 free applications', showLow: false,
       headCta: 'Manage plan', headCtaIcon: 'icon icon-arrow-right', onHeadCta: () => this.setState({ screen: 'plan' }),
       headCtaBg: '#fff', headCtaBorder: '1px solid rgba(0,0,0,0.25)', headCtaInk: '#0D0D0F' } };
@@ -2626,12 +2631,31 @@ class Component extends DCLogic {
       },
     };
   }
-  vbDevState(k) {
+  vbTrialPatch(subs, pend, extra) {
     const J = this.JOBS, v = {}, ap = [];
-    const trial = (subs, pend, extra) => { J.slice(0, subs).forEach(j => { v[j.id] = 'sub'; ap.push(j.id); }); J.slice(subs, subs + pend).forEach(j => { v[j.id] = 'pend'; ap.push(j.id); });
-      return { vbStage: 'trial', scenario: 'vb_trial', screen: 'jobs', vbSub: v, applied: ap, passed: [], mPos: 0, vbModal: null, pending: null, avatarMenu: false, prefsOpen: false, vbPayFail: false, ...extra }; };
-    return { 'banner-4': trial(4, 0, { vbDemo: 'd4', vbFreeze: true }), 'banner-hold': trial(4, 1, { vbDemo: 'dh', vbFreeze: true }),
-      'banner-failed': trial(5, 0, { vbStage: 'failed', vbDemo: 'df', vbFreeze: true }) }[k] || null;
+    J.slice(0, subs).forEach(j => { v[j.id] = 'sub'; ap.push(j.id); }); J.slice(subs, subs + (pend || 0)).forEach(j => { v[j.id] = 'pend'; ap.push(j.id); });
+    return { vbStage: 'trial', scenario: 'vb_trial', screen: 'jobs', vbSub: v, applied: ap, passed: [], mPos: 0, vbModal: null, pending: null, avatarMenu: false, prefsOpen: false,
+      vbPayFail: false, vbRetryFail: false, vbCharging: false, vbThenJob: null, vbExisting: null, vbExistingCharge: false, vbEarly: false, ...(extra || {}) };
+  }
+  vbDevState(k) {
+    const T = (n, x) => this.vbTrialPatch(n, 0, x);
+    const ex = (n, d) => ({ ...T(n), vbStage: 'plan', vbExisting: n, vbDemo: d, vbConsent: false, vbTried: false, vbStepIdx: 0 });
+    return { 'banner-4': T(4, { vbDemo: 'd4' }), 'banner-hold': T(4, { vbDemo: 'd4' }),
+      'pay-failed': T(5, { vbStage: 'failed', vbModal: 'fail', vbDemo: 'dpf' }),
+      'banner-failed': T(5, { vbStage: 'failed', vbDemo: 'df' }),
+      'existing-2': ex(2, 'de2'), 'existing-5': ex(5, 'de5'), 'early-upgrade': T(2, { vbModal: 'early', vbDemo: 'deu' }) }[k] || null;
+  }
+  // Charge the saved card. First attempt happens on the 5th free application; retries never apply to a job.
+  vbCharge(job) {
+    if (this.state.vbCharging) return;
+    this.setState({ vbCharging: true, vbThenJob: job || this.state.vbThenJob || null });
+    this._vbT = this._vbT || [];
+    this._vbT.push(setTimeout(() => {
+      const retry = this.state.vbStage === 'failed' || this.state.vbModal === 'fail';
+      const fail = retry ? this.state.vbRetryFail : this.state.vbPayFail;
+      if (fail) this.setState(this.state.vbEarly ? { vbCharging: false, vbModal: 'fail' } : { vbCharging: false, vbStage: 'failed', vbModal: 'fail' });
+      else this.setState({ vbCharging: false, vbStage: 'activating', vbModal: 'ok', vbPayFail: false });
+    }, 1400));
   }
   vbOn(st) { st = st || this.state; return st.vbStage === 'trial' || st.vbStage === 'failed'; }
   vbCounts(st) {
@@ -2642,29 +2666,28 @@ class Component extends DCLogic {
   }
   vbToast(t) { this.setState({ skillToast: t }); clearTimeout(this._pt); this._pt = setTimeout(() => this.setState({ skillToast: null }), 3600); }
   vbPlanInfo(st) { return (st || this.state).vbPlan === 'quarterly'
-    ? { name: 'Accelerator', price: '$49', per: 'quarter', credits: 900, renew: 'Feb 24, 2027', scen: 'accel_new' }
-    : { name: 'Starter', price: '$19', per: 'month', credits: 300, renew: 'Dec 24, 2026', scen: 'active' }; }
+    ? { name: 'Starter Quarterly', price: '$21', per: 'quarter', credits: 900, renew: 'Feb 24, 2027', scen: 'accel_new' }
+    : { name: 'Starter Monthly', price: '$9', per: 'month', credits: 300, renew: 'Dec 24, 2026', scen: 'active' }; }
   vbSubmitted(id) {
-    const fail = this.state.vbFailNext;
-    this.setState(s => ({ vbSub: { ...s.vbSub, [id]: 'pend' }, vbFailNext: false }));
+    const fail = this.state.vbFailNext, c0 = this.vbCounts();
+    const isFifth = this.state.vbStage === 'trial' && c0.sub + c0.pend + 1 >= 5;
+    this.setState(s => ({ vbSub: { ...s.vbSub, [id]: 'pend' }, vbFailNext: false }), () => { if (isFifth) this.vbCharge(); });
     this._vbT = this._vbT || [];
     this._vbT.push(setTimeout(() => {
-      if (this.state.vbFreeze && !fail && this.vbCounts().sub >= 4) return;
       this.setState(s => ({ vbSub: { ...s.vbSub, [id]: fail ? 'fail' : 'sub' } }), () => {
         const P = this.vbPlanInfo(), n = this.vbCounts().sub;
-        if (fail) return this.vbToast('That application couldn’t be submitted, so your free credit is back.');
+        if (fail) return this.vbToast(this.vbOn() ? 'That application couldn’t be submitted, so your free credit is back.' : 'That application couldn’t be submitted, so we added 1 credit back to your balance.');
         const msg = { 1: '1 of 5 free applications submitted. 4 left.', 2: '2 of 5 free applications submitted. 3 left.',
           3: `2 free applications left. After that, ${P.name} gives you ${P.credits} applications a ${P.per}.`,
-          4: `1 free application left. ${P.name} starts when your next one is submitted.` }[n];
-        if (msg) this.vbToast(msg);
-        if (n >= 5) this.setState({ vbStage: this.state.vbPayFail ? 'failed' : 'activating', vbModal: this.state.vbPayFail ? 'fail' : 'ok' });
+          4: `1 free application left. After it’s sent, ${P.name} starts so you can keep applying. We’ve emailed you a reminder.` }[n];
+        if (msg && this.vbOn()) this.vbToast(msg);
       });
     }, 2600));
   }
   doApply(job) {
     if (this.vbOn()) {
-      if (this.state.vbStage === 'failed') return this.vbToast('Auto-apply is paused until your payment goes through.');
-      if (this.vbCounts().left <= 0) return this.vbToast('All 5 free credits are in use. Wait for your applications to submit.');
+      if (this.state.vbStage === 'failed') { if (this.state.vbCharging) return; this.vbToast(`Retrying your payment first. We haven’t applied to ${job.company} yet.`); return this.vbCharge(job); }
+      if (this.vbCounts().left <= 0) return this.vbToast(this.state.vbCharging ? 'One moment, we’re starting your plan.' : 'All 5 free credits are in use.');
     }
     this.startPending('apply', job);
   }
@@ -3187,7 +3210,7 @@ v: (() => {
       card:{ caption:'Monthly Plan', title:'Subscription', badge:'Active', badgeTone:'success', badgeIcon:'icon icon-circle-check',
         showProgress:true, pct:40, barTone:'green', creditLine:'120 of 300 used', creditRight:'180 left', creditTone:'neutral', leftLabel:'Renews on', rightLabel:'Jul 3, 2026', rightTone:'neutral',
         primary:{label:'Manage plan',icon:'icon icon-settings'}, secondary:null },
-      billing:{ planName:'Starter — Monthly', price:'$19', cadence:'per month', statusLabel:'Active', statusTone:'success',
+      billing:{ planName:'Starter — Monthly', price:'$9', cadence:'per month', statusLabel:'Active', statusTone:'success',
         alert:null, renewLabel:'Next renewal', renewValue:'Jul 3, 2026',
         payLabel:'Payment method', payValue:'Visa •••• 4242', usedPct:40, usedText:'120 of 300 auto-applies used',
         primary:{label:'Manage plan',icon:'icon icon-settings'}, secondary:{label:'Cancel plan'}, showInvoices:true } },
@@ -3199,7 +3222,7 @@ v: (() => {
       card:{ caption:'Monthly Plan', title:'Subscription', badge:'Active', badgeTone:'success', badgeIcon:'icon icon-circle-check',
         showProgress:true, pct:87, barTone:'green', creditLine:'262 of 300 used', creditRight:'38 left', creditTone:'neutral', leftLabel:'Renews on', rightLabel:'Jul 3, 2026', rightTone:'neutral',
         primary:{label:'Manage plan',icon:'icon icon-settings'}, secondary:null },
-      billing:{ planName:'Starter — Monthly', price:'$19', cadence:'per month', statusLabel:'Active', statusTone:'success',
+      billing:{ planName:'Starter — Monthly', price:'$9', cadence:'per month', statusLabel:'Active', statusTone:'success',
         alert:null, renewLabel:'Next renewal', renewValue:'Jul 3, 2026',
         payLabel:'Payment method', payValue:'Visa •••• 4242', usedPct:87, usedText:'262 of 300 auto-applies used',
         primary:{label:'Manage plan',icon:'icon icon-settings'}, secondary:{label:'Cancel plan'}, showInvoices:true } },
@@ -3211,32 +3234,32 @@ v: (() => {
       card:{ caption:'Monthly Plan · upgraded from Free', title:'Subscription', badge:'Active', badgeTone:'success', badgeIcon:'icon icon-circle-check',
         showProgress:true, pct:3, barTone:'green', creditLine:'10 of 300 used', creditRight:'290 left', creditTone:'neutral', leftLabel:'Renews on', rightLabel:'Jul 28, 2026', rightTone:'neutral',
         primary:{label:'Manage plan',icon:'icon icon-settings'}, secondary:null },
-      billing:{ planName:'Starter — Monthly', price:'$19', cadence:'per month', statusLabel:'Active', statusTone:'success',
+      billing:{ planName:'Starter — Monthly', price:'$9', cadence:'per month', statusLabel:'Active', statusTone:'success',
         alert:{tone:'neutral', text:'You upgraded from Free on Jun 28, 2026. Your 3 earlier Free applies still show in your history, but they don’t count against your 300 Pro credits.'},
         renewLabel:'Next renewal', renewValue:'Jul 28, 2026',
         payLabel:'Payment method', payValue:'Visa •••• 4242', usedPct:3, usedText:'10 of 300 auto-applies used',
         primary:{label:'Manage plan',icon:'icon icon-settings'}, secondary:{label:'Cancel plan'}, showInvoices:true } },
 
     quarterly: {
-      promo:false, credits:'240/900', headerBadge:{label:'Accelerator',tone:'pro',icon:'icon icon-crown'},
+      promo:false, credits:'240/900', headerBadge:{label:'Starter Quarterly',tone:'pro',icon:'icon icon-crown'},
       cycleUnit:'quarter', resetDate:'Sep 1, 2026', apps:{ fromFree:0, fromPaid:240, completed:52 },
       banner:null,
       card:{ caption:'Quarterly Plan', title:'Subscription', badge:'Active', badgeTone:'success', badgeIcon:'icon icon-circle-check',
         showProgress:true, pct:27, barTone:'green', creditLine:'240 of 900 used', creditRight:'660 left', creditTone:'neutral', leftLabel:'Renews on', rightLabel:'Sep 1, 2026', rightTone:'neutral',
         primary:{label:'Manage plan',icon:'icon icon-settings'}, secondary:null },
-      billing:{ planName:'Accelerator — Quarterly', price:'$49', cadence:'per quarter', statusLabel:'Active', statusTone:'success',
+      billing:{ planName:'Starter — Quarterly', price:'$21', cadence:'per quarter', statusLabel:'Active', statusTone:'success',
         alert:null, renewLabel:'Next renewal', renewValue:'Sep 1, 2026',
         payLabel:'Payment method', payValue:'Visa •••• 4242', usedPct:27, usedText:'240 of 900 auto-applies used',
         primary:{label:'Manage plan',icon:'icon icon-settings'}, secondary:{label:'Cancel plan'}, showInvoices:true } },
 
     accel_new: {
-      promo:false, credits:'120/900', headerBadge:{label:'Accelerator',tone:'pro',icon:'icon icon-crown'},
+      promo:false, credits:'120/900', headerBadge:{label:'Starter Quarterly',tone:'pro',icon:'icon icon-crown'},
       cycleUnit:'quarter', resetDate:'Sep 13, 2026', apps:{ fromFree:0, fromPaid:240, completed:52 },
       banner:null,
       card:{ caption:'Quarterly Plan', title:'Subscription', badge:'Active', badgeTone:'success', badgeIcon:'icon icon-circle-check',
         showProgress:true, pct:13, barTone:'green', creditLine:'120 of 900 used', creditRight:'780 left', creditTone:'neutral', leftLabel:'Renews on', rightLabel:'Sep 13, 2026', rightTone:'neutral',
         primary:{label:'Manage plan',icon:'icon icon-settings'}, secondary:null },
-      billing:{ planName:'Accelerator — Quarterly', price:'$49', cadence:'per quarter', statusLabel:'Active', statusTone:'success',
+      billing:{ planName:'Starter — Quarterly', price:'$21', cadence:'per quarter', statusLabel:'Active', statusTone:'success',
         alert:null, renewLabel:'Next renewal', renewValue:'Sep 13, 2026',
         payLabel:'Payment method', payValue:'Visa •••• 4242', usedPct:13, usedText:'120 of 900 auto-applies used',
         primary:{label:'Manage plan',icon:'icon icon-settings'}, secondary:{label:'Cancel plan'}, showInvoices:true } },
@@ -3246,8 +3269,8 @@ v: (() => {
       banner:null,
       card:{ caption:'Monthly Plan', title:'Subscription', badge:'Cancelling', badgeTone:'warn', badgeIcon:'icon icon-clock',
         showProgress:true, pct:60, barTone:'green', creditLine:'180 of 300 used', creditRight:'120 left', creditTone:'neutral', leftLabel:'Access until', rightLabel:'Jul 3, 2026', rightTone:'neutral',
-        primary:{label:'Reactivate — $19/mo',icon:'icon icon-rotate-ccw'}, secondary:{label:'Manage plan'} },
-      billing:{ planName:'Starter — Monthly', price:'$19', cadence:'per month', statusLabel:'Cancelling', statusTone:'warn',
+        primary:{label:'Reactivate — $9/mo',icon:'icon icon-rotate-ccw'}, secondary:{label:'Manage plan'} },
+      billing:{ planName:'Starter — Monthly', price:'$9', cadence:'per month', statusLabel:'Cancelling', statusTone:'warn',
         alert:{tone:'warn', text:"Auto-renew is off. Your plan stays active until Jul 3, 2026 — after that you'll move to the Free tier."},
         renewLabel:'Access ends', renewValue:'Jul 3, 2026',
         payLabel:'Payment method', payValue:'Visa •••• 4242', usedPct:60, usedText:'180 of 300 credits remaining',
@@ -3258,8 +3281,8 @@ v: (() => {
       banner:null,
       card:{ caption:'Quarterly Plan', title:'Subscription', badge:'Ending soon', badgeTone:'warn', badgeIcon:'icon icon-clock',
         showProgress:true, pct:40, barTone:'green', creditLine:'360 of 900 used', creditRight:'540 at risk', creditTone:'orange', leftLabel:'Access until', rightLabel:'Jul 3, 2026', rightTone:'orange',
-        primary:{label:'Reactivate — $49/Quarter',icon:'icon icon-rotate-ccw'}, secondary:{label:'Manage plan'} },
-      billing:{ planName:'Accelerator — Quarterly', price:'$49', cadence:'per quarter', statusLabel:'Ending soon', statusTone:'warn',
+        primary:{label:'Reactivate — $21/Quarter',icon:'icon icon-rotate-ccw'}, secondary:{label:'Manage plan'} },
+      billing:{ planName:'Starter — Quarterly', price:'$21', cadence:'per quarter', statusLabel:'Ending soon', statusTone:'warn',
         alert:{tone:'warn', text:'Auto-renew is off. 540 unused credits will expire when your plan ends on Jul 3, 2026.'},
         renewLabel:'Access ends', renewValue:'Jul 3, 2026',
         payLabel:'Payment method', payValue:'Mastercard •••• 5821', usedPct:40, usedText:'360 of 900 credits used · 540 at risk',
@@ -3271,7 +3294,7 @@ v: (() => {
       card:{ caption:'Monthly Plan', title:'Subscription', badge:'Past due', badgeTone:'danger', badgeIcon:'icon icon-clock',
         showProgress:true, pct:0, barTone:'muted', pctText:'Paused', creditLine:'Auto-apply paused', creditRight:'—', creditTone:'danger', leftLabel:'Payment due', rightLabel:'Jun 17, 2026', rightTone:'danger',
         primary:{label:'Update payment',icon:'icon icon-credit-card'}, secondary:null },
-      billing:{ planName:'Starter — Monthly', price:'$19', cadence:'per month', statusLabel:'Past due', statusTone:'danger',
+      billing:{ planName:'Starter — Monthly', price:'$9', cadence:'per month', statusLabel:'Past due', statusTone:'danger',
         alert:{tone:'danger', text:'We couldn\u2019t charge your card. Payment was due Jun 17, 2026. Auto-apply is paused until payment succeeds.'},
         renewLabel:'Payment was due', renewValue:'Jun 17, 2026',
         payLabel:'Payment method', payValue:'Visa •••• 4242 — declined', payTone:'danger', usedPct:0, usedText:'Auto-apply paused',
@@ -3283,7 +3306,7 @@ v: (() => {
       card:{ caption:'Pro Plan', title:'Subscription Status', badge:'Setup failed', badgeTone:'danger', badgeIcon:'icon icon-triangle-alert',
         showProgress:true, pct:0, barTone:'muted', pctText:'Inactive', creditLine:'Not activated', creditRight:'—', creditTone:'danger', leftLabel:'Plan status', rightLabel:'Not activated', rightTone:'danger',
         primary:{label:'Open billing portal',icon:'icon icon-external-link'}, secondary:null },
-      billing:{ planName:'Starter — Monthly', price:'$19', cadence:'per month', statusLabel:'Setup failed', statusTone:'danger',
+      billing:{ planName:'Starter — Monthly', price:'$9', cadence:'per month', statusLabel:'Setup failed', statusTone:'danger',
         alert:{tone:'danger', text:'Your subscription couldn\u2019t be set up — the initial charge didn\u2019t go through. Resolve it in the billing portal to activate Pro.'},
         renewLabel:'Status', renewValue:'Not activated',
         payLabel:'Payment method', payValue:'Card setup incomplete', payTone:'danger', usedPct:0, usedText:'Not activated',
@@ -3319,9 +3342,9 @@ v: (() => {
     ['active','Starter — active','#00B16B'],
     ['starter_low','Starter — running low','#F76638'],
     ['upgraded','Starter — upgraded from Free','#00B16B'],
-    ['quarterly','Accelerator — Quarterly','#00B16B'],
+    ['quarterly','Starter — Quarterly','#00B16B'],
     ['cancelling','Starter — cancelling','#F0B429'],
-    ['ending_soon','Accelerator — ending soon','#F0B429'],
+    ['ending_soon','Starter Quarterly — ending soon','#F0B429'],
     ['past_due','Past due','#F76638'],
     ['setup_failed','Setup failed','#E5484D'],
     ['checkout_failed','Checkout failed (session)','#E5484D'],
@@ -3457,8 +3480,8 @@ v: (() => {
     const [dbg,dfg]=this.toneColors('danger');
     const paid = (d,amt) => ({ date:d, desc:'Starter — Monthly', amount:amt, status:'Paid', statusStyle:`background:${sbg};color:${sfg};border-radius:9999px;padding:4px 11px;font-size:12px;font-weight:700;` });
     const failed = (d,amt) => ({ date:d, desc:'Starter — Monthly', amount:amt, status:'Failed', statusStyle:`background:${dbg};color:${dfg};border-radius:9999px;padding:4px 11px;font-size:12px;font-weight:700;` });
-    if (this.state.scenario==='past_due') return [ failed('Jun 17, 2026','$19.00'), paid('May 17, 2026','$19.00'), paid('Apr 17, 2026','$19.00') ];
-    return [ paid('Jun 3, 2026','$19.00'), paid('May 3, 2026','$19.00'), paid('Apr 3, 2026','$19.00') ];
+    if (this.state.scenario==='past_due') return [ failed('Jun 17, 2026','$9.00'), paid('May 17, 2026','$9.00'), paid('Apr 17, 2026','$9.00') ];
+    return [ paid('Jun 3, 2026','$9.00'), paid('May 3, 2026','$9.00'), paid('Apr 3, 2026','$9.00') ];
   }
 
   scen() { return this.SCEN[this.state.scenario]; }
@@ -3673,7 +3696,7 @@ v: (() => {
                    : low ? `Only ${left} free ${left === 1 ? 'apply' : 'applies'} left`
                    : 'Want to apply faster?',
       upgradeSub: 'Starter gives you 300 auto-applies every month.',
-      upgradeCta: exhausted ? 'Upgrade to keep applying' : 'Upgrade to Starter — $19/mo',
+      upgradeCta: exhausted ? 'Upgrade to keep applying' : 'Upgrade to Starter — $9/mo',
       allTime, inProgress, completed,
       splitInProgStyle: `width:${allTime>0?Math.round((inProgress/allTime)*100):0}%;background:#1D484F;`,
       splitDoneStyle: `width:${allTime>0?Math.round((completed/allTime)*100):0}%;background:#00B16B;`,
@@ -3700,7 +3723,7 @@ v: (() => {
     const total = ci.total, used = ci.used, hold = ci.hold, left = ci.left;
     const lowPct = total ? left / total : 1;
     const toast = (t) => { this.setState({ notice: t }); clearTimeout(this._pt); this._pt = setTimeout(() => this.setState({ notice: null }), 2600); };
-    const openUp = () => { this.setState({ creditsHover: false, avatarMenu: false }); toast('Opens the billing portal to switch to Accelerator Quarterly'); };
+    const openUp = () => { this.setState({ creditsHover: false, avatarMenu: false }); toast('Opens the billing portal to switch to Starter Quarterly'); };
     const b = sc.billing || {};
     const [sbg, sfg] = this.toneColors(b.statusTone || 'neutral');
     const statusStyle = `background:${sbg};color:${sfg};border-radius:9999px;padding:4px 12px;font-size:13px;font-weight:700;`;
@@ -3723,17 +3746,17 @@ v: (() => {
     const portal = (t) => () => toast('Opens the billing portal: ' + t);
     const linkBtn = 'display:flex;align-items:center;gap:6px;background:none;border:1px solid #E5E7EB;border-radius:9999px;padding:8px 14px;font-family:inherit;font-size:14px;font-weight:600;color:#1D484F;cursor:pointer;white-space:nowrap;';
     const endDate = b.renewValue || sc.resetDate || 'Jul 3, 2026';
-    const planShort = kind === 'accel' ? 'Accelerator' : 'Starter';
+    const planShort = kind === 'accel' ? 'Starter Quarterly' : 'Starter';
     const pm = st.pm;
     const rows = (arr) => arr.map((r, i) => ({ ...r, border: i ? '1px solid #E5E7EB' : 'none', vStyle: `font-weight:${r.strong ? 700 : 600};color:#0D0D0F;` }));
     const pmMap = {
-      upgrade: { title: 'Switch to Accelerator Quarterly', body: 'You’ll get 900 swipes right away. We’ll credit the unused days of your Starter plan.',
-        hasRows: true, rows: rows([{ k: 'Accelerator, 3 months', v: '$49.00' }, { k: 'Credit for 20 unused days', v: '−$12.67' }, { k: 'You pay today', v: '$36.33', strong: true }, { k: 'Next bill', v: '$49 on Sep 13, 2026' }, { k: 'Swipes', v: '300 → 900 now' }]),
-        primary: 'Pay $36.33 and switch', secondary: 'Cancel', hasSecondary: true },
-      success: { isSuccess: true, title: 'You’re on Accelerator', body: '900 swipes are ready for this quarter. Your next bill is $49 on Sep 13, 2026.',
+      upgrade: { title: 'Switch to Starter Quarterly', body: 'You’ll get 900 swipes right away. We’ll credit the unused days of your Starter plan.',
+        hasRows: true, rows: rows([{ k: 'Starter Quarterly, 3 months', v: '$21.00' }, { k: 'Credit for 20 unused days', v: '−$6.00' }, { k: 'You pay today', v: '$15.00', strong: true }, { k: 'Next bill', v: '$21 on Sep 13, 2026' }, { k: 'Swipes', v: '300 → 900 now' }]),
+        primary: 'Pay $15.00 and switch', secondary: 'Cancel', hasSecondary: true },
+      success: { isSuccess: true, title: 'You’re on Starter Quarterly', body: '900 swipes are ready for this quarter. Your next bill is $21 on Sep 13, 2026.',
         primary: 'View credits', secondary: 'Done', hasSecondary: true },
-      downgrade: { title: 'Switch to Starter Monthly?', body: 'You keep Accelerator and your swipes until ' + endDate + '. After that you’ll pay $19/month for 300 swipes.',
-        primary: 'Switch at end of period', secondary: 'Keep Accelerator', hasSecondary: true },
+      downgrade: { title: 'Switch to Starter Monthly?', body: 'You keep Starter Quarterly and your swipes until ' + endDate + '. After that you’ll pay $9/month for 300 swipes.',
+        primary: 'Switch at end of period', secondary: 'Keep Starter Quarterly', hasSecondary: true },
       cancelTrial: { title: 'Cancel your free trial?', body: `We’ll remove your card and ${this.vbPlanInfo(st).name} won’t start. You keep your ${this.vbCounts(st).left} remaining free applications.`, primary: 'Cancel trial', secondary: 'Keep my trial', hasSecondary: true },
       cancel: { title: 'Cancel your plan?', body: 'You keep ' + planShort + ' until ' + endDate + '. After that you move to Free with 5 swipes. Unused swipes expire then.',
         primary: 'Continue in billing portal', secondary: 'Keep my plan', hasSecondary: true },
@@ -3761,7 +3784,9 @@ v: (() => {
       ddFreeUp: kind === 'free' && !!this.creditInfo(sc, st).showUpgrade && !this.vbOn(st),
       ddTrial: this.vbOn(st),
       ddTrialTitle: st.vbStage === 'failed' ? 'Payment needed' : 'You’re on a free trial',
-      ddTrialSub: st.vbStage === 'failed' ? 'We couldn’t charge your card. Auto-apply is paused until it goes through.' : `${this.vbPlanInfo(st).name} (${this.vbPlanInfo(st).price}/${this.vbPlanInfo(st).per}) starts after your 5th free application is submitted. Cancel anytime before.`,
+      ddCanStartNow: st.vbStage === 'trial' && this.vbCounts(st).left > 0 && !st.vbCharging, ddPlanName: this.vbPlanInfo(st).name,
+      onStartNow: () => this.setState({ vbModal: 'early', avatarMenu: false, creditsHover: false }),
+      ddTrialSub: st.vbStage === 'failed' ? 'We couldn’t charge your card. Auto-apply is paused until it goes through.' : `${this.vbPlanInfo(st).name} (${this.vbPlanInfo(st).price}/${this.vbPlanInfo(st).per}) starts once your 5 free applications are used. Cancel anytime before.`,
       ddStarterLow: kind === 'starter' && lowPct < 0.2,
       ddStarterLink: kind === 'starter' && lowPct >= 0.2,
       onOpenUpgrade: openUp,
@@ -3775,7 +3800,7 @@ v: (() => {
         showBilling: kind !== 'free' && !this.vbOn(st),
         ...(() => {
           const T = this.vbOn(st), VP = this.vbPlanInfo(st), vc = this.vbCounts(st), failed = st.vbStage === 'failed';
-          const other = st.vbPlan === 'quarterly' ? { k: 'monthly', name: 'Starter', price: '$19/month' } : { k: 'quarterly', name: 'Accelerator', price: '$16.33/month, billed $49 every 3 months' };
+          const other = st.vbPlan === 'quarterly' ? { k: 'monthly', name: 'Starter', price: '$9/month' } : { k: 'quarterly', name: 'Starter Quarterly', price: '$7/month, billed $21 every 3 months' };
           const outline = 'white-space:nowrap;background:#fff;border:1px solid rgba(0,0,0,0.25);border-radius:9999px;height:40px;padding:0 18px;font-family:inherit;font-size:14px;font-weight:600;color:#0D0D0F;cursor:pointer;';
           const danger = 'white-space:nowrap;background:#fff;border:1px solid #F2CFCF;border-radius:9999px;height:40px;padding:0 18px;font-family:inherit;font-size:14px;font-weight:600;color:#B42318;cursor:pointer;';
           const wrap = (bg, fg) => `width:40px;height:40px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:${bg};color:${fg};`;
@@ -3787,7 +3812,7 @@ v: (() => {
             tSub: vc.sub + ' submitted' + (vc.hold ? ' · ' + vc.hold + ' on hold' : ''),
             tSegs: [0,1,2,3,4].map(i => `height:10px;border-radius:9999px;background:${i < vc.sub ? '#1D484F' : i < vc.sub + vc.hold ? 'repeating-linear-gradient(45deg,#8FB8BF 0 4px,#D9E4E8 4px 8px)' : '#D9E4E8'};`),
             tNext: failed ? `We couldn’t charge ${VP.price} for ${VP.name}. Update your card to keep applying.`
-              : `${VP.name} (${VP.price}/${VP.per}) starts after your 5th free application is submitted. We’ll email you before we charge your card.`,
+              : `${VP.name} (${VP.price}/${VP.per}) starts once your 5 free applications are used. We’ll email you before we charge your card.`,
             tRows: [
               { icon: 'icon icon-credit-card', iconWrap: wrap('#F0FCFF', '#1D484F'), label: 'Saved card', value: 'Visa •••• 4242 · Expires 12/28', action: 'Update card', btnStyle: outline, onClick: () => this.vbToast('Opens the secure billing portal to update your card') },
               { icon: 'icon icon-repeat', iconWrap: wrap('#F0FCFF', '#1D484F'), label: 'Plan after your free applications', value: `${VP.name} · ${VP.price}/${VP.per}`, action: 'Change plan', btnStyle: outline, onClick: () => this.setState({ prOpen: true }) },
@@ -3796,8 +3821,8 @@ v: (() => {
           };
         })(),
         cards: [
-          planCard('starter', 'Starter', '$19', '/month', 'Billed monthly · Cancel anytime', ['300 apply credits a month', 'Credits reset every month']),
-          planCard('accel', 'Accelerator', '$49', '/quarter', '$16.33/month · Save 14% vs monthly', ['900 apply credits a quarter', 'Priority matching (80%+ fit)', 'Be first to apply on new roles'], 'Most popular · Save 14%'),
+          planCard('starter', 'Starter', '$9', '/month', 'Billed monthly · Cancel anytime', ['300 apply credits a month', 'Credits reset every month']),
+          planCard('accel', 'Starter Quarterly', '$21', '/quarter', '$7/month · Save 22% vs monthly', ['900 apply credits a quarter', 'Priority matching (80%+ fit)', 'Be first to apply on new roles'], 'Most popular · Save 22%'),
         ],
         billRows: [
           { icon: 'icon icon-credit-card', label: 'Payment methods, invoices & cancellation', value: 'Managed securely in the billing portal', action: 'Manage subscription', actionIcon: 'icon icon-external-link', onClick: portal('subscription') },
@@ -3922,7 +3947,7 @@ v: (() => {
         const kind = this.planKind(st.scenario);
         const portal = () => { this.setState({ notice: 'Opens the billing portal in a new tab' }); clearTimeout(this._pt); this._pt = setTimeout(() => this.setState({ notice: null }), 2600); };
         const pricing = () => this.setState({ prOpen: true });
-        const upQ = () => { this.setState({ skillToast: 'Opens the billing portal to switch to Accelerator Quarterly' }); clearTimeout(this._pt); this._pt = setTimeout(() => this.setState({ skillToast: null }), 2600); };
+        const upQ = () => { this.setState({ skillToast: 'Opens the billing portal to switch to Starter Quarterly' }); clearTimeout(this._pt); this._pt = setTimeout(() => this.setState({ skillToast: null }), 2600); };
         const healthy = ['active','upgraded','starter_low','quarterly','accel_new'].includes(st.scenario);
         if (this.vbOn(st)) return { primaryLabel: 'Manage plan', primaryIcon: 'icon icon-arrow-right', onPrimary: () => this.setState({ screen: 'plan' }), hasSecondary: false, secondaryLabel: '', onSecondary: () => {} };
         if (kind === 'free') return { primaryLabel: c.primary.label, primaryIcon: c.primary.icon, onPrimary: pricing, hasSecondary: false, secondaryLabel: '', onSecondary: () => {} };
@@ -4023,9 +4048,9 @@ v: (() => {
         };
       })(),
       prDemoOpen: !!st.prDemo, onPrDemo: (e) => { if (e && e.preventDefault) e.preventDefault(); }, onPrDemoClose: () => this.setState({ prDemo: false }), onPrDemoStop: (e) => e.stopPropagation(),
-      onPrStarter: () => { if (this.vbOn(st)) { if (st.vbPlan !== 'monthly') { this.setState({ vbPlan: 'monthly', prOpen: false }); this.vbToast('Switched to Starter ($19/month). It starts after your free applications.'); } return; }
+      onPrStarter: () => { if (this.vbOn(st)) { if (st.vbPlan !== 'monthly') { this.setState({ vbPlan: 'monthly', prOpen: false }); this.vbToast('Switched to Starter ($9/month). It starts after your free applications.'); } return; }
         if (this.planKind(st.scenario) !== 'starter') this.setState({ prOpen: false, scenario: 'upgraded', screen: 'plan' }); },
-      onPrAccel: () => { if (this.vbOn(st)) { if (st.vbPlan !== 'quarterly') { this.setState({ vbPlan: 'quarterly', prOpen: false }); this.vbToast('Switched to Accelerator ($49 every 3 months). It starts after your free applications.'); } return; }
+      onPrAccel: () => { if (this.vbOn(st)) { if (st.vbPlan !== 'quarterly') { this.setState({ vbPlan: 'quarterly', prOpen: false }); this.vbToast('Switched to Starter Quarterly ($21 every 3 months). It starts after your free applications.'); } return; }
         this.setState({ prOpen: false, scenario: 'accel_new', screen: 'plan' }); },
       prStarterFeatures: ['Credits reset every month', 'Everything in the Free plan'],
       prAccelFeatures: ['14% less than paying monthly', 'Priority matching (80%+ fit)', 'Be first to apply on new roles'],
@@ -4033,7 +4058,7 @@ v: (() => {
         showHeadUpgrade: (cur && !sc.promo) || !!sc.promo,
         headUpgradeClass: sc.promo ? 'head-upgrade-compact' : '',
         ...(() => { const T = this.vbOn(st), vp = st.vbPlan, grey = 'width:100%;height:50px;border-radius:9999px;background:#F2F5F8;border:none;font-family:inherit;font-size:16px;font-weight:600;color:#4A5464;cursor:default;margin:24px 0 22px;';
-          return { prAccelCurrent: T && vp === 'quarterly', prAccelLabel: T ? (vp === 'quarterly' ? 'Your current plan' : 'Switch to Accelerator') : 'Upgrade to Accelerator Quarterly',
+          return { prAccelCurrent: T && vp === 'quarterly', prAccelLabel: T ? (vp === 'quarterly' ? 'Your current plan' : 'Switch to Starter Quarterly') : 'Upgrade to Starter Quarterly',
             prAccelBtn: T && vp === 'quarterly' ? grey : 'width:100%;height:50px;border-radius:9999px;background:#1D484F;border:none;font-family:inherit;font-size:16px;font-weight:700;color:#fff;cursor:pointer;margin:24px 0 22px;' }; })(),
         prStarterCurrent: this.vbOn(st) ? st.vbPlan === 'monthly' : cur,
         prStarterLabel: this.vbOn(st) ? (st.vbPlan === 'monthly' ? 'Your current plan' : 'Switch to Starter') : cur ? 'Your current plan' : 'Upgrade to Starter Monthly',
@@ -4281,8 +4306,10 @@ v: (() => {
       vb: (() => {
         const P = this.vbPlanInfo(st), c = this.vbCounts(st), on = this.vbOn(st);
         const rows = (a) => a.map(([k, v], i) => ({ k, v, border: i ? '1px solid #E5E7EB' : 'none', vStyle: `font-weight:${i === a.length - 1 ? 700 : 600};color:#0D0D0F;text-align:right;` }));
-        const activate = () => { (this._vbT || []).forEach(clearTimeout); this.setState({ vbStage: 'done', vbModal: null, scenario: P.scen }); this.vbToast(`You’re on ${P.name}. ${P.credits} applications ready.`); };
-        const isFail = st.vbModal === 'fail';
+        const activate = () => { const job = st.vbThenJob; this.setState({ vbStage: 'done', vbModal: null, scenario: P.scen, vbThenJob: null, vbExistingCharge: false, vbEarly: false }, () => { if (job) this.startPending('apply', job); });
+          this.vbToast(job ? `You’re on ${P.name}. Applying to ${job.company} now.` : `You’re on ${P.name}. ${P.credits + (st.vbEarly ? (st.vbEarlyLeft || 0) : 0)} applications ready.`); };
+        const ex = st.vbExisting, isEx = ex !== null && ex !== undefined, exPaid = isEx && ex >= 5;
+        const isFail = st.vbModal === 'fail', isEarly = st.vbModal === 'early', isOk = st.vbModal === 'ok';
         return {
           isSetup: ['finding','found','plan','card'].includes(st.vbStage), isFinding: st.vbStage === 'finding', isFound: st.vbStage === 'found', isForm: st.vbStage === 'plan' || st.vbStage === 'card',
           isPlanStep: st.vbStage === 'plan', isCardStep: st.vbStage === 'card',
@@ -4321,7 +4348,7 @@ v: (() => {
               startStyle: `display:flex;align-items:center;justify-content:center;gap:8px;align-self:stretch;background:${valid && st.vbConsent ? '#1D484F' : '#6B8287'};border:none;border-radius:9999px;height:52px;font-family:inherit;font-size:16px;font-weight:700;color:#fff;cursor:pointer;`,
               cardValid: valid };
           })(),
-          plans: [['monthly','Starter','$19','/month','Billed monthly. Cancel anytime.','','300','applications / month',false,'$19',''],['quarterly','Accelerator','$49','/quarter','Billed $49 every 3 months · save $8','BEST VALUE · SAVE 14%','900','applications / quarter',true,'$16.33','$19']]
+          plans: [['monthly','Starter','$9','/month','Billed monthly. Cancel anytime.','','300','applications / month',false,'$9',''],['quarterly','Starter Quarterly','$21','/quarter','Billed $21 every 3 months · save $6','BEST VALUE · SAVE 22%','900','applications / quarter',true,'$7','$9']]
             .map(([k, name, price, per, sub, badge, upTo, unit, dark, big, strike]) => ({ name, label: name.toUpperCase(), price, per, sub, badge, hasBadge: !!badge, upTo, unit, big, strike, hasStrike: !!strike,
               strikeStyle: `font-size:22px;font-weight:600;text-decoration:line-through;color:${dark ? '#9FB5B8' : '#7A8694'};`,
               onPick: () => this.setState({ vbPlan: k, vbStage: 'card' }),
@@ -4411,17 +4438,17 @@ v: (() => {
           ...(() => { const zero = (this.props.planPrice ?? '$0 first') === '$0 first', q = st.vbPlan === 'quarterly';
             return { showDueBox: !zero,
               pickHead: zero ? 'Pick your plan. Both start free.' : 'Pick a plan for after your 5 free applications',
-              afterLine: zero ? (q ? 'You won’t be charged today. After your 5th free application, we charge $49 every 3 months ($16.33/month).' : 'You won’t be charged today. After your 5th free application, we charge $19/month.')
-                : (q ? 'Then $49 every 3 months, after your 5th free application.' : 'Then $19/month, after your 5th free application.') }; })(),
+              afterLine: zero ? (q ? 'You won’t be charged today. Once your 5 free applications are used, we charge $21 every 3 months ($7/month).' : 'You won’t be charged today. Once your 5 free applications are used, we charge $9/month.')
+                : (q ? 'Then $21 every 3 months, once your 5 free applications are used.' : 'Then $9/month, once your 5 free applications are used.') }; })(),
           ...(() => { const ph = false;
             return { plMobileClass: ph ? 'pl-m' : '', ckClass: ph ? 'ck-m' : '',
               foundInnerStyle: `position:relative;max-width:${ph ? '390px' : '720px'};min-height:100%;margin:0 auto;padding:${ph ? '20px 16px 0' : '24px 24px 0'};display:flex;flex-direction:column;align-items:stretch;gap:16px;box-sizing:border-box;${ph ? 'background:#fff;' : ''}`,
               ckStyle: ph ? 'position:absolute;top:0;bottom:0;left:50%;width:390px;margin-left:-195px;overflow-y:auto;background:#fff;display:flex;flex-wrap:wrap;align-content:flex-start;' : 'position:absolute;inset:0;overflow-y:auto;background:#fff;display:flex;flex-wrap:wrap;', ...(ph ? { planGrid: 'display:block;', planLeft: 'display:none;' } : {}),
               plWrapStyle: ph ? 'max-width:390px;min-height:100%;margin:0 auto;box-sizing:border-box;background:#FFFFFF;' : 'max-width:1240px;margin:0 auto;padding:22px 32px 48px;' }; })(),
-          planCta: st.vbPlan === 'quarterly' ? 'Accelerator' : 'Starter',
-          pick: [['quarterly','ACCELERATOR','','900','$57','$49 billed every 3 months','SAVE $8'],['monthly','STARTER','','300','','$19 billed monthly','']]
-            .map(([k, label, badge, upTo, strike, bill, save]) => { const on = st.vbPlan === k;
-              return { label, badge, hasBadge: !!badge, upTo, strike, hasStrike: !!strike, bill, save, hasSave: !!save, on,
+          planCta: st.vbPlan === 'quarterly' ? 'Starter Quarterly' : 'Starter Monthly',
+          pick: [['quarterly','QUARTERLY','','900','$27','$21 billed every 3 months','SAVE $6','$21','/3 mo'],['monthly','MONTHLY','','300','','$9 billed monthly','','$9','/mo']]
+            .map(([k, label, badge, upTo, strike, bill, save, paidNow, paidPer]) => { const on = st.vbPlan === k, exP = st.vbExisting != null && st.vbExisting >= 5;
+              return { label, badge, hasBadge: !!badge, upTo, strike, hasStrike: !!strike, bill, save, hasSave: !!save, on, priceNow: exP ? paidNow : '$0', nowLabel: exP ? paidPer : 'today',
               onClick: () => this.setState({ vbPlan: k }),
               rowStyle: `display:flex;align-items:center;gap:16px;width:100%;text-align:left;font-family:inherit;cursor:pointer;border-radius:20px;padding:20px 22px;transition:background .15s,border-color .15s;background:${on ? '#EEF8F4' : '#fff'};border:${on ? '2px solid #1D3A40' : '1.5px solid #E1E5E8'};box-shadow:${on ? '0 6px 18px rgba(2,47,54,.08)' : 'none'};`,
               radio: `width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;${on ? 'background:#1D3A40;border:2px solid #1D3A40;' : 'background:#fff;border:2px solid #A9B3B9;'}` }; }),
@@ -4431,38 +4458,57 @@ v: (() => {
             return { payCard: !ap, payApple: ap, onPayCard: () => this.setState({ vbPay: 'card' }), onPayApple: () => this.setState({ vbPay: 'apple' }),
               payCardStyle: tab(!ap), payAppleStyle: tab(ap),
               appleBtnStyle: `display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:54px;border:none;border-radius:9999px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;${st.vbConsent ? 'background:#000;color:#fff;' : 'background:#E5E7EB;color:#4A5464;'}` }; })(),
-          sumRows: [['First 5 applications', 'Free'], ['After your 5th application', P.price + ' / ' + (P.per === 'quarter' ? '3 months' : 'month')]].map(([k, v]) => ({ k, v })),
-          summary: rows([['Plan', `${P.name} · ${P.price}/${P.per}`], ['Free applications', '5'], ['First charge', `${P.price} after the 5th is submitted`]]),
+          sumRows: (isEx ? [['Free applications used', `${Math.min(ex, 5)} of 5`], [exPaid ? 'Plan starts' : 'After 5 free applications', exPaid ? 'Today' : P.price + ' / ' + (P.per === 'quarter' ? '3 months' : 'month')]]
+            : [['First 5 applications', 'Free'], ['After 5 free applications', P.price + ' / ' + (P.per === 'quarter' ? '3 months' : 'month')]]).map(([k, v]) => ({ k, v })),
+          summary: rows([['Plan', `${P.name} · ${P.price}/${P.per}`], ['Free applications', '5'], ['First charge', `${P.price} after 5 free applications`]]),
+          dueToday: exPaid ? P.price + '.00' : '$0.00', startLabel: exPaid ? `Pay ${P.price} and start ${P.name}` : 'Start free · $0 today',
+          appleNote: exPaid ? `Apple Pay charges ${P.price} today and saves your card for renewals.` : 'Apple Pay shows $0.00 today and saves your card for when your 5 free applications are used.',
+          plHead: isEx ? 'Add a payment method to keep applying' : 'Choose your plan',
+          plSub: !isEx ? 'Both start at $0 today. Your first 5 applications are free.' : exPaid ? 'You’ve used your 5 free applications. Pick a plan to keep applying.' : `You’ve used ${ex} of 5 free applications. Nothing is charged today.`,
+          plFoot: exPaid ? 'Charged today. Cancel anytime in Plan & Billing.' : '$0 today. Your plan starts once you’ve used your 5 free applications. Cancel anytime.',
+          plCtaLabel: (exPaid ? 'Start ' : 'Start free with ') + (st.vbPlan === 'quarterly' ? 'Starter Quarterly' : 'Starter Monthly'),
+          showPlanBack: !isEx,
           consent: !!st.vbConsent, noConsent: !st.vbConsent, onConsent: () => this.setState({ vbConsent: !st.vbConsent }),
           consentBox: `width:22px;height:22px;border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:${st.vbConsent ? '#1D484F' : '#fff'};border:1.5px solid ${st.vbConsent ? '#1D484F' : '#A9B3B9'};`,
-          consentText: `I agree that Bloom will charge ${P.price} when my 5th free application is submitted, then every ${P.per} until I cancel. I can cancel anytime in Plan & Billing.`,
+          consentText: exPaid ? `I agree that Bloom will charge ${P.price} today, then every ${P.per} until I cancel. I can cancel anytime in Plan & Billing.`
+            : `I agree that Bloom will charge ${P.price} once my 5 free applications are used, then every ${P.per} until I cancel. I can cancel anytime in Plan & Billing.`,
           startStyle: `display:flex;align-items:center;justify-content:center;gap:8px;align-self:stretch;width:100%;height:54px;border:none;border-radius:9999px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;${st.vbConsent ? 'background:#1D484F;color:#fff;' : 'background:#E5E7EB;color:#4A5464;'}`,
-          onStart: () => { const apple = st.vbPay === 'apple'; if (!st.vbConsent || (!apple && (!this.vbCardCheck(st.vbCard || {}).err || Object.values(this.vbCardCheck(st.vbCard || {}).err).some(Boolean)))) { this.setState({ vbTried: true }); return; } if (st.vbConsent) { this.setState({ vbStage: 'trial', scenario: 'vb_trial', screen: 'jobs' }); this.vbToast('5 free applications are ready. You won’t be charged until the 5th is submitted.'); } },
-          showBanner: on && st.screen === 'jobs' && (st.vbStage === 'failed' || c.sub >= 4), isFailed: st.vbStage === 'failed',
+          onStart: () => { const apple = st.vbPay === 'apple'; if (!st.vbConsent || (!apple && (!this.vbCardCheck(st.vbCard || {}).err || Object.values(this.vbCardCheck(st.vbCard || {}).err).some(Boolean)))) { this.setState({ vbTried: true }); return; } if (st.vbConsent) {
+            if (isEx) { const n = Math.min(ex, 5); this.setState(this.vbTrialPatch(n, 0, { vbExistingCharge: exPaid }), () => { if (exPaid) this.vbCharge(); });
+              if (!exPaid) this.vbToast(`Payment method saved. You have ${5 - n} free application${5 - n === 1 ? '' : 's'} left.`); return; }
+            this.setState({ vbStage: 'trial', scenario: 'vb_trial', screen: 'jobs' }); this.vbToast('5 free applications are ready. Your plan starts once you’ve used them.'); } },
+          showBanner: on && st.screen === 'jobs' && (st.vbStage === 'failed' || c.sub + c.pend >= 4), isFailed: st.vbStage === 'failed',
+          fixLabel: st.vbCharging ? 'Trying…' : 'Fix payment',
           bannerStyle: `display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:${st.vbStage === 'failed' ? '#FFF4EF' : '#F0FCFF'};border:1px solid ${st.vbStage === 'failed' ? '#F9D9CB' : '#B8EAF5'};border-radius:16px;padding:16px 20px;margin-bottom:18px;`,
           title: st.vbStage === 'failed' ? 'Payment needed to keep applying' : 'Last free application',
-          sub: `${c.sub} submitted${c.hold ? ' · ' + c.hold + ' on hold' : ''}`,
-          note: st.vbStage === 'failed' ? `We couldn’t charge ${P.price} for ${P.name}. Your applications are safe. Auto-apply is paused.`
-            : c.left === 0 && c.hold ? `All 5 free credits are in use. ${P.name} starts only when the 5th one is submitted. If one fails, its credit comes back.`
-            : `${P.name} (${P.price}/${P.per}) starts when your 5th free application is submitted. Applications still submitting don’t count.`,
-          segs: [0,1,2,3,4].map(i => `height:9px;border-radius:9999px;background:${i < c.sub ? '#1D484F' : i < c.sub + c.hold ? 'repeating-linear-gradient(45deg,#8FB8BF 0 4px,#D9E4E8 4px 8px)' : '#D9E4E8'};`),
-          onOpenFail: () => this.setState({ vbModal: 'fail' }),
-          modalOpen: !!st.vbModal, mIsOk: !isFail, mIsFail: isFail,
-          mTitle: isFail ? 'We couldn’t charge your card' : `You’re on ${P.name}`,
-          mBody: isFail ? `Your 5th free application was submitted, so ${P.name} was due to start. Your bank declined the ${P.price} payment. Your account and applications are safe, and auto-apply is paused until the payment goes through.`
-            : `Your 5 free applications were submitted. Your card was charged ${P.price}, and you now have ${P.credits} applications this ${P.per}.`,
-          mIcon: isFail ? 'icon icon-credit-card' : 'icon icon-party-popper',
-          mIconWrap: `width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${isFail ? '#FFF4EF' : '#E3F7EC'};`,
-          mIconStyle: `font-size:27px;color:${isFail ? '#F76638' : '#00B16B'};`,
+          sub: st.vbStage === 'failed' ? 'Free plan · new applications paused' : `${Math.min(c.sub + c.pend, 5)} of 5 free applications used`,
+          note: st.vbStage === 'failed' ? `We couldn’t charge ${P.price} for ${P.name}. Your applications are safe. New applications are paused until the payment goes through.`
+            : `1 free application left. After it’s sent, ${P.name} (${P.price}/${P.per}) starts so you can keep applying, charged to your saved card. If that application fails, you get the credit back.`,
+          segs: [0,1,2,3,4].map(i => `height:9px;border-radius:9999px;background:${i < c.sub + c.pend ? '#1D484F' : '#D9E4E8'};`),
+          onOpenFail: () => { if (!st.vbCharging) this.setState({ vbModal: 'fail' }); },
+          modalOpen: !!st.vbModal, mIsOk: isOk, mIsFail: isFail, mIsEarly: isEarly,
+          mTitle: isEarly ? `Start ${P.name} now?` : isFail ? 'We couldn’t charge your card' : `You’re on ${P.name}`,
+          mBody: isEarly ? `Your ${c.left} free application${c.left === 1 ? '' : 's'} carr${c.left === 1 ? 'ies' : 'y'} over, so you’ll have ${P.credits + c.left} applications this ${P.per}. We charge ${P.price} to your saved card.`
+            : isFail && st.vbEarly ? `Your bank declined the ${P.price} payment for ${P.name}. You’re still on Free with ${c.left} free application${c.left === 1 ? '' : 's'} left.`
+            : isFail ? `Your bank declined the ${P.price} payment for ${P.name}. ${st.vbThenJob ? `We haven’t applied to ${st.vbThenJob.company} yet.` : 'Your 5th free application was still sent.'} Your past applications are safe, and new applications are paused until the payment goes through.`
+            : st.vbThenJob ? `Your payment went through. ${P.name} is active with ${P.credits} applications this ${P.per}. Next, we’ll apply to ${st.vbThenJob.title} at ${st.vbThenJob.company}.`
+            : st.vbEarly ? `Your card was charged ${P.price}. ${P.name} is active with ${P.credits + (st.vbEarlyLeft || 0)} applications this ${P.per}, including your ${st.vbEarlyLeft || 0} unused free one${st.vbEarlyLeft === 1 ? '' : 's'}.`
+            : st.vbExistingCharge ? `Your card was charged ${P.price}. ${P.name} is active with ${P.credits} applications this ${P.per}.`
+            : `Your 5 free applications are done. ${P.name} is now active with ${P.credits} applications. We charged ${P.price} to your saved card.`,
+          mIcon: isEarly ? 'icon icon-zap' : isFail ? 'icon icon-credit-card' : 'icon icon-party-popper',
+          mIconWrap: `width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${isEarly ? '#E0FAFA' : isFail ? '#FFF4EF' : '#E3F7EC'};`,
+          mIconStyle: `font-size:27px;color:${isEarly ? '#1D484F' : isFail ? '#F76638' : '#00B16B'};`,
           receipt: rows([['Charged', P.price], ['Credits', `${P.credits} this ${P.per}`], ['Next charge', P.renew]]),
-          mPrimary: isFail ? 'Try again' : 'Keep applying',
-          onPrimary: isFail ? () => this.setState({ vbModal: 'ok', vbPayFail: false }) : activate,
-          onRetry: () => this.setState({ vbModal: 'ok', vbPayFail: false }),
+          mPrimary: isEarly ? (st.vbCharging ? 'Starting…' : `Start now · ${P.price}`) : isFail ? (st.vbCharging ? 'Trying…' : 'Try again') : st.vbThenJob ? `Apply to ${st.vbThenJob.company}` : 'Keep applying',
+          onPrimary: isEarly ? () => { this.setState({ vbEarly: true, vbEarlyLeft: c.left }); this.vbCharge(); } : isFail ? () => this.vbCharge() : activate,
+          onRetry: () => { this.setState({ vbModal: null, screen: 'plan', avatarMenu: false, vbRetryFail: false }); this.vbToast('Update your card in Plan & Billing, then tap Fix payment to try again.'); },
+          onDismiss: () => this.setState({ vbModal: null, vbEarly: false }),
+          primaryBusy: (isFail || isEarly) && !!st.vbCharging,
         };
       })(),
       vbDemos: (() => {
         const J = this.JOBS;
-        const set = (k, patch) => () => { (this._vbT || []).forEach(clearTimeout); this._vbT = []; this.setState({ vbDemo: k, avatarMenu: false, prefsOpen: false, vbModal: null, pending: null, vbFreeze: false, ...patch }); if (patch.vbStage === 'finding') this.vbFind(); };
+        const set = (k, patch) => () => { (this._vbT || []).forEach(clearTimeout); this._vbT = []; this.setState({ vbDemo: k, avatarMenu: false, prefsOpen: false, vbModal: null, pending: null, vbCharging: false, vbThenJob: null, vbExisting: null, vbExistingCharge: false, vbRetryFail: false, ...patch }); if (patch.vbStage === 'finding') this.vbFind(); };
         const trial = (subs, pend, extra) => { const v = {}, ap = [];
           J.slice(0, subs).forEach(j => { v[j.id] = 'sub'; ap.push(j.id); });
           J.slice(subs, subs + pend).forEach(j => { v[j.id] = 'pend'; ap.push(j.id); });
@@ -4475,14 +4521,14 @@ v: (() => {
           ['tf', 'Trial · 4 submitted, payment will fail', '#F76638', trial(4, 0, { vbPayFail: true })],
           ['a', 'Back to Variant A (freemium)', '#9AA7B2', { vbStage: null, vbSub: {}, applied: [], scenario: 'free' }],
         ];
-        const devRows = [['d4', 'Dev · Banner: 4 submitted (stays open)', '#5AEBEB', 'banner-4'], ['dh', 'Dev · Banner: 4 submitted, 1 on hold (stays open)', '#5AEBEB', 'banner-hold'], ['df', 'Dev · Banner: payment failed', '#5AEBEB', 'banner-failed']];
+        const devRows = [['d4', 'Dev · Banner: 4 used, last free next', '#5AEBEB', 'banner-4'], ['dpf', 'Dev · Payment failed (popup open)', '#5AEBEB', 'pay-failed'], ['df', 'Dev · Payment failed, popup dismissed', '#5AEBEB', 'banner-failed'], ['de2', 'Dev · Existing user, no card, 2 used', '#5AEBEB', 'existing-2'], ['de5', 'Dev · Existing user, no card, 5 used', '#5AEBEB', 'existing-5'], ['deu', 'Dev · Early upgrade popup (3 free left)', '#5AEBEB', 'early-upgrade']];
         const rows = items.map(([k, label, dot, patch]) => ({ label, dot, onClick: set(k, patch),
           style: `display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:${st.vbDemo === k ? 'rgba(90,235,235,0.16)' : 'transparent'};border:none;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:600;color:#fff;cursor:pointer;` }));
         devRows.forEach(([k, label, dot, key]) => rows.push({ label, dot, onClick: () => { (this._vbT || []).forEach(clearTimeout); this._vbT = []; this.setState(this.vbDevState(key)); },
           style: `display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:${st.vbDemo === k ? 'rgba(90,235,235,0.16)' : 'transparent'};border:none;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:600;color:#fff;cursor:pointer;` }));
-        if (this.vbOn(st)) rows.push({ label: st.vbFreeze ? 'Banner pinned open ✓ (click to release)' : 'Pin banner open', dot: '#F0B429',
-          onClick: () => this.setState({ vbFreeze: !st.vbFreeze }),
-          style: `display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:${st.vbFreeze ? 'rgba(240,180,41,0.18)' : 'transparent'};border:none;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:600;color:#fff;cursor:pointer;` });
+        if (this.vbOn(st)) rows.push({ label: st.vbRetryFail ? 'Retries will also fail ✓' : 'Make payment retries fail', dot: '#F0B429',
+          onClick: () => this.setState({ vbRetryFail: !st.vbRetryFail }),
+          style: `display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:${st.vbRetryFail ? 'rgba(240,180,41,0.18)' : 'transparent'};border:none;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:600;color:#fff;cursor:pointer;` });
         if (this.vbOn(st)) rows.push({ label: st.vbFailNext ? 'Next application will fail ✓' : 'Make next application fail', dot: '#E5484D',
           onClick: () => this.setState({ vbFailNext: !st.vbFailNext }),
           style: `display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:${st.vbFailNext ? 'rgba(229,72,77,0.18)' : 'transparent'};border:none;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:600;color:#fff;cursor:pointer;` });
