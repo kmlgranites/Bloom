@@ -119,6 +119,9 @@
     .pl-today{font-size:13px !important;}
     .pl-cta{position:sticky;bottom:12px;z-index:2;height:54px !important;font-size:17px !important;}
     .pl-foot{font-size:13.5px !important;}
+    .pl-save,.pl-proof{padding:20px !important;border-radius:20px !important;gap:14px !important;}
+    .pl-save > span:first-child{width:44px !important;height:44px !important;}
+    .pl-proof p{font-size:16px !important;min-height:0 !important;}
   }
   .pl-m .pl-wrap{padding:12px 16px 28px !important;}
   .pl-m .pl-head{margin-bottom:14px !important;}
@@ -1768,9 +1771,9 @@
               </div>
 
               <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
-                <div class="pl-card" style="background:#fff;border:1px solid #E5E7EB;border-radius:28px;box-shadow:0 12px 36px rgba(2,47,54,0.08);padding:32px;display:flex;flex-direction:column;gap:18px;">
+                <div class="pl-card" style="background:#fff;border:1px solid #ECEEF0;border-radius:24px;box-shadow:0 12px 36px rgba(2,47,54,0.08);padding:28px 24px 24px;display:flex;flex-direction:column;gap:18px;">
                   <div style="display:flex;flex-direction:column;gap:6px;">
-                    <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:32px;font-weight:700;color:#022F36;letter-spacing:-0.02em;line-height:1.15;">{{ vb.plHead }}</h2>
+                    <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:22px;font-weight:700;color:#0D0D0F;letter-spacing:-0.01em;line-height:1.25;">{{ vb.plHead }}</h2>
                     <span class="pl-sub" style="font-size:15px;color:#4A5464;">{{ vb.plSub }}</span>
                   </div>
                   <div class="pl-rows" role="radiogroup" aria-label="Plan" style="display:flex;flex-direction:column;gap:14px;">
@@ -1778,21 +1781,40 @@
                       <button class="pl-row" role="radio" aria-checked="{{ p.on }}" onClick="{{ p.onClick }}" style="{{ p.rowStyle }}">
                         <span style="{{ p.radio }}"><sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
                         <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
-                          <span style="display:flex;align-items:center;gap:10px;white-space:nowrap;"><span class="pl-name" style="font-size:17px;font-weight:700;letter-spacing:0.04em;color:#0D0D0F;">{{ p.label }}</span><sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background:#022F36;color:#fff;border-radius:9999px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:0.05em;">{{ p.badge }}</span></sc-if></span>
-                          <span class="pl-line" style="font-size:14.5px;color:#23262E;white-space:nowrap;">Up to <b style="font-weight:700;">{{ p.upTo }}</b> tailored applications</span>
-                          <span class="pl-bill" style="font-size:13.5px;color:#23262E;white-space:nowrap;"><sc-if value="{{ p.hasStrike }}" hint-placeholder-val="{{ false }}"><s style="color:#5C6773;margin-right:5px;">{{ p.strike }}</s></sc-if><b style="font-weight:700;">{{ p.bill }}</b></span>
+                          <span style="display:flex;align-items:center;gap:10px;white-space:nowrap;"><span class="pl-name" style="font-size:16px;font-weight:700;letter-spacing:0.04em;color:#0D0D0F;">{{ p.label }}</span><sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background:#022F36;color:#fff;border-radius:9999px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:0.05em;">{{ p.badge }}</span></sc-if></span>
+                          <span class="pl-line" style="font-size:14px;color:#23262E;white-space:nowrap;">Up to <b style="font-weight:700;">{{ p.upTo }}</b> tailored applications</span>
+                          <span class="pl-bill" style="font-size:13px;color:#23262E;white-space:nowrap;"><sc-if value="{{ p.hasStrike }}" hint-placeholder-val="{{ false }}"><s style="color:#5C6773;margin-right:5px;">{{ p.strike }}</s></sc-if><b style="font-weight:700;">{{ p.bill }}</b></span>
                         </span>
                         <span style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:7px;">
-                          <span style="display:flex;align-items:baseline;gap:5px;white-space:nowrap;"><span class="pl-price" style="font-size:34px;font-weight:800;color:#022F36;letter-spacing:-0.03em;line-height:1;">{{ p.priceNow }}</span><span class="pl-today" style="font-size:14.5px;color:#4A5464;">{{ p.nowLabel }}</span></span>
-                          <sc-if value="{{ p.hasSave }}" hint-placeholder-val="{{ false }}"><span style="background:#E3F7EC;color:#00653C;border-radius:9999px;padding:4px 11px;font-size:12.5px;font-weight:700;letter-spacing:0.04em;white-space:nowrap;">{{ p.save }}</span></sc-if>
+                          <span style="display:flex;align-items:baseline;gap:5px;white-space:nowrap;"><span class="pl-price" style="font-size:30px;font-weight:800;color:#022F36;letter-spacing:-0.03em;line-height:1;">{{ p.priceNow }}</span><span class="pl-today" style="font-size:14px;color:#4A5464;">{{ p.nowLabel }}</span></span>
+                          <sc-if value="{{ p.hasSave }}" hint-placeholder-val="{{ false }}"><span style="background:#F1E6FF;color:#6B2FC0;border-radius:9999px;padding:3px 10px;font-size:12px;font-weight:700;letter-spacing:0.04em;white-space:nowrap;">{{ p.save }}</span></sc-if>
                         </span>
                       </button>
                     </sc-for>
                   </div>
-                  <button class="pl-cta" onClick="{{ vb.onToCard }}" style="width:100%;height:58px;border-radius:9999px;background:linear-gradient(180deg,#1D484F 0%,#022F36 100%);border:none;font-family:inherit;font-size:19px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(2,47,54,0.18);" style-hover="background:#022F36;">{{ vb.plCtaLabel }}</button>
+                  <button class="pl-cta" onClick="{{ vb.onToCard }}" style="width:100%;height:52px;border-radius:9999px;background:linear-gradient(180deg,#1D484F 0%,#022F36 100%);border:none;font-family:inherit;font-size:18px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(2,47,54,0.18);" style-hover="background:#022F36;">{{ vb.plCtaLabel }}</button>
                   <div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
-                    <span class="pl-foot" style="font-size:15px;line-height:1.5;color:#23262E;">{{ vb.plFoot }}</span>
+                    <span class="pl-foot" style="font-size:14px;line-height:1.5;color:#23262E;">{{ vb.plFoot }}</span>
                     <span style="display:flex;align-items:center;gap:7px;font-size:14px;color:#4A5464;"><i class="icon icon-lock" aria-hidden="true" style="font-size:15px;"></i>Secure checkout · Powered by Dodo Payments</span>
+                  </div>
+                </div>
+                <div class="pl-save" style="background:#F1F5FF;border:1px solid #DCE5FF;border-radius:24px;padding:22px 24px;display:flex;gap:14px;align-items:flex-start;">
+                  <span aria-hidden="true" style="width:40px;height:40px;border-radius:10px;background:#DFE8FF;flex-shrink:0;display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F55C9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"></path><path d="M14 7h7v7"></path></svg></span>
+                  <div style="{{ vb.saveFade }}">
+                    <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;"><span style="font-size:15px;font-weight:700;letter-spacing:0.04em;color:#2F55C9;">{{ vb.saveLabel }}</span><span style="font-size:28px;font-weight:800;color:#2F55C9;letter-spacing:-0.02em;line-height:1;">{{ vb.dayWorth }}</span><span style="font-size:15px;font-weight:700;color:#0D0D0F;">{{ vb.saveTail }}</span></div>
+                    <span style="font-size:13.5px;line-height:1.6;color:#3F4651;">{{ vb.saveNote1 }} {{ vb.saveNote2 }}</span>
+                  </div>
+                </div>
+                <div class="pl-proof" style="background:#fff;border:1px solid #ECEEF0;border-radius:24px;box-shadow:0 8px 28px rgba(2,47,54,0.05);padding:22px 24px 20px;display:flex;flex-direction:column;gap:16px;">
+                  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <span aria-hidden="true" style="display:flex;"><sc-for list="{{ vb.proofFaces }}" as="f" hint-placeholder-count="4"><img src="{{ f.src }}" alt="" style="{{ f.style }}"></sc-for></span>
+                    <span aria-label="Rated 5 out of 5" style="background:#E7F7EC;border-radius:9999px;padding:3px 11px;color:#16A34A;font-size:14px;letter-spacing:2px;line-height:1.2;">★★★★★</span>
+                    <span style="font-size:13.5px;color:#4A5464;">Loved by {{ vb.proofCount }} job seekers</span>
+                  </div>
+                  <p style="margin:0;font-size:15.5px;line-height:1.6;color:#0D0D0F;min-height:100px;">“{{ vb.tq.quote }}”</p>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                    <span style="display:flex;align-items:center;gap:14px;"><img src="{{ vb.tq.photo }}" alt="{{ vb.tq.first }}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;flex-shrink:0;"><span style="display:flex;flex-direction:column;gap:2px;"><b style="font-size:15px;font-weight:600;color:#0D0D0F;">{{ vb.tq.first }} joined {{ vb.tq.company }}</b><span style="font-size:13.5px;color:#6B7280;">{{ vb.tq.role }}</span></span></span>
+                    <span style="display:flex;gap:6px;"><sc-for list="{{ vb.tDots }}" as="d" hint-placeholder-count="4"><button aria-label="{{ d.label }}" onClick="{{ d.onClick }}" style="{{ d.style }}"></button></sc-for></span>
                   </div>
                 </div>
               </div>
@@ -3495,7 +3517,8 @@ v: (() => {
       const dev = this.vbDevState(h.replace(/^#/, '')); if (dev) { this.setState(dev); return; }
       if (!/[?&]variant=a\b/i.test(q) && !/^#profile/.test(h)) {
         if (fromOnb) { this.setState({ vbStage: 'finding', vbDemo: 'start', scenario: 'vb_trial' }); this.vbFind(); }
-        else { this.setState({ screen: 'login', vbStage: null }); } } } catch (e) {}
+        else if (/^#signup/.test(h)) { this.setState({ screen: 'login', vbStage: null }); }
+        else { this.setState({ screen: 'jobs', avatarMenu: false, scenario: 'vb_trial', vbDemo: 'start', vbStage: 'plan', vbFoundN: FOUND_TOTAL, vbStepIdx: 0 }); this.vbStepRestart(); } } } catch (e) {}
   }
   componentWillUnmount() { clearInterval(this._tickT); clearInterval(this._ts); clearTimeout(this._pendT); (this._vbT || []).forEach(clearTimeout); }
 
@@ -4424,7 +4447,7 @@ v: (() => {
           ...(() => { const c = (this.props.planLayout ?? 'Two columns') === 'Centered', v2 = (this.props.foundVersion ?? 'Live matches') !== 'Number card';
             return { planV1: !c && !v2, planV2: !c && v2,
               planHead: `display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:${c ? '28px' : '34px'};`,
-              planGrid: c ? 'display:flex;flex-direction:column;align-items:center;gap:24px;max-width:600px;margin:0 auto;' : 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:48px;align-items:start;',
+              planGrid: c ? 'display:flex;flex-direction:column;align-items:center;gap:24px;max-width:600px;margin:0 auto;' : 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;row-gap:32px;align-items:start;',
               planLeft: c ? 'display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;width:100%;' : 'display:flex;flex-direction:column;gap:20px;min-width:0;',
               planH1: `font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:${c ? 'clamp(28px,3.4vw,36px)' : 'clamp(34px,3.6vw,52px)'};font-weight:700;color:#022F36;letter-spacing:-0.035em;line-height:1.05;text-wrap:balance;`,
               planSub: `font-size:${c ? '17px' : '18px'};line-height:1.5;color:#23262E;max-width:520px;text-wrap:pretty;` }; })(),
@@ -4437,20 +4460,20 @@ v: (() => {
             return [...l.map(x => ({ ...x, dup: false })), ...l.map(x => ({ ...x, dup: true }))]; })(),
           ...(() => { const zero = (this.props.planPrice ?? '$0 first') === '$0 first', q = st.vbPlan === 'quarterly';
             return { showDueBox: !zero,
-              pickHead: zero ? 'Pick your plan. Both start free.' : 'Pick a plan for after your 5 free applications',
+              pickHead: zero ? 'Pick your plan. Your first 5 applications are free.' : 'Pick a plan for after your 5 free applications',
               afterLine: zero ? (q ? 'You won’t be charged today. Once your 5 free applications are used, we charge $21 every 3 months ($7/month).' : 'You won’t be charged today. Once your 5 free applications are used, we charge $9/month.')
                 : (q ? 'Then $21 every 3 months, once your 5 free applications are used.' : 'Then $9/month, once your 5 free applications are used.') }; })(),
           ...(() => { const ph = false;
             return { plMobileClass: ph ? 'pl-m' : '', ckClass: ph ? 'ck-m' : '',
               foundInnerStyle: `position:relative;max-width:${ph ? '390px' : '720px'};min-height:100%;margin:0 auto;padding:${ph ? '20px 16px 0' : '24px 24px 0'};display:flex;flex-direction:column;align-items:stretch;gap:16px;box-sizing:border-box;${ph ? 'background:#fff;' : ''}`,
               ckStyle: ph ? 'position:absolute;top:0;bottom:0;left:50%;width:390px;margin-left:-195px;overflow-y:auto;background:#fff;display:flex;flex-wrap:wrap;align-content:flex-start;' : 'position:absolute;inset:0;overflow-y:auto;background:#fff;display:flex;flex-wrap:wrap;', ...(ph ? { planGrid: 'display:block;', planLeft: 'display:none;' } : {}),
-              plWrapStyle: ph ? 'max-width:390px;min-height:100%;margin:0 auto;box-sizing:border-box;background:#FFFFFF;' : 'max-width:1240px;margin:0 auto;padding:22px 32px 48px;' }; })(),
+              plWrapStyle: ph ? 'max-width:390px;min-height:100%;margin:0 auto;box-sizing:border-box;background:#FFFFFF;' : 'max-width:1152px;margin:0 auto;padding:22px 32px 80px;box-sizing:border-box;' }; })(),
           planCta: st.vbPlan === 'quarterly' ? 'Starter Quarterly' : 'Starter Monthly',
           pick: [['quarterly','QUARTERLY','','900','$27','$21 billed every 3 months','SAVE $6','$21','/3 mo'],['monthly','MONTHLY','','300','','$9 billed monthly','','$9','/mo']]
             .map(([k, label, badge, upTo, strike, bill, save, paidNow, paidPer]) => { const on = st.vbPlan === k, exP = st.vbExisting != null && st.vbExisting >= 5;
               return { label, badge, hasBadge: !!badge, upTo, strike, hasStrike: !!strike, bill, save, hasSave: !!save, on, priceNow: exP ? paidNow : '$0', nowLabel: exP ? paidPer : 'today',
               onClick: () => this.setState({ vbPlan: k }),
-              rowStyle: `display:flex;align-items:center;gap:16px;width:100%;text-align:left;font-family:inherit;cursor:pointer;border-radius:20px;padding:20px 22px;transition:background .15s,border-color .15s;background:${on ? '#EEF8F4' : '#fff'};border:${on ? '2px solid #1D3A40' : '1.5px solid #E1E5E8'};box-shadow:${on ? '0 6px 18px rgba(2,47,54,.08)' : 'none'};`,
+              rowStyle: `display:flex;align-items:center;gap:16px;width:100%;text-align:left;font-family:inherit;cursor:pointer;border-radius:20px;padding:20px 22px;transition:background .15s,border-color .15s;background:${on ? '#EDFAFA' : '#fff'};border:${on ? '2px solid #1D3A40' : '1.5px solid #E1E5E8'};box-shadow:${on ? '0 0 0 4px rgba(143,227,227,.28)' : 'none'};`,
               radio: `width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;${on ? 'background:#1D3A40;border:2px solid #1D3A40;' : 'background:#fff;border:2px solid #A9B3B9;'}` }; }),
           planPer: P.per === 'quarter' ? '3 months' : 'month',
           ...(() => { const ap = st.vbPay === 'apple';
@@ -4463,10 +4486,29 @@ v: (() => {
           summary: rows([['Plan', `${P.name} · ${P.price}/${P.per}`], ['Free applications', '5'], ['First charge', `${P.price} after 5 free applications`]]),
           dueToday: exPaid ? P.price + '.00' : '$0.00', startLabel: exPaid ? `Pay ${P.price} and start ${P.name}` : 'Start free · $0 today',
           appleNote: exPaid ? `Apple Pay charges ${P.price} today and saves your card for renewals.` : 'Apple Pay shows $0.00 today and saves your card for when your 5 free applications are used.',
+          ...(() => { const sal = parseInt(String(st.expectedSalary || '').replace(/[^0-9]/g, ''), 10) || 95000;
+            const day = Math.round(sal / 365), fmt = (n) => '$' + n.toLocaleString('en-US');
+            const T = [
+              { quote: 'Bloom applied to roles I actually wanted while I focused on interview prep. I had 5 interviews in my first month.', first: 'Marcus', company: 'Stripe', role: 'Associate Product Designer', photo: 'assets/people/marcus.jpg' },
+              { quote: 'I could see every application Bloom sent, with the company’s confirmation. No more guessing if it went through.', first: 'Daniel', company: 'Notion', role: 'Junior Software Engineer', photo: 'assets/people/daniel.jpg' },
+              { quote: 'I woke up to applications already sent and two replies in my inbox. My job boards never got me that in weeks.', first: 'Maya', company: 'Ramp', role: 'Marketing Associate', photo: 'assets/people/maya.jpg' },
+              { quote: 'Bloom found roles that fit my experience and applied every day. I landed an offer in 5 weeks.', first: 'Sarah', company: 'Linear', role: 'Customer Success Manager', photo: 'assets/people/sarah.jpg' }];
+            const ti = st.vbTi != null ? st.vbTi : Math.floor(Date.now() / 6000) % T.length, t = T[ti];
+            const bg = ['#8B6B4F', '#5F6B73', '#0E9F8E', '#3C3F55'];
+            const cyc = 5200, ph = Date.now() % cyc, money = Math.floor(Date.now() / cyc) % 2 === 1;
+            const fade = ph < 450 || ph > cyc - 450 ? 0 : 1;
+            const perMo = P.per === 'quarter' ? '$7' : P.price;
+            const save = { saveFade: `display:flex;flex-direction:column;gap:6px;min-width:0;opacity:${fade};transform:translateY(${fade ? 0 : 4}px);transition:opacity .4s ease,transform .4s ease;`,
+              ...(money ? { saveLabel: 'SAVE', dayWorth: fmt(day), saveTail: 'for every day you land a job sooner', saveNote1: `Based on a ${fmt(sal)} salary, each day of job searching is worth ${fmt(day)}.`, saveNote2: `Land your job just one day sooner and ${P.name} (${P.price}) has paid for itself.` }
+                : { saveLabel: 'GET BACK', dayWorth: '15 hours', saveTail: 'every month', saveNote1: 'Applying yourself takes about 20 minutes per job. At 45 applications a month, that’s 15 hours of filling forms.', saveNote2: `Bloom does it for you, for ${perMo} a month.` }) };
+            return { ...save,
+              proofCount: '2,398,096+', tq: t,
+              proofFaces: [1, 2, 3, 4].map((n, k) => ({ src: `assets/people/crowd${n}.jpg`, style: `width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:${k ? -8 : 0}px;object-fit:cover;` })),
+              tDots: T.map((_, k) => ({ label: 'Show review ' + (k + 1), onClick: () => this.setState({ vbTi: k }), style: `width:7px;height:7px;border-radius:50%;border:none;padding:0;cursor:pointer;background:${k === ti ? '#1D484F' : '#D5DBDF'};` })) }; })(),
           plHead: isEx ? 'Add a payment method to keep applying' : 'Choose your plan',
-          plSub: !isEx ? 'Both start at $0 today. Your first 5 applications are free.' : exPaid ? 'You’ve used your 5 free applications. Pick a plan to keep applying.' : `You’ve used ${ex} of 5 free applications. Nothing is charged today.`,
-          plFoot: exPaid ? 'Charged today. Cancel anytime in Plan & Billing.' : '$0 today. Your plan starts once you’ve used your 5 free applications. Cancel anytime.',
-          plCtaLabel: (exPaid ? 'Start ' : 'Start free with ') + (st.vbPlan === 'quarterly' ? 'Starter Quarterly' : 'Starter Monthly'),
+          plSub: !isEx ? 'Add a card to start. You won’t be charged today. Your first 5 applications are free.' : exPaid ? 'You’ve used your 5 free applications. Pick a plan to keep applying.' : `You’ve used ${ex} of 5 free applications. Nothing is charged today.`,
+          plFoot: exPaid ? 'Charged today. Cancel anytime in Plan & Billing.' : `You’ll be charged ${P.price} after your 5th application. We’ll message you before we charge. Cancel anytime.`,
+          plCtaLabel: exPaid ? 'Start ' + (st.vbPlan === 'quarterly' ? 'Starter Quarterly' : 'Starter Monthly') : isEx ? 'Add card & keep applying' : 'Add card & start 5 free applications',
           showPlanBack: !isEx,
           consent: !!st.vbConsent, noConsent: !st.vbConsent, onConsent: () => this.setState({ vbConsent: !st.vbConsent }),
           consentBox: `width:22px;height:22px;border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:${st.vbConsent ? '#1D484F' : '#fff'};border:1.5px solid ${st.vbConsent ? '#1D484F' : '#A9B3B9'};`,
