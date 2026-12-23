@@ -18,6 +18,10 @@
 <helmet>
 <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.525.0/font/lucide.css">
 <style>
+  .pl-how-card:hover{background:#84E8E9 !important;border-color:#84E8E9 !important;}
+  .pl-how-card:hover .pl-how-title{color:#022F36 !important;}
+  .pl-how-card:hover .pl-how-desc{color:#0D3B40 !important;}
+  @media (max-width:1100px) and (min-width:761px){ .pl-rv-cols{column-count:2 !important;} }
   @font-face { font-family:"Proxima Soft"; src:url("fonts/proxima-nova-soft-regular.ttf"); font-weight:400; }
   @font-face { font-family:"Proxima Soft"; src:url("fonts/proxima-nova-soft-medium.ttf"); font-weight:500; }
   @font-face { font-family:"Proxima Soft"; src:url("fonts/proxima-nova-soft-semibold.ttf"); font-weight:600; }
@@ -119,6 +123,11 @@
     .pl-today{font-size:13px !important;}
     .pl-cta{position:sticky;bottom:12px;z-index:2;height:54px !important;font-size:17px !important;}
     .pl-foot{font-size:13.5px !important;}
+    .pl-rv-cols{column-count:1 !important;}
+    .pl-how{margin-top:44px !important;}
+    .pl-how h2{font-size:27px !important;}
+    .pl-how-row{flex-direction:column !important;gap:14px;}
+    .pl-faq h2{font-size:26px !important;}
     .pl-save,.pl-proof{padding:20px !important;border-radius:20px !important;gap:14px !important;}
     .pl-save > span:first-child{width:44px !important;height:44px !important;}
     .pl-proof p{font-size:16px !important;min-height:0 !important;}
@@ -1689,136 +1698,121 @@
             </div>
             <div class="pl-grid" style="{{ vb.planGrid }}">
 
-              <div class="pl-left" style="{{ vb.planLeft }}">
+              <div class="pl-left" style="display:flex;flex-direction:column;gap:20px;min-width:0;">
+                <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:9999px;padding:7px 14px;font-size:13.5px;font-weight:700;color:#022F36;box-shadow:0 1px 3px rgba(2,47,54,.08);"><span style="width:7px;height:7px;border-radius:50%;background:#0BB3B3;"></span>🎉 Your job matches are ready</span>
                 <h1 style="{{ vb.planH1 }}">Let Bloom apply.<br>You do the interviews.</h1>
-                <p style="{{ vb.planSub }}">Bloom finds roles that fit you and sends tailored applications every day, while you get on with your week.</p>
-                <sc-if value="{{ vb.planV1 }}" hint-placeholder-val="{{ false }}">
-                <div style="background:#fff;border:1px solid #E5E7EB;border-radius:22px;box-shadow:0 4px 18px rgba(2,47,54,0.06);padding:18px;display:flex;flex-direction:column;gap:10px;">
-                  <div aria-label="Matching jobs" style="height:356px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);">
-                  <div class="vb-scroll" style="animation:vbMatchScroll 22s linear infinite;" style-hover="animation-play-state:paused;">
-                  <sc-for list="{{ vb.matchList }}" as="m" hint-placeholder-count="4">
-                    <div aria-hidden="{{ m.dup }}" style="padding-bottom:12px;"><div style="display:flex;align-items:center;gap:16px;background:#FAFBFC;border:1px solid #EEF0F2;border-radius:16px;padding:16px 18px;">
-                      <span style="position:relative;width:52px;height:52px;border-radius:13px;background:{{ m.logoBg }};color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,0.06);">{{ m.logoChar }}<span role="img" aria-label="{{ m.company }}" style="{{ m.logoStyle }}"></span></span>
-                      <div style="flex:1;min-width:0;"><div style="font-size:16px;font-weight:600;color:#0D0D0F;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ m.title }}</div><div style="font-size:14px;color:#4A5464;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ m.company }} · {{ m.location }}</div></div>
-                      <span style="flex-shrink:0;display:inline-flex;align-items:center;gap:5px;background:#E3F7EC;color:#00653C;border-radius:9999px;padding:6px 12px;font-size:13.5px;font-weight:700;white-space:nowrap;">{{ m.matchText }}</span>
-                    </div></div>
-                  </sc-for>
+                <p style="{{ vb.planSub }}">We’ve matched your resume to open roles. Add a card to unlock your first 5 applications free. <b style="color:#0D0D0F;">You pay $0 today.</b></p>
+                <div style="background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(2,47,54,.06),0 0 0 1px #EEF0F2;padding:20px;display:flex;flex-direction:column;gap:12px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;"><span style="display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#23262E;"><span style="width:8px;height:8px;border-radius:50%;background:#0BB3B3;"></span>Your matches</span><span style="display:inline-flex;align-items:center;gap:6px;background:#E3F7EC;color:#00653C;border-radius:9999px;padding:4px 11px;font-size:12px;font-weight:700;letter-spacing:0.06em;"><span style="width:7px;height:7px;border-radius:50%;background:#00B16B;animation:vbLive 1.4s ease-in-out infinite;"></span>LIVE</span></div>
+                  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:7px;">
+                    <span style="font-size:13px;color:#4A5464;margin-right:2px;">Based on your preferences</span>
+                    <sc-for list="{{ vb.foundChips }}" as="c" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;gap:5px;background:#E0FAFA;color:#022F36;border-radius:9999px;padding:4px 10px;font-size:12.5px;font-weight:600;"><i class="{{ c.icon }}" aria-hidden="true" style="font-size:13px;color:#1D484F;"></i>{{ c.label }}</span></sc-for>
                   </div>
-                  </div>
-                  <div style="text-align:center;font-size:14px;font-weight:600;color:#4A5464;padding:4px 0 2px;">+{{ vb.moreCountText }} more matches waiting</div>
+                  <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:#F0FCFF;"><span style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:32px;font-weight:800;color:#022F36;letter-spacing:-0.02em;line-height:1;">{{ vb.foundTotalText }}</span><span style="font-size:14.5px;color:#23262E;">jobs match your <b>resume and preferences</b></span></div>
+                  <div style="height:230px;overflow:hidden;margin:-3px -3px -9px;padding:3px;"><div style="{{ vb.mfInner }}">
+                  <sc-for list="{{ vb.mlist }}" as="m" hint-placeholder-count="4">
+                    <div style="{{ m.rowStyle }}">
+                      <span aria-hidden="true" style="{{ m.logo }}"></span>
+                      <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;"><b style="font-size:15px;font-weight:700;color:#0D0D0F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ m.role }}</b><span style="font-size:13.5px;color:#4A5464;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ m.where }}</span></span>
+                      <span style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px;"><span style="background:#EDF2F3;color:#022F36;border-radius:9999px;padding:4px 10px;font-size:12.5px;font-weight:700;">{{ m.match }}</span><span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#1F7A4D;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Resume tailored</span></span>
+                    </div>
+                  </sc-for></div></div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-radius:14px;background:#EDF7F4;"><b style="font-size:14px;color:#022F36;">0 of 5 free applications used</b><span style="display:flex;gap:5px;"><sc-for list="{{ vb.fiveBars }}" as="b" hint-placeholder-count="5"><span style="width:28px;height:6px;border-radius:9999px;background:#CFE3DE;"></span></sc-for></span></div>
                 </div>
-                </sc-if>
-                <sc-if value="{{ vb.planV2 }}" hint-placeholder-val="{{ false }}">
-                  <div onMouseEnter="{{ vb.pd.onEnter }}" onMouseLeave="{{ vb.pd.onLeave }}" style="display:flex;flex-direction:column;gap:22px;max-width:560px;">
-                    <div style="background:#fff;border-radius:24px;box-shadow:0 24px 32px rgba(0,0,0,.03),0 6px 13px rgba(0,0,0,.05),0 1px 3px rgba(143,143,143,.2),0 0 0 1px #EAEAEA;padding:22px;min-height:388px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;">
-                      <div style="display:flex;align-items:center;justify-content:space-between;">
-                        <span aria-live="polite" style="display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#374151;"><span style="width:8px;height:8px;border-radius:50%;background:#0BB3B3;animation:vbLive 1.4s ease-in-out infinite;"></span>{{ vb.pd.title }}</span>
-                        <span style="font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#4B5563;background:#F3F4F6;border-radius:999px;padding:4px 10px;">PREVIEW</span>
-                      </div>
-                      <sc-if value="{{ vb.pd.s0 }}" hint-placeholder-val="{{ true }}">
-                        <div style="display:flex;align-items:baseline;gap:8px;padding:14px 16px;border-radius:14px;background:#F7F8FA;animation:vbRowIn .35s cubic-bezier(.2,.8,.2,1) both;">
-                          <span style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:30px;font-weight:700;line-height:1;color:#022F36;font-variant-numeric:tabular-nums;">{{ vb.pd.scanned }}</span>
-                          <span style="font-size:15px;font-weight:600;color:#4B5563;">new roles scanned today</span>
-                        </div>
-                      </sc-if>
-                      <sc-if value="{{ vb.pd.s1 }}" hint-placeholder-val="{{ false }}">
-                        <div style="padding:12px 14px;border-radius:14px;background:#F7F8FA;display:flex;flex-direction:column;gap:8px;animation:vbRowIn .35s cubic-bezier(.2,.8,.2,1) both;">
-                          <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:#4B5563;"><span>Stripe application</span><span style="{{ vb.pd.statusStyle }}">{{ vb.pd.statusText }}</span></div>
-                          <div style="height:5px;border-radius:999px;background:#E5E7EB;overflow:hidden;"><div style="{{ vb.pd.barStyle }}"></div></div>
-                          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;">
-                            <div style="background:#fff;border-radius:9px;padding:6px 9px;border:1px solid #ECEDEF;"><div style="font-size:10.5px;font-weight:700;color:#6B7280;letter-spacing:.04em;">NAME</div><div style="{{ vb.pd.nameStyle }}">Vinodh Kumar</div></div>
-                            <div style="background:#fff;border-radius:9px;padding:6px 9px;border:1px solid #ECEDEF;"><div style="font-size:10.5px;font-weight:700;color:#6B7280;letter-spacing:.04em;">WORK AUTHORIZATION</div><div style="{{ vb.pd.authStyle }}">Yes, US</div></div>
-                          </div>
-                          <div style="background:#fff;border-radius:9px;padding:6px 9px;border:1px solid #ECEDEF;min-height:52px;">
-                            <div style="font-size:10.5px;font-weight:700;color:#6B7280;letter-spacing:.04em;">WHY STRIPE?</div>
-                            <div style="font-size:13px;font-weight:500;color:#111827;line-height:1.4;">{{ vb.pd.typed }}<sc-if value="{{ vb.pd.caret }}" hint-placeholder-val="{{ true }}"><span style="display:inline-block;width:1.5px;height:13px;background:#022F36;margin-left:1px;vertical-align:-2px;animation:vbLive .8s steps(1) infinite;"></span></sc-if></div>
-                          </div>
-                          <div style="display:flex;justify-content:flex-end;"><span style="{{ vb.pd.sendStyle }}">{{ vb.pd.sendLabel }}</span></div>
-                        </div>
-                      </sc-if>
-                      <sc-if value="{{ vb.pd.s2 }}" hint-placeholder-val="{{ false }}">
-                        <div style="padding:12px;border-radius:14px;background:#EFE7DE;display:flex;flex-direction:column;gap:6px;animation:vbRowIn .35s cubic-bezier(.2,.8,.2,1) both;">
-                          <sc-if value="{{ vb.pd.m1 }}" hint-placeholder-val="{{ true }}"><div style="align-self:flex-start;max-width:88%;background:#fff;border-radius:4px 12px 12px 12px;padding:7px 10px;font-size:13.5px;line-height:1.4;color:#111827;box-shadow:0 1px 1px rgba(0,0,0,.06);animation:vbRowIn .35s ease both;">Applied to <b>Backend Engineer</b> at Stripe ✓<span style="display:block;text-align:right;font-size:10px;color:#667781;margin-top:2px;">9:41</span></div></sc-if>
-                          <sc-if value="{{ vb.pd.m2 }}" hint-placeholder-val="{{ true }}"><div style="align-self:flex-start;max-width:88%;background:#fff;border-radius:4px 12px 12px 12px;padding:7px 10px;font-size:13.5px;line-height:1.4;color:#111827;box-shadow:0 1px 1px rgba(0,0,0,.06);animation:vbRowIn .35s ease both;">Notion and Ramp are in too. 3 sent today.<span style="display:block;text-align:right;font-size:10px;color:#667781;margin-top:2px;">9:42</span></div></sc-if>
-                          <sc-if value="{{ vb.pd.m3 }}" hint-placeholder-val="{{ true }}"><div style="align-self:flex-end;background:#D9FDD3;border-radius:12px 4px 12px 12px;padding:7px 10px;font-size:13.5px;color:#111827;animation:vbRowIn .35s ease both;">show me the details<span style="display:block;text-align:right;font-size:10px;color:#3F6B42;margin-top:2px;">9:43 ✓✓</span></div></sc-if>
-                        </div>
-                      </sc-if>
-                      <sc-for list="{{ vb.pd.rows }}" as="r" hint-placeholder-count="3">
-                        <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#FBFBFC;animation:vbRowIn .35s cubic-bezier(.2,.8,.2,1) both;">
-                          <span role="img" aria-label="{{ r.co }}" style="{{ r.logoStyle }}"></span>
-                          <div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:700;color:#111827;">{{ r.role }}</div><div style="font-size:13.5px;font-weight:500;color:#4B5563;">{{ r.where }}</div></div>
-                          <span style="{{ r.pillStyle }}">{{ r.pill }}</span>
-                        </div>
-                      </sc-for>
-                      <sc-for list="{{ vb.pd.skels }}" as="k" hint-placeholder-count="0">
-                        <div aria-hidden="true" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #F1F2F4;animation:vbLive 1.3s ease-in-out infinite;">
-                          <span style="width:38px;height:38px;border-radius:10px;background:#EEF0F3;flex-shrink:0;"></span>
-                          <span style="flex:1;display:flex;flex-direction:column;gap:7px;"><span style="height:11px;width:58%;border-radius:6px;background:#EEF0F3;"></span><span style="height:9px;width:36%;border-radius:6px;background:#F3F4F6;"></span></span>
-                          <span style="width:74px;height:24px;border-radius:999px;background:#F3F4F6;flex-shrink:0;"></span>
-                        </div>
-                      </sc-for>
-                    </div>
-                    <div role="tablist" aria-label="How Bloom works" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;">
-                      <sc-for list="{{ vb.pd.tabs }}" as="t" hint-placeholder-count="3">
-                        <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.onClick }}" style="display:inline-flex;align-items:center;gap:9px;border:none;background:none;padding:0;cursor:pointer;font-family:inherit;text-align:left;min-width:0;">
-                          <span aria-hidden="true" style="{{ t.tileStyle }}"><i class="{{ t.icon }}" style="{{ t.iconStyle }}"></i></span>
-                          <span style="{{ t.labelStyle }}">{{ t.label }}</span>
-                        </button>
-                      </sc-for>
-                    </div>
-                  </div>
-                </sc-if>
               </div>
 
               <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
-                <div class="pl-card" style="background:#fff;border:1px solid #ECEEF0;border-radius:24px;box-shadow:0 12px 36px rgba(2,47,54,0.08);padding:28px 24px 24px;display:flex;flex-direction:column;gap:18px;">
+                <div class="pl-card" style="background:#fff;border:1px solid #ECEEF0;border-radius:28px;box-shadow:0 12px 36px rgba(2,47,54,0.08);padding:32px 30px 26px;display:flex;flex-direction:column;gap:18px;">
                   <div style="display:flex;flex-direction:column;gap:6px;">
-                    <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:22px;font-weight:700;color:#0D0D0F;letter-spacing:-0.01em;line-height:1.25;">{{ vb.plHead }}</h2>
-                    <span class="pl-sub" style="font-size:15px;color:#4A5464;">{{ vb.plSub }}</span>
+                    <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:28px;font-weight:700;color:#022F36;letter-spacing:-0.02em;line-height:1.2;">{{ vb.plHead }}</h2>
+                    <span class="pl-sub" style="font-size:15px;color:#23262E;">{{ vb.plSubA }}<b>{{ vb.plSubB }}</b>{{ vb.plSubC }}</span>
                   </div>
                   <div class="pl-rows" role="radiogroup" aria-label="Plan" style="display:flex;flex-direction:column;gap:14px;">
-                    <sc-for list="{{ vb.pick }}" as="p" hint-placeholder-count="2">
+                    <sc-for list="{{ vb.pick2 }}" as="p" hint-placeholder-count="2">
                       <button class="pl-row" role="radio" aria-checked="{{ p.on }}" onClick="{{ p.onClick }}" style="{{ p.rowStyle }}">
+                        <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-11px;left:18px;background:#022F36;color:#fff;border-radius:9999px;padding:3px 10px;font-size:11px;font-weight:800;letter-spacing:.06em;white-space:nowrap;">{{ p.badge }}</span></sc-if>
                         <span style="{{ p.radio }}"><sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
-                        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
-                          <span style="display:flex;align-items:center;gap:10px;white-space:nowrap;"><span class="pl-name" style="font-size:16px;font-weight:700;letter-spacing:0.04em;color:#0D0D0F;">{{ p.label }}</span><sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="background:#022F36;color:#fff;border-radius:9999px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:0.05em;">{{ p.badge }}</span></sc-if></span>
-                          <span class="pl-line" style="font-size:14px;color:#23262E;white-space:nowrap;">Up to <b style="font-weight:700;">{{ p.upTo }}</b> tailored applications</span>
-                          <span class="pl-bill" style="font-size:13px;color:#23262E;white-space:nowrap;"><sc-if value="{{ p.hasStrike }}" hint-placeholder-val="{{ false }}"><s style="color:#5C6773;margin-right:5px;">{{ p.strike }}</s></sc-if><b style="font-weight:700;">{{ p.bill }}</b></span>
+                        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+                          <span class="pl-name" style="font-size:16px;font-weight:800;letter-spacing:0.04em;color:#022F36;">{{ p.label }}</span>
+                          <span class="pl-line" style="font-size:14px;color:#23262E;">Up to <b style="font-weight:700;">{{ p.upTo }}</b> tailored applications</span>
                         </span>
-                        <span style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:7px;">
-                          <span style="display:flex;align-items:baseline;gap:5px;white-space:nowrap;"><span class="pl-price" style="font-size:30px;font-weight:800;color:#022F36;letter-spacing:-0.03em;line-height:1;">{{ p.priceNow }}</span><span class="pl-today" style="font-size:14px;color:#4A5464;">{{ p.nowLabel }}</span></span>
-                          <sc-if value="{{ p.hasSave }}" hint-placeholder-val="{{ false }}"><span style="background:#F1E6FF;color:#6B2FC0;border-radius:9999px;padding:3px 10px;font-size:12px;font-weight:700;letter-spacing:0.04em;white-space:nowrap;">{{ p.save }}</span></sc-if>
+                        <span style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px;">
+                          <span style="display:flex;align-items:baseline;gap:2px;white-space:nowrap;"><span class="pl-price" style="font-size:28px;font-weight:800;color:#022F36;letter-spacing:-0.03em;line-height:1;">{{ p.price }}</span><span class="pl-today" style="font-size:14px;color:#4A5464;">/mo</span></span>
+                          <span class="pl-bill" style="font-size:12px;color:#4A5464;white-space:nowrap;">{{ p.bill }}</span>
                         </span>
                       </button>
                     </sc-for>
                   </div>
-                  <button class="pl-cta" onClick="{{ vb.onToCard }}" style="width:100%;height:52px;border-radius:9999px;background:linear-gradient(180deg,#1D484F 0%,#022F36 100%);border:none;font-family:inherit;font-size:18px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(2,47,54,0.18);" style-hover="background:#022F36;">{{ vb.plCtaLabel }}</button>
-                  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
-                    <span class="pl-foot" style="font-size:14px;line-height:1.5;color:#23262E;">{{ vb.plFoot }}</span>
-                    <span style="display:flex;align-items:center;gap:7px;font-size:14px;color:#4A5464;"><i class="icon icon-lock" aria-hidden="true" style="font-size:15px;"></i>Secure checkout · Powered by Dodo Payments</span>
+                  <div style="background:#F5F7F8;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:0;">
+                    <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#4A5464;margin-bottom:12px;">{{ vb.billTitle }}</span>
+                    <sc-for list="{{ vb.billItems }}" as="b" hint-placeholder-count="3">
+                      <div style="display:flex;gap:12px;align-items:stretch;"><span style="width:20px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;"><span style="{{ b.dot }}"><sc-if value="{{ b.done }}" hint-placeholder-val="{{ false }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span><span style="{{ b.line }}"></span></span><span style="display:flex;flex-direction:column;gap:2px;padding-bottom:{{ b.pb }};"><b style="font-size:14.5px;color:#0D0D0F;">{{ b.k }}</b><span style="font-size:13.5px;line-height:1.5;color:#3F4651;">{{ b.v }}</span></span></div>
+                    </sc-for>
                   </div>
-                </div>
-                <div class="pl-save" style="background:#F1F5FF;border:1px solid #DCE5FF;border-radius:24px;padding:22px 24px;display:flex;gap:14px;align-items:flex-start;">
-                  <span aria-hidden="true" style="width:40px;height:40px;border-radius:10px;background:#DFE8FF;flex-shrink:0;display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F55C9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"></path><path d="M14 7h7v7"></path></svg></span>
-                  <div style="{{ vb.saveFade }}">
-                    <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;"><span style="font-size:15px;font-weight:700;letter-spacing:0.04em;color:#2F55C9;">{{ vb.saveLabel }}</span><span style="font-size:28px;font-weight:800;color:#2F55C9;letter-spacing:-0.02em;line-height:1;">{{ vb.dayWorth }}</span><span style="font-size:15px;font-weight:700;color:#0D0D0F;">{{ vb.saveTail }}</span></div>
-                    <span style="font-size:13.5px;line-height:1.6;color:#3F4651;">{{ vb.saveNote1 }} {{ vb.saveNote2 }}</span>
-                  </div>
-                </div>
-                <div class="pl-proof" style="background:#fff;border:1px solid #ECEEF0;border-radius:24px;box-shadow:0 8px 28px rgba(2,47,54,0.05);padding:22px 24px 20px;display:flex;flex-direction:column;gap:16px;">
-                  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-                    <span aria-hidden="true" style="display:flex;"><sc-for list="{{ vb.proofFaces }}" as="f" hint-placeholder-count="4"><img src="{{ f.src }}" alt="" style="{{ f.style }}"></sc-for></span>
-                    <span aria-label="Rated 5 out of 5" style="background:#E7F7EC;border-radius:9999px;padding:3px 11px;color:#16A34A;font-size:14px;letter-spacing:2px;line-height:1.2;">★★★★★</span>
-                    <span style="font-size:13.5px;color:#4A5464;">Loved by {{ vb.proofCount }} job seekers</span>
-                  </div>
-                  <p style="margin:0;font-size:15.5px;line-height:1.6;color:#0D0D0F;min-height:100px;">“{{ vb.tq.quote }}”</p>
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-                    <span style="display:flex;align-items:center;gap:14px;"><img src="{{ vb.tq.photo }}" alt="{{ vb.tq.first }}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;flex-shrink:0;"><span style="display:flex;flex-direction:column;gap:2px;"><b style="font-size:15px;font-weight:600;color:#0D0D0F;">{{ vb.tq.first }} joined {{ vb.tq.company }}</b><span style="font-size:13.5px;color:#6B7280;">{{ vb.tq.role }}</span></span></span>
-                    <span style="display:flex;gap:6px;"><sc-for list="{{ vb.tDots }}" as="d" hint-placeholder-count="4"><button aria-label="{{ d.label }}" onClick="{{ d.onClick }}" style="{{ d.style }}"></button></sc-for></span>
+                  <button class="pl-cta" onClick="{{ vb.onToCard }}" style="width:100%;height:60px;border-radius:9999px;background:#1E3A40;border:none;font-family:inherit;font-size:18px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(2,47,54,0.22);display:flex;align-items:center;justify-content:center;gap:10px;" style-hover="background:#022F36;">{{ vb.plCtaLabel }}<i class="icon icon-arrow-right" aria-hidden="true" style="font-size:18px;"></i></button>
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;">
+                    <span class="pl-foot" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13.5px;color:#23262E;"><span style="display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>No charge today</span><span style="display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Cancel anytime</span></span>
+                    <span style="display:flex;align-items:center;gap:7px;font-size:13px;color:#4A5464;"><i class="icon icon-lock" aria-hidden="true" style="font-size:14px;"></i>Secure checkout · Powered by Dodo Payments</span>
                   </div>
                 </div>
               </div>
             </div>
+
+            <section class="pl-how" style="margin-top:80px;display:flex;flex-direction:column;align-items:center;gap:32px;">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:640px;">
+                <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:40px;font-weight:700;color:#022F36;letter-spacing:-0.02em;line-height:1.1;">How it works</h2>
+                <p style="font-size:17px;line-height:1.55;color:#4A5464;">Three steps on autopilot. You just show up to the interviews.</p>
+              </div>
+              <div class="pl-how-row" style="width:100%;display:flex;align-items:stretch;gap:20px;">
+                <div style="flex:1;min-width:0;display:flex;"><div class="pl-how-card" style="width:100%;background:linear-gradient(180deg,#D9F2EE 0%,#E8F7F4 100%);border:1px solid #CDEBE5;border-radius:32px;padding:40px 26px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-width:0;box-sizing:border-box;transition:background .25s ease,border-color .25s ease;"><h3 class="pl-how-title" style="transition:color .25s ease;font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:24px;font-weight:700;color:#022F36;letter-spacing:-0.015em;line-height:1.2;">1. Finds roles that fit you</h3><span class="pl-how-desc" style="font-size:16px;line-height:1.55;color:#3F4651;max-width:330px;transition:color .25s ease;">Bloom scans new jobs every day and ranks each one against your resume and preferences, so you see why it matches.</span><div style="margin-top:auto;width:100%;padding-top:24px;text-align:left;"><div style="background:#fff;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 14px 34px rgba(2,47,54,.10),0 0 0 1px #E6EEEC;">
+                    <div style="display:flex;align-items:baseline;gap:8px;padding:4px 4px 2px;"><span style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:24px;font-weight:700;color:#022F36;line-height:1;">2,400</span><span style="font-size:13px;color:#4A5464;">new roles scanned today</span></div>
+                    <div style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:12px;background:#fff;border:1px solid #EEF0F2;"><span style="width:34px;height:34px;border-radius:9px;flex-shrink:0;background:#fff url('assets/logos/stripe.svg') center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.06);"></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;"><b style="font-size:13.5px;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Backend Engineer</b><span style="font-size:12px;color:#6B7280;white-space:nowrap;">Stripe · Remote</span></span><span style="flex-shrink:0;background:#E3F7EC;color:#00653C;border-radius:9999px;padding:3px 9px;font-size:12px;font-weight:700;">94%</span></div><div style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:12px;background:#fff;border:1px solid #EEF0F2;"><span style="width:34px;height:34px;border-radius:9px;flex-shrink:0;background:#fff url('assets/logos/notion.svg') center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.06);"></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;"><b style="font-size:13.5px;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Software Engineer</b><span style="font-size:12px;color:#6B7280;white-space:nowrap;">Notion · Remote</span></span><span style="flex-shrink:0;background:#E3F7EC;color:#00653C;border-radius:9999px;padding:3px 9px;font-size:12px;font-weight:700;">91%</span></div><div style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:12px;background:#fff;border:1px solid #EEF0F2;"><span style="width:34px;height:34px;border-radius:9px;flex-shrink:0;background:#fff url('assets/logos/ramp.png') center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.06);"></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;"><b style="font-size:13.5px;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Full-Stack Engineer</b><span style="font-size:12px;color:#6B7280;white-space:nowrap;">Ramp · New York</span></span><span style="flex-shrink:0;background:#E3F7EC;color:#00653C;border-radius:9999px;padding:3px 9px;font-size:12px;font-weight:700;">89%</span></div></div></div></div></div>
+                <div style="flex:1;min-width:0;display:flex;"><div class="pl-how-card" style="width:100%;background:linear-gradient(180deg,#D9F2EE 0%,#E8F7F4 100%);border:1px solid #CDEBE5;border-radius:32px;padding:40px 26px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-width:0;box-sizing:border-box;transition:background .25s ease,border-color .25s ease;"><h3 class="pl-how-title" style="transition:color .25s ease;font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:24px;font-weight:700;color:#022F36;letter-spacing:-0.015em;line-height:1.2;">2. Applies as you</h3><span class="pl-how-desc" style="font-size:16px;line-height:1.55;color:#3F4651;max-width:330px;transition:color .25s ease;">It fills in each application with your resume and answers, then submits it. Recruiters see you, not a bot.</span><div style="margin-top:auto;width:100%;padding-top:24px;text-align:left;"><div style="background:#fff;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 14px 34px rgba(2,47,54,.10),0 0 0 1px #E6EEEC;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:600;color:#4B5563;"><span style="display:flex;align-items:center;gap:7px;"><span style="width:34px;height:34px;border-radius:9px;flex-shrink:0;background:#fff url('assets/logos/stripe.svg') center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.06);width:20px;height:20px;border-radius:6px;"></span>Stripe application</span><span style="color:#0E7C7B;">Filling… 80%</span></div>
+                    <div style="height:5px;border-radius:999px;background:#E5E7EB;overflow:hidden;"><div style="width:80%;height:100%;background:#1D9E9A;border-radius:999px;"></div></div>
+                    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;"><div style="background:#fff;border-radius:9px;padding:6px 9px;border:1px solid #ECEDEF;min-width:0;"><div style="font-size:10px;font-weight:700;color:#6B7280;letter-spacing:.04em;">NAME</div><div style="font-size:13px;font-weight:600;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Your name</div></div><div style="background:#fff;border-radius:9px;padding:6px 9px;border:1px solid #ECEDEF;min-width:0;"><div style="font-size:10px;font-weight:700;color:#6B7280;letter-spacing:.04em;">WORK AUTHORIZATION</div><div style="font-size:13px;font-weight:600;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Yes, US</div></div></div>
+                    <div style="background:#fff;border-radius:9px;padding:6px 9px;border:1px solid #ECEDEF;"><div style="font-size:10px;font-weight:700;color:#6B7280;letter-spacing:.04em;">WHY STRIPE?</div><div style="font-size:12.5px;color:#111827;line-height:1.4;">I’ve built payment APIs for 4 years and love…</div></div>
+                    <div style="display:flex;justify-content:flex-end;"><span style="background:#022F36;color:#fff;border-radius:9999px;padding:5px 13px;font-size:12px;font-weight:700;">Submit as you</span></div></div></div></div></div>
+                <div style="flex:1;min-width:0;display:flex;"><div class="pl-how-card" style="width:100%;background:linear-gradient(180deg,#D9F2EE 0%,#E8F7F4 100%);border:1px solid #CDEBE5;border-radius:32px;padding:40px 26px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-width:0;box-sizing:border-box;transition:background .25s ease,border-color .25s ease;"><h3 class="pl-how-title" style="transition:color .25s ease;font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:24px;font-weight:700;color:#022F36;letter-spacing:-0.015em;line-height:1.2;">3. Replies reach you</h3><span class="pl-how-desc" style="font-size:16px;line-height:1.55;color:#3F4651;max-width:330px;transition:color .25s ease;">You get a WhatsApp update for every application, and recruiter replies land straight in your inbox.</span><div style="margin-top:auto;width:100%;padding-top:24px;text-align:left;"><div style="position:relative;background:#EFE7DE;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 14px 34px rgba(2,47,54,.10);"><span style="position:absolute;top:-14px;right:-10px;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(37,211,102,.35);"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M16 7.2a8.8 8.8 0 0 0-7.6 13.2L7.2 24.8l4.5-1.2A8.8 8.8 0 1 0 16 7.2zm0 16a7.2 7.2 0 0 1-3.7-1l-.3-.2-2.6.7.7-2.5-.2-.3A7.2 7.2 0 1 1 16 23.2zm4-5.4c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.9 5.9 0 0 1-2.9-2.6c-.2-.4.2-.4.6-1.2a.4.4 0 0 0 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4a.8.8 0 0 0-.6.3 2.4 2.4 0 0 0-.8 1.8 4.2 4.2 0 0 0 .9 2.2 9.6 9.6 0 0 0 3.7 3.3c1.4.6 1.9.6 2.6.5a2.2 2.2 0 0 0 1.4-1 1.8 1.8 0 0 0 .1-1c0-.1-.2-.2-.4-.3z" fill="#fff"/></svg></span>
+                    <div style="display:flex;align-items:center;gap:8px;padding:0 2px 4px;"><span style="width:28px;height:28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 1px rgba(0,0,0,.06);"><img src="assets/bloom-mascot.png" alt="Bloom" style="width:21px;height:21px;object-fit:contain;"></span><b style="font-size:12.5px;color:#111827;">Bloom</b><span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#1DA851;"><svg width="13" height="13" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M16 7.2a8.8 8.8 0 0 0-7.6 13.2L7.2 24.8l4.5-1.2A8.8 8.8 0 1 0 16 7.2zm0 16a7.2 7.2 0 0 1-3.7-1l-.3-.2-2.6.7.7-2.5-.2-.3A7.2 7.2 0 1 1 16 23.2zm4-5.4c-.2-.1-1.3-.6-1.5-.7s-.3-.1-.5.1-.6.7-.7.9-.3.2-.5.1a5.9 5.9 0 0 1-2.9-2.6c-.2-.4.2-.4.6-1.2a.4.4 0 0 0 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4a.8.8 0 0 0-.6.3 2.4 2.4 0 0 0-.8 1.8 4.2 4.2 0 0 0 .9 2.2 9.6 9.6 0 0 0 3.7 3.3c1.4.6 1.9.6 2.6.5a2.2 2.2 0 0 0 1.4-1 1.8 1.8 0 0 0 .1-1c0-.1-.2-.2-.4-.3z" fill="#fff"/></svg>WhatsApp</span></div>
+                    <div style="align-self:flex-start;max-width:90%;background:#fff;border-radius:4px 12px 12px 12px;padding:7px 10px;font-size:13px;line-height:1.4;color:#111827;box-shadow:0 1px 1px rgba(0,0,0,.06);">Applied to <b>Backend Engineer</b> at Stripe ✓<span style="display:block;text-align:right;font-size:10px;color:#667781;margin-top:2px;">9:41</span></div>
+                    <div style="align-self:flex-start;max-width:90%;background:#fff;border-radius:4px 12px 12px 12px;padding:7px 10px;font-size:13px;line-height:1.4;color:#111827;box-shadow:0 1px 1px rgba(0,0,0,.06);">🎉 Stripe replied: they’d like to schedule an interview.<span style="display:block;text-align:right;font-size:10px;color:#667781;margin-top:2px;">2:15</span></div>
+                    <div style="align-self:flex-end;background:#D9FDD3;border-radius:12px 4px 12px 12px;padding:7px 10px;font-size:13px;color:#111827;">Amazing, show me!<span style="display:block;text-align:right;font-size:10px;color:#3F6B42;margin-top:2px;">2:16 ✓✓</span></div></div></div></div></div>
+              </div>
+            </section>
+
+            <section class="pl-reviews" style="margin-top:72px;display:flex;flex-direction:column;gap:20px;">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;">
+                <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:28px;font-weight:700;color:#022F36;letter-spacing:-0.02em;">What job seekers say about Bloom</h2>
+                <span style="font-size:15px;color:#4A5464;">1,000+ job seekers have signed up for Bloom</span>
+              </div>
+              <div style="column-count:3;column-gap:20px;" class="pl-rv-cols">
+                <sc-for list="{{ vb.reviews }}" as="r" hint-placeholder-count="6">
+                  <div style="break-inside:avoid;margin-bottom:20px;background:#fff;border-radius:22px;box-shadow:0 6px 20px rgba(2,47,54,.05),0 0 0 1px #EEF0F2;padding:22px;display:flex;flex-direction:column;gap:14px;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                      <sc-if value="{{ r.hasPhoto }}" hint-placeholder-val="{{ true }}"><img src="{{ r.photo }}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;"></sc-if>
+                      <sc-if value="{{ r.noPhoto }}" hint-placeholder-val="{{ false }}"><span style="{{ r.av }}">{{ r.init }}</span></sc-if>
+                      <span style="display:flex;flex-direction:column;"><b style="font-size:16px;font-weight:600;color:#0D0D0F;">{{ r.name }}</b><span style="font-size:13.5px;color:#6B7280;">{{ r.where }}</span></span>
+                    </div>
+                    <span style="align-self:flex-start;background:#E7F7EC;border-radius:9999px;padding:3px 11px;color:#16A34A;font-size:15px;letter-spacing:3px;">★★★★★</span>
+                    <p style="margin:0;font-size:15.5px;line-height:1.6;color:#0D0D0F;">{{ r.quote }}</p>
+                    <sc-if value="{{ r.hasDate }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;background:#F3F4F6;border-radius:9999px;padding:4px 12px;font-size:13px;color:#4A5464;">{{ r.date }}</span></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </section>
+
+            <section class="pl-faq" style="margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:24px;">
+              <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:36px;font-weight:700;color:#022F36;letter-spacing:-0.02em;text-align:center;">Questions before you start</h2>
+              <div style="width:100%;max-width:920px;display:flex;flex-direction:column;gap:12px;">
+                <sc-for list="{{ vb.faqs }}" as="f" hint-placeholder-count="6">
+                  <div style="background:#fff;border-radius:18px;box-shadow:0 0 0 1px #EEF0F2;overflow:hidden;">
+                    <button onClick="{{ f.onClick }}" aria-expanded="{{ f.open }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:none;padding:20px 24px;font-family:inherit;text-align:left;cursor:pointer;"><span style="font-size:18px;font-weight:600;color:#0D0D0F;">{{ f.q }}</span><i class="{{ f.icon }}" aria-hidden="true" style="font-size:20px;color:#0D0D0F;flex-shrink:0;"></i></button>
+                    <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 24px 22px;font-size:15.5px;line-height:1.6;color:#3F4651;">{{ f.a }}</p></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </section>
           </div>
         </div>
       </sc-if>
@@ -2613,7 +2607,7 @@ class Component extends DCLogic {
   }
   vbFind() { this._vbT = this._vbT || []; this.setState({ vbFindStep: 0 });
     [1, 2, 3].forEach(i => this._vbT.push(setTimeout(() => { if (this.state.vbStage === 'finding') this.setState({ vbFindStep: i }); }, i * 1100)));
-    this._vbT.push(setTimeout(() => { if (this.state.vbStage === 'finding') { this.setState({ vbStage: 'found', vbFoundN: 0 }); this.vbCountUp(); } }, 4600)); }
+    this._vbT.push(setTimeout(() => { if (this.state.vbStage === 'finding') { this.setState({ vbStage: 'plan', vbFoundN: FOUND_TOTAL, vbStepIdx: 0 }); this.vbStepRestart(); } }, 4600)); }
   foundCardStyle(v) {
     const base = 'position:relative;overflow:hidden;border-radius:24px;padding:42px 28px;text-align:center;isolation:isolate;';
     const num = "position:relative;font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:96px;font-weight:800;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums;";
@@ -4404,7 +4398,7 @@ v: (() => {
               stepJobs: jobs.map(([title, company, location, logoBg, logoChar, m], i) => ({ title, company, location, logoBg, logoChar, matchText: m + '% match', notLast: i < 2,
                 logoStyle: 'position:absolute;inset:0;background:url("assets/logos/' + company.toLowerCase() + '.svg") center/cover no-repeat;',
                 rowStyle: `display:flex;align-items:center;gap:14px;background:#FAFBFC;border:1px solid #EEF0F2;border-radius:16px;padding:12px 16px;animation:vbRowIn .45s ease ${0.25 + i * 0.35}s both;` })),
-              fillSteps: [['Résumé tailored to the role','Done'],['Personal info filled','Done'],['Screening questions answered','Done'],['Submitting application','In progress']].map(([label, note], i) => {
+              fillSteps: [['Résumé attached','Done'],['Personal info filled','Done'],['Screening questions answered','Done'],['Submitting application','In progress']].map(([label, note], i) => {
                 const last = i === 3; return { label, note,
                   icon: last ? 'icon icon-loader-circle' : 'icon icon-circle-check',
                   iconStyle: `font-size:20px;flex-shrink:0;color:${last ? '#1B88FE' : '#00B16B'};${last ? 'animation:spin 1s linear infinite;' : ''}`,
@@ -4502,14 +4496,62 @@ v: (() => {
               ...(money ? { saveLabel: 'SAVE', dayWorth: fmt(day), saveTail: 'for every day you land a job sooner', saveNote1: `Based on a ${fmt(sal)} salary, each day of job searching is worth ${fmt(day)}.`, saveNote2: `Land your job just one day sooner and ${P.name} (${P.price}) has paid for itself.` }
                 : { saveLabel: 'GET BACK', dayWorth: '15 hours', saveTail: 'every month', saveNote1: 'Applying yourself takes about 20 minutes per job. At 45 applications a month, that’s 15 hours of filling forms.', saveNote2: `Bloom does it for you, for ${perMo} a month.` }) };
             return { ...save,
-              proofCount: '2,398,096+', tq: t,
+              proofCount: 'early', tq: t,
               proofFaces: [1, 2, 3, 4].map((n, k) => ({ src: `assets/people/crowd${n}.jpg`, style: `width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:${k ? -8 : 0}px;object-fit:cover;` })),
               tDots: T.map((_, k) => ({ label: 'Show review ' + (k + 1), onClick: () => this.setState({ vbTi: k }), style: `width:7px;height:7px;border-radius:50%;border:none;padding:0;cursor:pointer;background:${k === ti ? '#1D484F' : '#D5DBDF'};` })) }; })(),
+          showReady: !isEx,
+          timeline: [['Today', exPaid ? P.price : '$0'], [exPaid ? 'Then every ' + (P.per === 'quarter' ? '3 months' : 'month') : 'After 5th application', P.price], ['Anytime', 'Cancel in 2 clicks']].map(([k, v], i) => ({ k, v, style: `flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:${i === 0 ? '#EDFAFA' : '#F6F7F8'};border:1px solid ${i === 0 ? '#CFEFEF' : '#ECEEF0'};` })),
+          trustRows: ['Applications go out as you. Recruiters see your resume and answers, not a bot.', 'Failed applications never use a credit.', 'We’ll remind you before we charge.', 'Full refund within 7 days if it’s not for you.'].map(text => ({ text })),
+          cardBrands: ['VISA', 'Mastercard', 'AMEX', 'Apple Pay'].map(n => ({ n, style: 'border:1px solid #E1E5E8;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:800;letter-spacing:.02em;color:#3F4651;background:#fff;' })),
+          onHelp: (e) => { if (e && e.preventDefault) e.preventDefault(); this.vbToast('Chat opens here. Our team usually replies within a few minutes.'); },
+          mlist: (() => { const J = [['stripe.svg', 'Backend Engineer', 'Stripe · Remote', '94% match'], ['notion.svg', 'Software Engineer, Search', 'Notion · Remote', '91% match'], ['ramp.png', 'Full-Stack Engineer', 'Ramp · New York', '89% match'], ['linear.svg', 'Frontend Engineer', 'Linear · Remote', '92% match'], ['figma.svg', 'Product Engineer', 'Figma · San Francisco', '90% match'], ['vercel.svg', 'Software Engineer II', 'Vercel · Remote', '88% match'], ['datadog.svg', 'Platform Engineer', 'Datadog · New York', '87% match'], ['airbnb.svg', 'Backend Engineer', 'Airbnb · Remote', '86% match']];
+            const cyc = 2800, now = Date.now(), k = Math.floor(now / cyc), ph = now % cyc, n = J.length, start = ph < 150;
+            this._mf = { start };
+            return [0, 1, 2, 3].map(i => { const [f, role, where, match] = J[((k - i) % n + n) % n];
+              return { f, role, where, match,
+                logo: `width:40px;height:40px;border-radius:11px;flex-shrink:0;background:#fff url('assets/logos/${f}') center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.06);`,
+                rowStyle: `height:68px;box-sizing:border-box;margin-bottom:10px;display:flex;align-items:center;gap:14px;padding:0 14px;border-radius:14px;background:${i === 0 && ph < 1400 ? '#E6F6F2' : '#F8FAFA'};box-shadow:${i === 0 && ph < 1400 ? 'inset 0 0 0 1.5px #9ED9CC' : 'none'};opacity:${i === 0 && start ? 0 : 1};transition:${start ? 'none' : 'opacity .5s ease .1s,background .8s ease,box-shadow .8s ease'};` }; }); })(),
+          mfInner: (() => { const ph = Date.now() % 2800, start = ph < 150; return `transform:translateY(${start ? -78 : 0}px);transition:${start ? 'none' : 'transform .6s cubic-bezier(.2,.8,.2,1)'};`; })(),
+          fiveBars: [0, 1, 2, 3, 4].map(i => ({ i })),
+          foundTotalText: FOUND_TOTAL.toLocaleString('en-US'),
+          howSteps: [['Finds roles that fit you', 'Bloom scans new jobs every day and matches them to your resume and preferences.'], ['Applies as you', 'It fills in each application with your resume and answers, and submits it for you.'], ['Replies reach you', 'Recruiter replies come to your inbox, and you get a WhatsApp update for every application.']].map(([t, d], i) => ({ n: i + 1, t, d })),
+          plSubA: isEx ? '' : 'Both start at ', plSubB: isEx ? '' : '$0 today', plSubC: isEx ? (exPaid ? 'You’ve used your 5 free applications. Pick a plan to keep applying.' : `You’ve used ${ex} of 5 free applications. Nothing is charged today.`) : '. Your first 5 applications are free.',
+          pick2: [['quarterly', 'ACCELERATOR', 'BEST VALUE · SAVE 22%', '900', '$7', 'billed $21 every 3 months'], ['monthly', 'STARTER', '', '300', '$9', 'billed monthly']].map(([k, label, badge, upTo, price, bill]) => { const on = st.vbPlan === k;
+            return { label, badge, hasBadge: !!badge, upTo, price, bill, on, onClick: () => this.setState({ vbPlan: k }),
+              rowStyle: `position:relative;display:flex;align-items:center;gap:16px;width:100%;text-align:left;font-family:inherit;cursor:pointer;border-radius:18px;padding:22px 20px 18px;transition:background .15s,border-color .15s;background:${on ? '#EEF7F5' : '#fff'};border:${on ? '2px solid #1E3A40' : '1.5px solid #E1E5E8'};`,
+              radio: `width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;${on ? 'background:#1E3A40;border:2px solid #1E3A40;' : 'background:#fff;border:2px solid #A9B3B9;'}` }; }),
+          billTitle: `HOW BILLING WORKS (${st.vbPlan === 'quarterly' ? 'ACCELERATOR' : 'STARTER'})`,
+          billItems: (exPaid ? [['Today: ' + P.price, 'Charged when you add your card.'], ['Then ' + P.price + (P.per === 'quarter' ? ' every 3 months' : ' every month'), 'Cancel anytime.']]
+            : [['Today: $0.00', 'Nothing is charged when you add your card.'], ['Applications 1 to 5: free', 'Bloom applies. You get updates on WhatsApp.'], ['After your 5th application: ' + P.price, (P.per === 'quarter' ? 'Billed every 3 months.' : 'Billed monthly.') + ' Cancel anytime.']])
+            .map(([k, v], i, a) => { const last = i === a.length - 1, done = i === 0; return { k, v, done, pb: last ? '0' : '14px',
+              dot: done ? 'width:20px;height:20px;border-radius:50%;flex-shrink:0;background:#1F8A5B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #DDF1E7;' : `width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:4px;background:#fff;border:2.5px solid ${last ? '#022F36' : '#3FA7A0'};box-sizing:border-box;`,
+              line: last ? 'display:none;' : `flex:1;width:2px;min-height:14px;margin-top:4px;border-radius:2px;background:${done ? 'linear-gradient(180deg,#1F8A5B,#3FA7A0)' : '#3FA7A0'};opacity:${done ? 1 : .5};` }; }),
+          reviews: [
+            ['Abdulaziz S.', 'Software Engineer · US', 'assets/people/abdulaziz.jpg', 'Bloom applied to roles I actually wanted while I focused on interview prep. I could see every application it sent.', ''],
+            ['Sonya S.', 'VP of Design · US', 'assets/people/sonya.jpg', 'I didn’t have time to fill out forms after work. Bloom handled the applications so I could focus on interviews.', ''],
+            ['Nino G.', 'Data Scientist · US', 'assets/people/nino.jpg', 'The matches fit my background, and starting with free applications made it easy to try.', ''],
+            ['Fenet G.', 'SWE Intern · US', 'assets/people/fenet.jpg', 'Setting up took a few minutes, and Bloom started applying to roles that matched my resume right away.', ''],
+            ['Jacqualine C.', 'Data Analyst Intern · US', 'assets/people/jacqualine.jpg', 'I liked getting a WhatsApp update for every application. I always knew where things stood.', ''],
+            ['Liyu X.', 'Software Engineer · Canada', 'assets/people/liyu.jpg', 'I stopped spending my evenings on applications. Bloom kept applying while I prepped for interviews.', ''],
+            ['Steven K.', 'US', 'assets/people/steven.jpg', 'Simple to set up. By the end of the first day, Bloom had already applied to roles that fit me.', ''],
+            ['Azeezat A.', 'US', 'assets/people/azeezat.jpg', 'Knowing a failed application doesn’t use a credit made it easy to give Bloom a try.', ''],
+            ['Jess J.', 'Aspiring Software Engineer · US', 'assets/people/jess.jpg', 'As a student, Bloom helped me apply to far more roles than I could have on my own.', ''],
+].map(([name, where, photo, quote, date], i) => ({ name, where, photo, quote, date, hasPhoto: !!photo, noPhoto: !photo, hasDate: !!date, init: name[0],
+            av: `width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:#fff;background:${['#3FA7A0', '#7C5CFF', '#E07A3F'][i % 3]};` })),
+          faqs: [
+            ['Why do I need to add a card?', 'So Bloom can keep applying without a pause once your 5 free applications are done. You are not charged today, and nothing is charged until after your 5th application.'],
+            ['What if it isn’t for me?', 'Cancel anytime from your account. Cancel before your 5th application and you pay nothing at all.'],
+            ['Do I stay in control?', 'Yes. Bloom sends you a WhatsApp update as it applies, so you always know where your applications went.'],
+            ['How does Bloom apply for me?', 'Bloom matches open roles to your resume and preferences, fills in each application with your details and submits it. You can see every application in your dashboard.'],
+            ['Will recruiters know a bot applied?', 'Applications go out as you, with your resume and your answers. Recruiters see your application, the same as if you had applied yourself.'],
+            ['What if an application fails?', 'It doesn’t use a credit. If an application can’t be submitted, the credit comes back to you.'],
+          ].map(([q, a], i) => { const open = (st.vbFaq == null ? 0 : st.vbFaq) === i;
+            return { q, a, open, icon: open ? 'icon icon-chevron-up' : 'icon icon-chevron-down', onClick: () => this.setState({ vbFaq: open ? -1 : i }) }; }),
           plHead: isEx ? 'Add a payment method to keep applying' : 'Choose your plan',
           plSub: !isEx ? 'Add a card to start. You won’t be charged today. Your first 5 applications are free.' : exPaid ? 'You’ve used your 5 free applications. Pick a plan to keep applying.' : `You’ve used ${ex} of 5 free applications. Nothing is charged today.`,
           plFoot: exPaid ? 'Charged today. Cancel anytime in Plan & Billing.' : `You’ll be charged ${P.price} after your 5th application. We’ll message you before we charge. Cancel anytime.`,
-          plCtaLabel: exPaid ? 'Start ' + (st.vbPlan === 'quarterly' ? 'Starter Quarterly' : 'Starter Monthly') : isEx ? 'Add card & keep applying' : 'Add card & start 5 free applications',
-          showPlanBack: !isEx,
+          plCtaLabel: exPaid ? 'Start ' + (st.vbPlan === 'quarterly' ? 'Accelerator' : 'Starter') : isEx ? 'Add card & keep applying' : 'Start my 5 free applications',
+          showPlanBack: false,
           consent: !!st.vbConsent, noConsent: !st.vbConsent, onConsent: () => this.setState({ vbConsent: !st.vbConsent }),
           consentBox: `width:22px;height:22px;border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:${st.vbConsent ? '#1D484F' : '#fff'};border:1.5px solid ${st.vbConsent ? '#1D484F' : '#A9B3B9'};`,
           consentText: exPaid ? `I agree that Bloom will charge ${P.price} today, then every ${P.per} until I cancel. I can cancel anytime in Plan & Billing.`
