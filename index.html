@@ -1722,12 +1722,12 @@
               </div>
 
               <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
-                <div class="pl-card" style="background:#fff;border:1px solid #ECEEF0;border-radius:28px;box-shadow:0 12px 36px rgba(2,47,54,0.08);padding:32px 30px 26px;display:flex;flex-direction:column;gap:18px;">
+                <div class="pl-card" style="background:#fff;border:1px solid #ECEEF0;border-radius:28px;box-shadow:0 12px 36px rgba(2,47,54,0.08);padding:24px 26px 22px;display:flex;flex-direction:column;gap:14px;">
                   <div style="display:flex;flex-direction:column;gap:6px;">
-                    <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:28px;font-weight:700;color:#022F36;letter-spacing:-0.02em;line-height:1.2;">{{ vb.plHead }}</h2>
+                    <h2 style="font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:24px;font-weight:700;color:#022F36;letter-spacing:-0.02em;line-height:1.2;">{{ vb.plHead }}</h2>
                     <sc-if value="{{ vb.isExSub }}" hint-placeholder-val="{{ false }}"><span class="pl-sub" style="font-size:15px;color:#23262E;">{{ vb.plSubC }}</span></sc-if>
                   </div>
-                  <div class="pl-rows" role="radiogroup" aria-label="Plan" style="display:flex;flex-direction:column;gap:14px;">
+                  <div class="pl-rows" role="radiogroup" aria-label="Plan" style="display:flex;flex-direction:column;gap:12px;">
                     <sc-for list="{{ vb.pick2 }}" as="p" hint-placeholder-count="2">
                       <button class="pl-row" role="radio" aria-checked="{{ p.on }}" onClick="{{ p.onClick }}" style="{{ p.rowStyle }}">
                         <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-11px;left:18px;background:#022F36;color:#fff;border-radius:9999px;padding:3px 10px;font-size:11px;font-weight:800;letter-spacing:.06em;white-space:nowrap;">{{ p.badge }}</span></sc-if>
@@ -1743,17 +1743,17 @@
                       </button>
                     </sc-for>
                   </div>
-                  <div style="background:#F5F7F8;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:0;">
-                    <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#4A5464;margin-bottom:12px;">{{ vb.billTitle }}</span>
+                  <div style="background:#F5F7F8;border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:0;">
+                    <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#4A5464;margin-bottom:8px;">{{ vb.billTitle }}</span>
                     <sc-for list="{{ vb.billItems }}" as="b" hint-placeholder-count="3">
-                      <div style="display:flex;gap:12px;align-items:stretch;"><span style="width:34px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;"><span style="{{ b.dot }}"><i class="{{ b.icon }}" aria-hidden="true" style="{{ b.iconStyle }}"></i></span><span style="{{ b.line }}"></span></span><span style="display:flex;flex-direction:column;gap:2px;padding-top:6px;padding-bottom:{{ b.pb }};"><span style="font-size:15px;font-weight:500;color:#0D0D0F;">{{ b.k }}</span><span style="font-size:13.5px;line-height:1.5;color:#3F4651;">{{ b.v }}</span></span></div>
+                      <div style="display:flex;gap:12px;align-items:stretch;"><span style="width:28px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;"><span style="{{ b.dot }}"><i class="{{ b.icon }}" aria-hidden="true" style="{{ b.iconStyle }}"></i></span><span style="{{ b.line }}"></span></span><span style="display:flex;flex-direction:column;gap:1px;padding-top:3px;padding-bottom:{{ b.pb }};"><span style="font-size:15px;font-weight:500;color:#0D0D0F;">{{ b.k }}</span><span style="font-size:13.5px;line-height:1.4;color:#3F4651;">{{ b.v }}</span></span></div>
                     </sc-for>
                   </div>
                   <div class="pl-due" style="display:flex;flex-direction:column;gap:4px;padding:4px 2px 2px;">
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><b style="font-size:17px;color:#0D0D0F;">Due today</b><span style="display:flex;align-items:center;gap:8px;"><sc-if value="{{ vb.hasDuePill }}" hint-placeholder-val="{{ true }}"><span style="background:#D7F2E3;color:#145C3B;border-radius:9999px;padding:3px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;">{{ vb.duePill }}</span></sc-if><b style="font-size:18px;color:#0D0D0F;">{{ vb.dueToday }}</b></span></div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14.5px;color:#4A5464;"><span>{{ vb.dueNext }}</span><span>{{ vb.dueNextPrice }}</span></div>
                   </div>
-                  <button class="pl-cta" onClick="{{ vb.onToCard }}" style="width:100%;height:60px;border-radius:9999px;background:#1E3A40;border:none;font-family:inherit;font-size:18px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(2,47,54,0.22);display:flex;align-items:center;justify-content:center;gap:10px;" style-hover="background:#022F36;">{{ vb.plCtaLabel }}<i class="icon icon-arrow-right" aria-hidden="true" style="font-size:18px;"></i></button>
+                  <button class="pl-cta" onClick="{{ vb.onToCard }}" style="width:100%;height:56px;border-radius:9999px;background:#1E3A40;border:none;font-family:inherit;font-size:18px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(2,47,54,0.22);display:flex;align-items:center;justify-content:center;gap:10px;" style-hover="background:#022F36;">{{ vb.plCtaLabel }}<i class="icon icon-arrow-right" aria-hidden="true" style="font-size:18px;"></i></button>
                   <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;">
                     <span class="pl-foot" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13.5px;color:#23262E;"><span style="display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>No charge today</span><span style="display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Cancel anytime</span></span>
                     <span style="display:flex;align-items:center;gap:7px;font-size:13px;color:#4A5464;"><i class="icon icon-lock" aria-hidden="true" style="font-size:14px;"></i>Secure checkout · Powered by Dodo Payments</span>
@@ -4444,7 +4444,7 @@ v: (() => {
                 labelStyle: `font-size:14.5px;font-weight:600;white-space:nowrap;transition:color .25s;color:${on ? '#23262E' : '#6B7280'};` }; }) }; })(),
           ...(() => { const c = (this.props.planLayout ?? 'Two columns') === 'Centered', v2 = (this.props.foundVersion ?? 'Live matches') !== 'Number card';
             return { planV1: !c && !v2, planV2: !c && v2,
-              planHead: `display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:${c ? '28px' : '34px'};`,
+              planHead: `display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:${c ? '20px' : '20px'};`,
               planGrid: c ? 'display:flex;flex-direction:column;align-items:center;gap:24px;max-width:600px;margin:0 auto;' : 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;row-gap:32px;align-items:start;',
               planLeft: c ? 'display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;width:100%;' : 'display:flex;flex-direction:column;gap:20px;min-width:0;',
               planH1: `font-family:'Filson Soft','Proxima Soft',system-ui,sans-serif;font-size:${c ? 'clamp(28px,3.4vw,36px)' : 'clamp(34px,3.6vw,52px)'};font-weight:700;color:#022F36;letter-spacing:-0.035em;line-height:1.05;text-wrap:balance;`,
@@ -4465,7 +4465,7 @@ v: (() => {
             return { plMobileClass: ph ? 'pl-m' : '', ckClass: ph ? 'ck-m' : '',
               foundInnerStyle: `position:relative;max-width:${ph ? '390px' : '720px'};min-height:100%;margin:0 auto;padding:${ph ? '20px 16px 0' : '24px 24px 0'};display:flex;flex-direction:column;align-items:stretch;gap:16px;box-sizing:border-box;${ph ? 'background:#fff;' : ''}`,
               ckStyle: ph ? 'position:absolute;top:0;bottom:0;left:50%;width:390px;margin-left:-195px;overflow-y:auto;background:#fff;display:flex;flex-wrap:wrap;align-content:flex-start;' : 'position:absolute;inset:0;overflow-y:auto;background:#fff;display:flex;flex-wrap:wrap;', ...(ph ? { planGrid: 'display:block;', planLeft: 'display:none;' } : {}),
-              plWrapStyle: ph ? 'max-width:390px;min-height:100%;margin:0 auto;box-sizing:border-box;background:#FFFFFF;' : 'max-width:1152px;margin:0 auto;padding:22px 32px 80px;box-sizing:border-box;' }; })(),
+              plWrapStyle: ph ? 'max-width:390px;min-height:100%;margin:0 auto;box-sizing:border-box;background:#FFFFFF;' : 'max-width:1152px;margin:0 auto;padding:16px 32px 80px;box-sizing:border-box;' }; })(),
           planCta: st.vbPlan === 'quarterly' ? 'Starter Quarterly' : 'Starter Monthly',
           pick: [['quarterly','QUARTERLY','','900','$27','$21 billed every 3 months','SAVE $6','$21','/3 mo'],['monthly','MONTHLY','','300','','$9 billed monthly','','$9','/mo']]
             .map(([k, label, badge, upTo, strike, bill, save, paidNow, paidPer]) => { const on = st.vbPlan === k, exP = st.vbExisting != null && st.vbExisting >= 5;
@@ -4525,16 +4525,16 @@ v: (() => {
           plSubA: isEx ? '' : 'Both start at ', plSubB: isEx ? '' : '$0 today', plSubC: isEx ? (exPaid ? 'You’ve used your 5 free applications. Pick a plan to keep applying.' : `You’ve used ${ex} of 5 free applications. Nothing is charged today.`) : '. Your first 5 applications are free.',
           pick2: [['quarterly', 'ACCELERATOR', 'BEST VALUE · SAVE 22%', '900', '$7', 'billed $21 every 3 months'], ['monthly', 'STARTER', '', '300', '$9', 'billed monthly']].map(([k, label, badge, upTo, price, bill]) => { const on = st.vbPlan === k;
             return { label, badge, hasBadge: !!badge, upTo, price, bill, on, onClick: () => this.setState({ vbPlan: k }),
-              rowStyle: `position:relative;display:flex;align-items:center;gap:16px;width:100%;text-align:left;font-family:inherit;cursor:pointer;border-radius:18px;padding:22px 20px 18px;transition:background .15s,border-color .15s;background:${on ? '#EEF7F5' : '#fff'};border:${on ? '2px solid #1E3A40' : '1.5px solid #E1E5E8'};`,
+              rowStyle: `position:relative;display:flex;align-items:center;gap:16px;width:100%;text-align:left;font-family:inherit;cursor:pointer;border-radius:18px;padding:16px 18px 14px;transition:background .15s,border-color .15s;background:${on ? '#EEF7F5' : '#fff'};border:${on ? '2px solid #1E3A40' : '1.5px solid #E1E5E8'};`,
               radio: `width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;${on ? 'background:#1E3A40;border:2px solid #1E3A40;' : 'background:#fff;border:2px solid #A9B3B9;'}` }; }),
           billTitle: `HOW BILLING WORKS (${st.vbPlan === 'quarterly' ? 'ACCELERATOR' : 'STARTER'})`,
           billItems: (exPaid ? [['Today: ' + P.price, 'Charged when you add your card.'], ['Then ' + P.price + (P.per === 'quarter' ? ' every 3 months' : ' every month'), 'Cancel anytime.']]
             : [['Today: $0.00', 'Nothing is charged when you add your card.'], ['Applications 1 to 5: free', 'Bloom applies. You get updates on WhatsApp.'], ['After your 5th application: ' + P.price, (P.per === 'quarter' ? 'Billed every 3 months.' : 'Billed monthly.') + ' Cancel anytime.']])
             .map(([k, v], i, a) => { const last = i === a.length - 1, done = i === 0;
               const icons = a.length === 2 ? ['icon icon-credit-card', 'icon icon-crown'] : ['icon icon-gift', 'icon icon-send', 'icon icon-crown'];
-              return { k, v, done, pb: last ? '0' : '18px', icon: icons[i],
-              iconStyle: `font-size:15px;color:${done ? '#fff' : last ? '#E5A92A' : '#4A5464'};`,
-              dot: done ? 'width:34px;height:34px;border-radius:50%;flex-shrink:0;background:#1F8A5B;display:flex;align-items:center;justify-content:center;' : 'width:34px;height:34px;border-radius:50%;flex-shrink:0;background:#fff;border:1.5px solid #D5DBDF;display:flex;align-items:center;justify-content:center;box-sizing:border-box;',
+              return { k, v, done, pb: last ? '0' : '8px', icon: icons[i],
+              iconStyle: `font-size:13px;color:${done ? '#fff' : last ? '#E5A92A' : '#4A5464'};`,
+              dot: done ? 'width:28px;height:28px;border-radius:50%;flex-shrink:0;background:#1F8A5B;display:flex;align-items:center;justify-content:center;' : 'width:28px;height:28px;border-radius:50%;flex-shrink:0;background:#fff;border:1.5px solid #D5DBDF;display:flex;align-items:center;justify-content:center;box-sizing:border-box;',
               line: last ? 'display:none;' : `flex:1;width:4px;min-height:16px;margin:-2px 0;border-radius:0 0 3px 3px;background:${done ? 'linear-gradient(180deg,#1F8A5B 0 45%,#D5DBDF 45% 100%)' : '#D5DBDF'};` }; }),
           reviews: [
             ['Abdulaziz S.', 'Software Engineer · US', 'assets/people/abdulaziz.jpg', 'Bloom applied to roles I actually wanted while I focused on interview prep. I could see every application it sent.', ''],
